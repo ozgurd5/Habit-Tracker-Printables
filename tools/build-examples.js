@@ -193,7 +193,7 @@ function block(lang) {
       </div>
     </section>
 
-    <div class="tip">${svg(ICON.print)}<div><b>${G.tipTitle}</b><p>${G.tip}</p></div></div>
+    <div class="tip">${svg(ICON.print)}<div><b class="tt">${G.tipTitle}</b><p>${G.tip}</p></div></div>
   </div>
   </main>
 

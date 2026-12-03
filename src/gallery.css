@@ -138,7 +138,8 @@ h2 { font: 700 30px/1.15 Georgia, "Times New Roman", serif; letter-spacing: -.01
 /* printing and the foot */
 .tip { margin-top: 48px; display: flex; gap: 16px; align-items: flex-start; background: var(--accent-soft); border-radius: 16px; padding: 20px 22px; }
 .tip .ico { width: 24px; height: 24px; color: var(--accent); margin-top: 2px; }
-.tip b { display: block; margin-bottom: 2px; }
+.tip .tt { display: block; margin-bottom: 2px; }
+.tip .ico { flex: none; }
 .tip p { color: var(--ink); opacity: .85; font-size: 14.5px; }
 footer { margin-top: 56px; border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 22px; padding-bottom: 40px; color: var(--muted); font-size: 13.5px; }
