@@ -39,6 +39,47 @@ for (const t of C.themes) {
   const hl = t.picks.manifesto && t.picks.manifesto.hl;
   if (hl) for (const l of LANGS) if (!E.tx(C.quotes[t.picks.manifesto.hero].text, l).includes(E.tx(hl, l))) fail(`theme ${t.id}: highlight (${l}) not in its quote`);
 }
+// ready-made titles, kickers and labels, and every reference to them
+const HD = C.headings || {};
+for (const [g, v] of Object.entries(HD.groups || {})) hasLangs(v, `heading group ${g}`);
+for (const kind of ["title", "kicker", "label", "word"]) for (const [id, e] of Object.entries(HD[kind] || {})) {
+  if (!/^[a-z0-9-]+$/.test(id)) fail(`${kind} ${id}: bad id`);
+  if (!HD.groups[e.group]) fail(`${kind} ${id}: unknown group ${e.group}`);
+  hasLangs(e.text, `${kind} ${id}`);
+  for (const l of LANGS) if (((e.text[l] || "").match(/\*/g) || []).length % 2) fail(`${kind} ${id} (${l}): unpaired *`);
+}
+const refsIn = (v, what) => JSON.stringify(v, (k, x) => {
+  if (typeof x === "string" && x.startsWith("@")) {
+    const m = E.REF.exec(x);
+    if (!m || !(HD[m[1]] || {})[m[2]]) fail(`${what}: unknown reference ${x}`);
+  }
+  return x;
+});
+for (const t of C.themes) refsIn(t, `theme ${t.id}`);
+for (const st of C.presets) refsIn(st, `style ${st.id}`);
+for (const ex of C.examples) refsIn(ex, `example ${ex.slug}`);
+// every theme, style and example can be built again by hand: each value on the page is one the
+// studio's controls can set (src/data/controls.js)
+const CT = C.controls;
+function reachable(c, what) {
+  for (const [k, v] of c.vars) {
+    const val = String(v), num = parseFloat(val);
+    if (CT.colors.includes(k)) continue;
+    if (CT.fonts.includes(k)) { const m = /^"([^"]+)"/.exec(val); if (!m || !C.fonts.some(f => f.family === m[1])) fail(`${what}: font ${k} = ${val} is not in the font menu`); continue; }
+    if (CT.ranges[k]) { const [a, b, st] = CT.ranges[k];
+      if (!(num >= a - 1e-9 && num <= b + 1e-9) || Math.abs(Math.round((num - a) / st) * st + a - num) > 1e-6) fail(`${what}: ${k} = ${val} is outside its slider`); continue; }
+    if (CT.weightVars.includes(k)) { if (!CT.weights.includes(val)) fail(`${what}: ${k} = ${val} is not in the weight menu`); continue; }
+    if (CT.choices[k]) { if (!CT.choices[k].includes(val)) fail(`${what}: ${k} = ${val} is not in its menu`); continue; }
+    if (k === "mk-radius") { if (!CT.shapes.some(s => s[0] === val)) fail(`${what}: shape ${val} is not in the shape menu`); continue; }
+    if (k === "sq-radius") { if (!CT.corners.some(s => s[0] === val)) fail(`${what}: corners ${val} are not in the corners menu`); continue; }
+    fail(`${what}: ${k} has no control in the studio`);
+  }
+}
+for (const t of C.themes) reachable(E.presetConfig(t.id, C.layouts[0].id, "en"), `theme ${t.id}`);
+for (const st of C.presets) reachable(E.styleConfig(st, "en"), `style ${st.id}`);
+for (const ex of C.examples) reachable(E.exampleConfig(ex, "en"), `example ${ex.slug}`);
+// a theme's quotes, paintings and ornaments reach the studio through a style made from it
+for (const t of C.themes) if (!C.presets.some(st => st.theme === t.id)) fail(`theme ${t.id}: no ready-made style uses it, so the studio can't reach it`);
 const presetIds = new Set();
 for (const st of C.presets) {
   if (presetIds.has(st.id)) fail(`style ${st.id}: id used twice`);

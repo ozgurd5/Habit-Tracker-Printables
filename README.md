@@ -28,8 +28,23 @@ habit. Don't break the chain.
   times a week on any days. Days off the schedule are printed faintly, so a rest day never looks
   like a broken chain.
 - **Full control.** You can change every colour, font (52 families), day mark, title, quote and
-  picture, and add your own CSS. There are also undo and redo, a Random button, saved designs,
-  export and import, and saving as an HTML file.
+  picture, and add your own CSS. Every menu shows each choice as it will look: a style's colours, a
+  font in itself, a weight in its weight, a day mark's shape and line, a quote in the page's quote
+  font. Long menus (quotes, titles, fonts) have a search field on top. Six weights (title, its
+  emphasis, month names, day numbers, quotes, highlighted words), the shape of round marks and the
+  corners of square ones, and how weekends and the first day of each month stand out (in colour,
+  on a shaded ground, or like any other day) are each a menu. Every theme, style and example is
+  built only from what these controls set, so any of them can be made again by hand.
+  There are also undo and redo, a Random button, saved designs, export and import, and saving as
+  an HTML file.
+- **Ready-made texts.** Like the quotes, the title, the line above it, the small labels, the
+  lines under each month and the months' words come from a library of about 300 texts in both
+  languages, grouped by purpose (reading, breaking free, body, mind and more). Write your own, or
+  press **Ready-made** at the right end of the field and pick one; it fills both languages.
+  In any text, `*stars*` mark emphasis (printed in the accent colour), and `{days}`, `{weeks}`,
+  `{months}` and `{year}` (or `{days-word}`, `{Days-word}`; in Turkish `{gün}`, `{gün-yazıyla}`…)
+  are filled in from your dates, so "A {days}-day habit tracker" always tells the truth. A layout
+  that prints no line above the title closes that field and says so.
 - **English and Turkish**, for both the interface and the printed page.
 - **Light and dark.** The site follows your system's appearance, or you pick light or dark. The
   printed page is paper and stays as it is.
@@ -71,7 +86,7 @@ The panel on the left has two sides:
 
 - **Simple** has what most people need. First the **style** in use: its arrows step through the
   styles while you watch the page change, and **Browse all styles** opens the Styles view. Then
-  the **title** (your habit), the **dates** (whole months, or any number of days from any start
+  the **title** (your habit, written or picked from the ready-made ones), the **dates** (whole months, or any number of days from any start
   date) and **how often** (every day, certain days of the week or of the month, every few days,
   or a few times a week).
 - **Advanced** lists every part of the page, each with its current value: page layout, title,
@@ -85,11 +100,15 @@ its menu lets you keep some parts.
 
 | Keys | Does |
 | --- | --- |
-| **Ctrl+Z** / **Ctrl+Y** | undo / redo |
+| **Ctrl+Z** / **Ctrl+Y** | undo / redo (in a text field, the field's own undo) |
 | **Ctrl+P** | print the tracker (not the studio) |
 | **R** | Random |
 | **+** / **−** / **0**, or double-click the page | zoom in / out / fit the page |
 | **Esc** | close a menu, or go back from the Styles view to the page |
+
+**R**, **+**, **−** and **0** work while no text field or menu has the keys; **Ctrl** with **+**,
+**−** or **0** is left to the browser's own zoom. In an open menu, arrows and **Enter** choose and
+letters jump; in a long one (quotes, titles, fonts) type to search.
 
 On a phone or a narrow window the studio shows one thing at a time: **Settings**, **Page** or
 **Styles**, from the bar at the bottom.
@@ -115,6 +134,12 @@ button next to it switches the appearance: same as your system, light or dark.
 Photos are kept in the browser's IndexedDB and quotes are saved with the design, so neither leaves
 your computer. **Save → Export settings** saves your designs together with your photos;
 **Save → Import settings** brings them back on another computer.
+
+Saved designs are kept in the browser's storage, which has no file path. Saving under a name already in the list asks before it replaces that design. In Chrome or Edge,
+**Save → Link a folder** ties them to a folder you choose: every saved design is then also a
+`<name>.json` file there (written when you save, removed when you delete), and designs found in the
+folder come back into the list. The browser asks again for leave to use the folder after it
+restarts; **Allow and sync** gives it.
 
 ### Links
 
@@ -153,6 +178,10 @@ src/
     fonts.js          the font families the studio offers
     examples.js       the gallery's seventy examples and their groups, each a style (or a theme and
                       a layout), a period and a few changes; and the old examples' names
+    headings.js       the ready-made titles, kickers, labels and words, by group; themes and examples
+                      name them as "@title:<id>", "@kicker:<id>", "@label:<id>", "@word:<id>"
+    controls.js       what the studio's controls can set (colours, fonts, sizes, weights, shapes);
+                      tools/check.js keeps every theme, style and example within it
 assets/
   paintings/          1920 px paintings      thumbs/   small copies for the studio (about 500 px)
   presets/            a small picture of each ready-made style, per language
@@ -172,7 +201,7 @@ Node, so the tools use it to print the examples. A config looks like this:
   period: { mode: "months", y: 2027, m: 1, count: 3,            // or { mode: "days", y, m, d, days }
             on: { type: "weekdays", days: [0, 2, 4] } },          // optional: which days count (Monday = 0)
   title: { en: "Don't *Break* the Chain", tr: "Zinciri *Kırma*" }, // *stars* print in the accent colour
-  kicker: { en: "A 90-day habit tracker", tr: "90 günlük alışkanlık takibi" }, // the small line above the title
+  kicker: { en: "A {days}-day habit tracker", tr: "{gün} günlük alışkanlık takibi" }, // the small line above the title; {days} follows the dates
   numerals: "roman",                                             // or "arabic": the months' numbers
   vars: [["accent", "#c8402a"], ...],                             // CSS custom properties
   fontCss: ["red-ring"],                                         // which font files to load
@@ -185,6 +214,8 @@ Node, so the tools use it to print the examples. A config looks like this:
 The studio keeps two preview frames and swaps them, so the page never flashes. When a change only
 touches colours, sizes or custom CSS, the visible page is updated in place without reloading.
 Configs loaded from a file are checked before use, so a shared settings file can't run script.
+A theme, style or example may name a ready-made text instead of writing it out (`title:
+"@title:read-every-night"`); the engine puts in a copy of it, so a saved design keeps its own words.
 
 ## Tools
 
@@ -193,7 +224,7 @@ Python ones, `pip install pymupdf`.
 
 | Command | What it does |
 | --- | --- |
-| `node tools/check.js` | Checks the data and renders every theme × layout and every style in both languages over several periods |
+| `node tools/check.js` | Checks the data (every ready-made text and every `@` reference; every theme has a style; every theme, style and example uses only what the studio's controls can set) and renders every theme × layout and every style in both languages over several periods |
 | `node tools/build-examples.js` | Prints the examples to `examples/<lang>/` and writes the gallery, `index.html` |
 | `python tools/render-previews.py` | Prints each example with Chrome, checks it is one page, saves the gallery previews |
 | `python tools/render-presets.py` | Prints each ready-made style with Chrome, checks it is one page, saves the studio's pictures of them |
@@ -207,6 +238,12 @@ Python ones, `pip install pymupdf`.
 - **A quote:** add an entry to `src/data/quotes.js` with `text`, `author` and `source` (the work
   and passage) in every language. Authors named in `CHAIN.stoics` are listed first in the studio,
   as the Stoics. Only add quotes whose source you can name.
+- **A title, kicker, label or word:** add an entry to `src/data/headings.js` under `title`,
+  `kicker`, `label` or `word`, with a `group` and its `text` in every language (`*stars*` mark
+  emphasis; `{days}` and the other placeholders follow the dates). It appears in the studio's
+  Ready-made menus; use it in a theme or example as `"@title:<id>"`.
+- **A control:** a CSS custom property a theme, style or example sets must be one the studio can
+  set. Add a new one to `src/data/controls.js` and give it a control in `src/studio.js`.
 - **A painting:** add it to `src/data/paintings.js` with its Commons `file` name, then run
   `node tools/fetch-paintings.js` and `python tools/make-thumbs.py`.
 - **An example:** add an entry to `src/data/examples.js` with a `group`, a `style` (or a `theme`

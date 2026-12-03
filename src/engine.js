@@ -40,11 +40,44 @@
   const fx = (n, d) => n.toFixed(d);
   const r2 = n => Math.round(n * 100) / 100;
   const titleHtml = md => esc(md).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  // the same *emphasis* in every other text field: italic, in the accent colour
+  const textHtml = md => esc(md).replace(/\*([^*]+)\*/g, '<em class="e">$1</em>');
+  const unstar = s => String(s).replace(/\*/g, "");
+
+  // Placeholders: in every text field (title, kicker, words, labels, lines, quotes of your own) a
+  // name in braces is filled in from the dates. Both languages' names work in both languages.
+  const TOKENS = {
+    days: "gün", "days-word": "gün-yazıyla", "Days-word": "Gün-yazıyla",
+    weeks: "hafta", "weeks-word": "hafta-yazıyla", "Weeks-word": "Hafta-yazıyla",
+    months: "ay", "months-word": "ay-yazıyla", "Months-word": "Ay-yazıyla",
+    year: "yıl",
+  };
+  function tokenValues(P, S) {
+    const wk = Math.round(P.N / 7), v = {
+      days: P.N, "days-word": S.words(P.N), "Days-word": S.cap(S.words(P.N)),
+      weeks: wk, "weeks-word": S.words(wk), "Weeks-word": S.cap(S.words(wk)),
+      months: P.k, "months-word": S.words(P.k), "Months-word": S.cap(S.words(P.k)),
+      year: P.start.getUTCFullYear(),
+    };
+    for (const [en, tr] of Object.entries(TOKENS)) v[tr] = v[en];
+    return v;
+  }
+  const fillTokens = (s, v) => s.indexOf("{") < 0 ? s : s.replace(/\{([^{}\s]+)\}/g, (m, k) => Object.prototype.hasOwnProperty.call(v, k) ? String(v[k]) : m);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const deepCopy = o => JSON.parse(JSON.stringify(o));
   // A text field in the page's language
   const tx = (v, lang) => v == null ? "" : typeof v === "object"
     ? String(v[lang] ?? v.en ?? Object.values(v)[0] ?? "") : String(v);
+  // A ready-made text named by reference ("@title:<id>", "@kicker:<id>", "@label:<id>", "@word:<id>",
+  // src/data/headings.js) becomes a copy of that text; anything else is returned as it is
+  const REF = /^@(title|kicker|label|word):([a-z0-9-]+)$/;
+  const libText = (kind, id) => { const e = ((D().headings || {})[kind] || {})[id]; return e ? e.text : null; };
+  function deref(v) {
+    if (typeof v === "string") { const m = REF.exec(v); const t = m && libText(m[1], m[2]); return t ? deepCopy(t) : v; }
+    if (Array.isArray(v)) return v.map(deref);
+    if (v && typeof v === "object") { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = deref(x); return o; }
+    return v;
+  }
   const hasLang = l => typeof l === "string" && Object.prototype.hasOwnProperty.call(D().i18n, l);
   const strings = lang => D().i18n[hasLang(lang) ? lang : "en"].page;
 
@@ -259,7 +292,7 @@
   function presetConfig(themeId, layoutId, lang) {
     const t = themeById(themeId);
     const picks = {};
-    for (const l of D().layouts) picks[l.id] = t.picks[l.id] ? deepCopy(t.picks[l.id]) : derivePicks(t, l.id);
+    for (const l of D().layouts) picks[l.id] = t.picks[l.id] ? deref(t.picks[l.id]) : derivePicks(t, l.id);
     const layout = layoutById(layoutId) ? layoutId : (D().layouts.find(l => l.set === Math.min(t.set, 2)) || D().layouts[0]).id;
     return {
       v: 2,
@@ -268,8 +301,8 @@
       theme: t.id,
       name: deepCopy(t.name),
       period: Object.assign({}, DEFAULT_PERIOD),
-      kicker: deepCopy(t.kicker),
-      title: deepCopy(t.title),
+      kicker: deref(t.kicker),
+      title: deref(t.title),
       numerals: t.numerals,
       vars: deepCopy(t.vars),
       fontCss: [t.id],
@@ -324,8 +357,8 @@
   // Changes on top of a preset: { title, kicker, numerals, vars: { name: value }, picks: {...} }
   function applyChanges(c, ch) {
     if (!ch) return c;
-    for (const k of ["kicker", "title", "numerals"]) if (ch[k] != null) c[k] = deepCopy(ch[k]);
-    if (ch.picks) Object.assign(c.picks[c.layout], deepCopy(ch.picks));
+    for (const k of ["kicker", "title", "numerals"]) if (ch[k] != null) c[k] = deref(ch[k]);
+    if (ch.picks) Object.assign(c.picks[c.layout], deref(ch.picks));
     for (const [k, v] of Object.entries(ch.vars || {})) {
       const x = c.vars.find(e => e[0] === k); if (x) x[1] = v; else c.vars.push([k, v]);
     }
@@ -370,23 +403,17 @@
     const N = P.N;
     const quotes = Object.assign({}, D().quotes, cfg.custom || {});
     const fmtDate = dt => S.date(dt.getUTCDate(), dt.getUTCMonth() + 1, dt.getUTCFullYear());
+    const tokens = tokenValues(P, S);
     const ctx = {
       cfg, P, N, S, lang, start: P.start, months: P.months, quotes, hasOut: P.partial, dyn: "",
       photos: opts.photos || {},
       prefix: opts.prefix == null ? "" : opts.prefix,
-      t: v => tx(v, lang),
+      t: v => fillTokens(tx(v, lang), tokens),
       range: `<b>${fmtDate(P.start)}</b> &nbsp;→&nbsp; <b>${fmtDate(P.end)}</b>` +
         (P.on.type === "daily" ? "" : ` &nbsp;·&nbsp; <b class="sched">${esc(S.on(P.on, S.weekdays))}</b>`),
       rangePlain: `${fmtDate(P.start)} → ${fmtDate(P.end)}` + (P.on.type === "daily" ? "" : ` · ${S.on(P.on, S.weekdays)}`),
       rest: P.rest || (() => false),
       seal: `<div class="seal"><span>${N}</span><span>${esc(S.sealDays(N))}</span></div>`,
-      // The themes' own kicker lines are written for 90 days; adapt "90" and its number word to the
-      // chosen length. A kicker the person wrote themselves is printed as it is.
-      num: s => {
-        if (N === 90 || s !== tx(themeById(cfg.theme).kicker, lang)) return s;
-        const w90 = S.words(90), wN = S.words(N);
-        return String(s).replace(/\b90\b/g, String(N)).split(S.cap(w90)).join(S.cap(wN)).split(w90).join(wN);
-      },
     };
     const Q = n => {
       const q = n != null && n !== "" ? quotes[n] : null;
@@ -500,8 +527,14 @@
   }
 
   function varsString(cfg, layout) {
-    const vars = cfg.vars.slice();
+    const vars = cfg.vars.map(v => v.slice());
     if (layoutById(layout).set !== 1 && !vars.some(v => v[0] === "hero-bg")) vars.push(["hero-bg", "var(--ink)"]);
+    // a double line needs room for two lines and the gap between them; thinner, it prints as one
+    const st = vars.find(v => v[0] === "mk-style");
+    if (st && st[1] === "double") {
+      const bw = vars.find(v => v[0] === "mk-bw");
+      if (bw) bw[1] = `max(${bw[1]}, .8mm)`; else vars.push(["mk-bw", ".8mm"]);
+    }
     return vars.map(([k, v]) => `--${k}:${v};`).join(" ");
   }
   // ring size and its numeral size
@@ -615,7 +648,7 @@ ${FIT_SCRIPT}
       const quotes = mo.qs.slice(0, perMonth).filter(ctx.has).map(q => `<div class="q"><p>“${ctx.qt(q)}”</p><cite>${ctx.cite(q)}</cite></div>`).join("");
       months += `<div class="month">
       <aside>
-        <div class="theme">${ctx.step(i)}${esc(ctx.t(mo.word))}</div>
+        <div class="theme">${ctx.step(i)}${textHtml(ctx.t(mo.word))}</div>
         <div class="mname">${ctx.mon(m)}<small>${y}</small></div>
         ${quotes}
       </aside>
@@ -635,7 +668,7 @@ ${FIT_SCRIPT}
     const body = `<main class="page">
   <header class="top">
     <div>
-      <div class="kicker">${esc(ctx.num(ctx.t(t.kicker)))}</div>
+      <div class="kicker">${textHtml(ctx.t(t.kicker))}</div>
       <h1>${titleHtml(ctx.t(t.title))}</h1>
       <div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.monthsSteps(k))}</div>
     </div>${opener}
@@ -684,7 +717,7 @@ ${FIT_SCRIPT}
     const body = `<main class="page">
   <header class="top">
     <div>
-      <div class="kicker">${esc(ctx.num(ctx.t(t.kicker)))}</div>
+      <div class="kicker">${textHtml(ctx.t(t.kicker))}</div>
       <h1>${titleHtml(ctx.t(t.title))}</h1>
       <div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.stopsAlong(STOP.length))}</div>
     </div>
@@ -796,7 +829,7 @@ ${FIT_SCRIPT}
       const size = L < 70 ? 27 : L < 125 ? 23 : 19.5;
       hero = `
   <section class="hero">
-    <div class="label">${esc(ctx.t(c.label))}</div>
+    <div class="label">${textHtml(ctx.t(c.label))}</div>
     <blockquote style="font-size: calc(${size}pt * var(--q-scale))">“${text}”</blockquote>
     <cite>${ctx.cite(c.hero)}</cite>
   </section>`;
@@ -838,12 +871,12 @@ ${FIT_SCRIPT}
       const mo = c.months[i] || { word: "", qs: [] };
       const quotes = mo.qs.slice(0, perMonth).filter(ctx.has).map(q => `<div><p>“${ctx.qt(q)}”</p><cite>${ctx.cite(q)}</cite></div>`).join("");
       cols += `<div class="col">
-      <div class="chead"><div class="mname">${ctx.mon(m)}<small>${y}</small></div><div class="theme">${ctx.step(i)}${esc(ctx.t(mo.word))}</div></div>
+      <div class="chead"><div class="mname">${ctx.mon(m)}<small>${y}</small></div><div class="theme">${ctx.step(i)}${textHtml(ctx.t(mo.word))}</div></div>
       ${wdRow(ctx)}<div class="grid">${cells}</div>
       <div class="qs">${quotes}</div>
     </div>`;
     });
-    const words = c.months.slice(0, k).map(m => esc(ctx.S.lower(ctx.t(m.word)))).join(", ");
+    const words = c.months.slice(0, k).map(m => esc(ctx.S.lower(unstar(ctx.t(m.word))))).join(", ");
     const opener = ctx.has(c.opener) ? `
     <figure class="opener">
       <blockquote>“${ctx.qt(c.opener)}”</blockquote>
@@ -857,7 +890,7 @@ ${FIT_SCRIPT}
     const body = `<main class="page">
   <header class="top">
     <div>
-      <div class="kicker">${esc(ctx.num(ctx.t(t.kicker)))}</div>
+      <div class="kicker">${textHtml(ctx.t(t.kicker))}</div>
       <h1>${titleHtml(ctx.t(t.title))}</h1>
       <div class="range">${ctx.range} &nbsp;·&nbsp; ${words}</div>
     </div>${opener}
@@ -887,7 +920,7 @@ ${FIT_SCRIPT}
     <figure class="over"><p class="qtxt">“${ctx.qt(c.over)}”</p><cite>${ctx.cite(c.over)}</cite></figure>` : "";
     const body = `<main class="page n1">
   <section class="hero">${img(ctx, c.img, c.pos, c.zoom)}<div class="shade"></div>${ctx.seal}${over}
-    <div class="hero-txt"><div class="kicker">${esc(ctx.num(ctx.t(t.kicker)))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.nDays(ctx.N))}</div></div>
+    <div class="hero-txt"><div class="kicker">${textHtml(ctx.t(t.kicker))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.nDays(ctx.N))}</div></div>
   </section>
   <section class="body1">
     <div class="cap"><b>${esc(S.nDays(ctx.N))}</b><span>${esc(S.boxHint)}</span></div>
@@ -930,7 +963,7 @@ ${FIT_SCRIPT}
     const q = ctx.has(c.q) ? `<p class="qtxt">“${ctx.qt(c.q)}”</p><cite>${ctx.cite(c.q)}</cite>` : "";
     const body = `<main class="page n2">
   <header class="mhead2">
-    <div><div class="kicker">${esc(ctx.num(ctx.t(t.kicker)))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range}</div></div>
+    <div><div class="kicker">${textHtml(ctx.t(t.kicker))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range}</div></div>
     <div class="note">${esc(S.mosaicNote(ctx.N))}</div>
   </header>
   <section class="mosaic">${img(ctx, c.img, c.pos, c.zoom)}<div class="tiles">${tiles}</div></section>
@@ -996,7 +1029,7 @@ ${FIT_SCRIPT}
     const core = ctx.has(c.center) ? `<p class="qtxt">“${ctx.qt(c.center)}”</p><cite>${ctx.who(c.center)}</cite>` : "";
     const body = `<main class="page n3">
   <header class="head3">${ctx.seal}
-    <div class="kicker">${esc(ctx.num(ctx.t(t.kicker)))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(ringText)}</div>
+    <div class="kicker">${textHtml(ctx.t(t.kicker))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(ringText)}</div>
   </header>
   <section class="orbit">${svg}
     <div class="disc">${img(ctx, c.img, c.pos, c.zoom)}</div>
@@ -1032,7 +1065,7 @@ ${FIT_SCRIPT}
       <p class="qtxt">“${ctx.qt(q2)}”</p></div>` : "";
     const what = [pic.title, pic.year].filter(Boolean).map(esc).join(", ");
     const body = `<main class="page n4">
-  <header class="whead">${ctx.seal}<div class="kicker">${esc(ctx.num(ctx.t(t.kicker)))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.nDays(ctx.N))}</div></header>
+  <header class="whead">${ctx.seal}<div class="kicker">${textHtml(ctx.t(t.kicker))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.nDays(ctx.N))}</div></header>
   <div class="main hang frame"><div class="pic">${img(ctx, c.img, c.pos, c.zoom)}</div></div>
   <div class="wall-row">
     <div class="plaque"><div class="who">${esc(pic.artist)}</div><div class="what">${what}</div>${pic.user ? "" : `<div class="lic">${esc(S.publicDomainCommons)}</div>`}${p1}</div>${p2}
@@ -1060,7 +1093,7 @@ ${FIT_SCRIPT}
       const key = c.imgs[i] || c.imgs[0];
       panels += `<div class="panel">
       <div class="arch">${img(ctx, key, c.pos[i] || "50% 50%", zoom)}</div>
-      <div class="phead"><b>${ctx.mon(m)}<small>${y}</small></b><span>${ctx.step(i)}${esc(ctx.t(c.words[i]))}</span></div>
+      <div class="phead"><b>${ctx.mon(m)}<small>${y}</small></b><span>${ctx.step(i)}${textHtml(ctx.t(c.words[i]))}</span></div>
       ${wdRow(ctx)}<div class="grid">${cells}</div>
       <div class="pq">${pq}</div>
     </div>`;
@@ -1068,7 +1101,7 @@ ${FIT_SCRIPT}
     const top = ctx.has(c.top) ? `<figure class="opener"><p class="qtxt">“${ctx.qt(c.top)}”</p><figcaption>${ctx.cite(c.top)}</figcaption></figure>` : "";
     const body = `<main class="page n5">
   <header class="top5">
-    <div><div class="kicker">${esc(ctx.num(ctx.t(t.kicker)))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.panels(k))}</div></div>
+    <div><div class="kicker">${textHtml(ctx.t(t.kicker))}</div><h1>${titleHtml(ctx.t(t.title))}</h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.panels(k))}</div></div>
     ${ctx.seal}
     ${top}
   </header>
@@ -1105,7 +1138,7 @@ ${FIT_SCRIPT}
   }
   const pathD = (pts, every) => pts.filter((_, i) => i % (every || 8) === 0 || i === pts.length - 1)
     .map((p, i) => `${i ? "L" : "M"}${fx(p[0], 2)},${fx(p[1], 2)}`).join(" ");
-  const headBlock = (ctx, extra) => `<div class="kicker">${esc(ctx.num(ctx.t(ctx.cfg.kicker)))}</div><h1>${titleHtml(ctx.t(ctx.cfg.title))}</h1><div class="range">${ctx.range}${extra ? " &nbsp;·&nbsp; " + esc(extra) : ""}</div>`;
+  const headBlock = (ctx, extra) => `<div class="kicker">${textHtml(ctx.t(ctx.cfg.kicker))}</div><h1>${titleHtml(ctx.t(ctx.cfg.title))}</h1><div class="range">${ctx.range}${extra ? " &nbsp;·&nbsp; " + esc(extra) : ""}</div>`;
 
   // Book of Hours
   function bookOfHours(ctx) {
@@ -1127,7 +1160,7 @@ ${FIT_SCRIPT}
       const q = c.quotes[i];
       rows += `<div class="bk-m">
       <div class="mini"><div class="arch">${img(ctx, key, (c.pos || [])[i] || "50% 50%", c.zoom ? c.zoom[i] : undefined)}</div><div class="cap">${label(ctx, key, false)}</div></div>
-      <div><div class="bk-h"><b>${ctx.mon(m)}<small>${y}</small></b><span>${ctx.step(i)}${esc(ctx.t(c.words[i]))}</span></div>
+      <div><div class="bk-h"><b>${ctx.mon(m)}<small>${y}</small></b><span>${ctx.step(i)}${textHtml(ctx.t(c.words[i]))}</span></div>
         ${ctx.has(q) ? `<p class="qtxt bk-q">“${ctx.qt(q)}”<cite>${ctx.cite(q)}</cite></p>` : ""}
         ${wdRow(ctx)}<div class="grid">${cells}</div></div>
     </div>`;
@@ -1135,7 +1168,7 @@ ${FIT_SCRIPT}
     ctx.dyn += "\n  .mini .cap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }";
     const body = `<main class="page t1"><div class="border"></div>
   <header class="ht">${initial ? `<div class="initial">${esc(initial)}</div>` : ""}
-    <div><div class="kicker">${esc(ctx.num(ctx.t(t.kicker)))}</div><h1><span class="rest">${titleHtml(rest)}</span></h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.miniatures(k))}</div></div>
+    <div><div class="kicker">${textHtml(ctx.t(t.kicker))}</div><h1><span class="rest">${titleHtml(rest)}</span></h1><div class="range">${ctx.range} &nbsp;·&nbsp; ${esc(S.miniatures(k))}</div></div>
   </header>
   ${ctx.has(c.top) ? `<div class="rubric">${qblock(ctx, c.top)}</div>` : ""}
   <section class="bk">${rows}</section>
@@ -1515,7 +1548,7 @@ ${FIT_SCRIPT}
       const cells = monthGrid(ctx, y, m, (d, ix, cls) => `<div class="${cls.join(" ")}"><span class="ring">${d}</span></div>`);
       const yr = i === 0 || m === 1 ? `<small>${y}</small>` : "";
       months += `<div class="ym"><div class="yh"><b>${ctx.mon(m)}</b>${yr}</div>${wdRow(ctx)}<div class="grid">${cells}</div>` +
-        (note ? `<div class="yn"><span>${esc(note)}</span></div>` : "") + "</div>";
+        (note ? `<div class="yn"><span>${textHtml(note)}</span></div>` : "") + "</div>";
     });
     const top = ctx.has(c.q) ? `<figure class="opener">${qblock(ctx, c.q)}</figure>` : "";
     const band = hasImg ? `<div class="band">${img(ctx, c.img, c.pos, c.zoom)}</div>` : "";
@@ -1590,7 +1623,7 @@ ${FIT_SCRIPT}
       const q = c.quotes[i];
       marks += `<div class="bm"><span class="hole"></span>
       <div class="pic">${img(ctx, key, (c.pos || [])[i] || "50% 50%", c.zoom ? c.zoom[i] : undefined)}</div>
-      <div class="bh"><b>${ctx.mon(m)}<small>${y}</small></b><span>${ctx.step(i)}${esc(ctx.t(c.words[i]))}</span></div>
+      <div class="bh"><b>${ctx.mon(m)}<small>${y}</small></b><span>${ctx.step(i)}${textHtml(ctx.t(c.words[i]))}</span></div>
       <div class="list">${rows}</div>
       ${ctx.has(q) ? `<div class="pq">${qblock(ctx, q)}</div>` : ""}
     </div>`;
@@ -1631,7 +1664,7 @@ ${FIT_SCRIPT}
   }
 
   (G.CHAIN ??= {}).engine = {
-    render, presetConfig, styleConfig, styleById, STYLE_FILTERS, styleOrder, exampleConfig, fontCssFor, FONT_ROLES, derivePicks, quotePool, themeById, layoutById, imagePos, normalize, periodInfo,
+    render, deref, REF, TOKENS, presetConfig, styleConfig, styleById, STYLE_FILTERS, styleOrder, exampleConfig, fontCssFor, FONT_ROLES, derivePicks, quotePool, themeById, layoutById, imagePos, normalize, periodInfo,
     supports, themeImgs, tx, hasLang, sanitize, ROMAN, MIN_DAYS, MAX_DAYS, MAX_MONTHS, HALF_YEAR, DEFAULT_THEME, DEFAULT_LAYOUT, PHOTO,
   };
 })(typeof window !== "undefined" ? window : globalThis);

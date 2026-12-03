@@ -22,7 +22,12 @@
   };
   const layoutOf = E.layoutById;
   // keys typed into a field are text, not shortcuts
-  const typing = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  const typing = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || !!document.activeElement.closest(".pk");
+  // a field you type into keeps the browser's own undo; everywhere else (a slider, a box, a menu,
+  // the page preview) Ctrl+Z and Ctrl+Y step through the studio's changes
+  const TEXT_TYPES = /^(text|search|number|email|url|tel|password|date)$/;
+  const writing = () => { const a = document.activeElement;
+    return a.tagName === "TEXTAREA" || a.isContentEditable || (a.tagName === "INPUT" && TEXT_TYPES.test(a.type)); };
   const thumb = k => !k ? "" : k.startsWith(E.PHOTO) ? (P.get(k.slice(E.PHOTO.length)) || {}).thumb || "" : `assets/thumbs/${k}.jpg`;
 
   // ------------------------------------------------------------ language
@@ -114,6 +119,8 @@
     "hero-bg": "var(--ink)", frame: "#2a221b", "q-scale": "1", "num-scale": "1", "h1-scale": "1",
     "mname-scale": "1", "mk-bw": ".35mm", "mk-style": "solid", "mk-radius": "50%", "sq-radius": "1.2mm",
     "q-style": "italic", "h1-em-style": "italic", "h1-weight": "800", "q-weight": "400", "qb-weight": "500",
+    "h1-em-weight": "500", "mname-weight": "600", "num-weight": "600",
+    "we-bg": "var(--tint)", "ms-color": "var(--accent)", gold: "#b48a2c",
   };
   const getVar = k => { const v = cfg.vars.find(x => x[0] === k); return v ? v[1] : DEFAULTS[k]; };
   const setVar = (c, k, val) => {
@@ -129,14 +136,13 @@
     return v && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : "#000000";
   }
 
-  const COLORS = ["paper", "ink", "accent", "accent-soft", "qcolor", "muted", "line", "tint", "we-color", "soft", "mk-color", "hero-bg", "frame"];
-  const PALETTE_KEYS = COLORS.concat(["gold", "night", "shade-to"]);
+  // what the controls can set: src/data/controls.js (tools/check.js keeps every example within it)
+  const CTL = C.controls;
+  const COLORS = CTL.colors, PALETTE_KEYS = CTL.colors;
   const FONT_ROLES = ["display", "display-alt", "serif", "sans", "num"];
-  const SHAPES = [   // [border-radius of rings, name key, radius of squares]
-    ["50%", "circle", "1.2mm"], ["0", "square", "0"], ["2.4mm", "rounded", ".8mm"],
-    ["62% 0", "leaf", "3.5mm 0"], ["50% 50% .7mm .7mm", "arch", "3mm 3mm .5mm .5mm"],
-    ["50% 50% 50% 0", "drop", "3mm 3mm 3mm 0"],
-  ];
+  const SHAPES = CTL.shapes, CORNERS = CTL.corners, WEIGHTS = CTL.weights;
+  // a menu always offers the value the page has now, even one no option names
+  const withCurrent = (options, value, label) => options.some(o => o[0] === String(value)) || value == null ? options : options.concat([[String(value), label || String(value)]]);
   const fontFamily = v => { const m = v && v.match(/^"([^"]+)"/); return m ? m[1] : ""; };
   const recomputeFontCss = c => { c.fontCss = E.fontCssFor(c); };
 
@@ -166,6 +172,7 @@
     }
     sel.value = value == null ? "" : String(value);
     if (value != null && !Q[value]) sel.value = "";
+    sel._draw = drawQuote;
     return sel;
   }
 
@@ -245,10 +252,17 @@
   const isWord = path => path[path.length - 1] === "word" || path[0] === "words";
   // a text field for a word or a label in the layout's picks; path leads to it inside picks[layout]
   function pickText(label, path) {
-    return h("label", { class: "f" }, h("span", {}, label),
+    const last = path[path.length - 1];
+    const field = h("label", { class: "f" }, h("span", {}, label),
       h("input", { type: "text", value: ptx(getP(cfg.picks[cfg.layout], path)),
-        oninput: e => change(c => setText(getP(c.picks[c.layout], path.slice(0, -1)), path[path.length - 1], e.target.value),
+        oninput: e => change(c => setText(getP(c.picks[c.layout], path.slice(0, -1)), last, e.target.value),
           { field: cfg.layout + ":" + path.join(".") }) }));
+    const set = text => change(c => { getP(c.picks[c.layout], path.slice(0, -1))[last] = text; }, { rebuild: true });
+    if (isWord(path)) return libField(field, "word", getP(cfg.picks[cfg.layout], path), set);
+    if (last !== "label" && last !== "note") return field;
+    // the word over a big quote, or the line under each month: ready-made ones, mottos or lines first
+    return libField(field, "label", getP(cfg.picks[cfg.layout], path),
+      text => change(c => { getP(c.picks[c.layout], path.slice(0, -1))[last] = text; }, { rebuild: true }), last === "note" ? "line" : "motto");
   }
   function buildWords() {
     const box = $("words"); box.textContent = "";
@@ -269,14 +283,8 @@
         if (kind === "t") {
           g.append(pickText(label, path));
         } else {
-          const cur = getP(Pk, path);
-          const prev = h("div", { class: "preview" }, cite(Q[cur]));
-          const sel = quoteSelect(cur, v => {
-            change(c => setP(c.picks[c.layout], path, toId(v)));
-            prev.textContent = cite(allQuotes()[v]);
-          });
-          sel.setAttribute("aria-label", label);
-          g.append(h("div", { class: "slot" }, h("span", {}, label), sel, prev));
+          const sel = quoteSelect(getP(Pk, path), v => change(c => setP(c.picks[c.layout], path, toId(v))));
+          g.append(h("label", { class: "f slot" }, h("span", {}, label), sel));
         }
       }
       box.append(g);
@@ -345,9 +353,11 @@
     else { buildImages(); schedule(); }
     toast(P.persistent() ? T("photosAdded", ids.length) : T("photosSession", ids.length), 5000);
   }
-  const uploadButton = (assign) => h("label", { class: "upload", title: T("uploadHint") },
-    h("input", { type: "file", accept: "image/*", multiple: true, hidden: true, onchange: e => { uploadPhotos(e.target.files, assign); e.target.value = ""; } }),
-    h("span", {}, "+"), h("small", {}, T("addPhoto")));
+  const uploadButton = (assign) => {
+    const input = h("input", { type: "file", accept: "image/*", multiple: true, hidden: true, onchange: e => { uploadPhotos(e.target.files, assign); e.target.value = ""; } });
+    return h("button", { type: "button", class: "upload", title: T("uploadHint"), onclick: () => input.click() },
+      input, h("span", { "aria-hidden": "true" }, "+"), h("small", {}, T("addPhoto")));
+  };
 
   function imageSlot(title, get, set) {
     // get(): { img, pos, zoom }; set(patch)
@@ -448,10 +458,13 @@
   // ------------------------------------------------------------ colours, fonts, rings
   function buildColors() {
     const box = $("colors"); box.textContent = "";
+    // weekends or month starts drawn like any other day have no colour of their own: their field
+    // says so (Day marks turns them back on) instead of showing a colour that prints nowhere
+    const off = { "we-color": getVar("we-color") === "currentColor" && "weekends", "ms-color": getVar("ms-color") === "var(--mk-color)" && "monthStarts" };
     for (const k of COLORS) {
-      const code = h("code", {}, resolveColor(k));
-      box.append(h("label", { class: "color" },
-        h("input", { type: "color", value: resolveColor(k),
+      const code = h("code", {}, off[k] ? T("colorOff") : resolveColor(k));
+      box.append(h("label", { class: "color" + (off[k] ? " off" : ""), title: off[k] ? T("colorOffHint", T(off[k])) : null },
+        h("input", { type: "color", value: resolveColor(k), disabled: !!off[k],
           oninput: e => { code.textContent = e.target.value; change(c => setVar(c, k, e.target.value), { field: "c:" + k }); } }),
         h("div", {}, h("b", {}, T("color_" + k)), code)));
     }
@@ -468,14 +481,261 @@
         oninput: e => { const v = +e.target.value; o.textContent = format(v); onInput(v); } }), o));
   }
   function rangeRow(label, k, min, max, step) {
-    return rangeField(label, min, max, step, parseFloat(getVar(k)) || 1, v => v.toFixed(2),
+    return rangeField(label, min, max, step, parseFloat(getVar(k)) || 1, v => Math.round(v * 100) + "%",
       v => change(c => setVar(c, k, String(v)), { field: "v:" + k }));
   }
-  function selectRow(label, options, value, onchange) {
+  // draw: optional (value, text) => the option drawn with what it does (see richSelect)
+  function selectRow(label, options, value, onchange, draw) {
     const s = h("select", { onchange: e => onchange(e.target.value) },
       options.map(([v, t]) => h("option", { value: v }, t)));
     s.value = value;
-    return h("label", { class: "f" }, h("span", {}, label), s);
+    const row = h("label", { class: "f" }, h("span", {}, label), s);
+    richSelect(s, draw || asText);
+    return row;
+  }
+
+  // ------------------------------------------------------------ menus that show what they do
+  // The <select> stays in the page, unseen: it keeps the value and fires "change", so the rest of
+  // the studio works with it as before. Beside it, a button and a list draw each option with what
+  // choosing it does: a style's colours, a font in itself, a weight in its weight. The keys are a
+  // select's: arrows, Home/End, Enter or Space, Esc, and letters to jump.
+  let pkSeq = 0;
+  const CHEV = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+  // o.label: what the button shows instead of the current choice (a menu that fills a field);
+  // o.anchor: the element the list lines up under (default: the button). A long list (more than
+  // twelve options) has a search field on top: type to narrow it, arrows and Enter to choose.
+  function richSelect(sel, draw, o) {
+    o = o || {};
+    const id = "pk" + (++pkSeq);
+    const lab = sel.closest("label");
+    const name = lab && lab.querySelector("span") ? lab.querySelector("span").textContent.trim() : sel.getAttribute("aria-label") || sel.dataset.name || "";
+    sel.classList.add("pk-native"); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+    const btn = h("button", { type: "button", class: "pk-btn" + (o.label ? " pk-lib" : ""), role: "combobox", "aria-haspopup": "listbox", "aria-expanded": "false" });
+    const list = h("div", { class: "pk-list", id: id + "-l", hidden: true });
+    const box = h("div", { class: "pk-items", role: "listbox" });
+    const search = h("input", { type: "search", class: "pk-q", placeholder: T("searchList"), "aria-label": T("searchList"), autocomplete: "off",
+      spellcheck: "false", "aria-controls": id + "-b" });
+    box.id = id + "-b";
+    const empty = h("p", { class: "pk-none", hidden: true }, T("nothingFound"));
+    list.append(search, box, empty);
+    if (name) { btn.setAttribute("aria-label", name); box.setAttribute("aria-label", name); }
+    const wrap = h("div", { class: "pk" }, btn, list);
+    sel.replaceWith(wrap); wrap.prepend(sel);   // the unseen select stays inside the menu's box
+    // a click anywhere in the label (its text, or an option of the list, which sits inside it) must
+    // not reach the unseen select
+    if (lab) lab.addEventListener("click", e => { if (e.target === search) return; e.preventDefault(); if (!wrap.contains(e.target)) btn.focus(); });
+    const opts = () => Array.from(sel.options);
+    const shown = x => { const n = draw(x.value, x.textContent); return n == null ? h("span", { class: "pk-t" }, x.textContent) : n; };
+    const long = () => sel.options.length > 12;
+    let active = -1, typed = "", typedAt = 0;
+    function paint() {
+      btn.textContent = "";
+      const x = sel.options[sel.selectedIndex];
+      btn.disabled = sel.disabled;
+      btn.append(h("span", { class: "pk-cur" }, o.label ? o.label() : x ? shown(x) : ""));
+      btn.insertAdjacentHTML("beforeend", CHEV);
+    }
+    function fill() {
+      box.textContent = "";
+      let i = 0;
+      const item = x => { const k = i++;
+        return h("div", { class: "pk-o", role: "option", id: `${id}-${k}`, "data-i": k, "aria-selected": String(x.selected),
+          onmousedown: e => e.preventDefault(), onclick: () => choose(k) }, shown(x)); };
+      for (const n of sel.children) {
+        if (n.tagName === "OPTGROUP") {
+          const g = h("div", { class: "pk-g", role: "presentation" }, n.label);
+          box.append(g);
+          for (const x of n.children) box.append(item(x));
+        } else box.append(item(n));
+      }
+    }
+    const visible = () => Array.from(box.querySelectorAll(".pk-o")).filter(el => !el.hidden);
+    // narrow the list to the options whose text holds what was typed; groups with none left go too
+    function filter() {
+      const q = search.value.trim().toLocaleLowerCase(lang);
+      let any = false, group = null, groupHas = false;
+      const endGroup = () => { if (group) group.hidden = !groupHas; };
+      for (const el of box.children) {
+        if (el.classList.contains("pk-g")) { endGroup(); group = el; groupHas = false; continue; }
+        const x = sel.options[+el.dataset.i];
+        el.hidden = !!q && !(x.textContent.toLocaleLowerCase(lang).includes(q)) || (!!q && !x.value);
+        if (!el.hidden) { any = true; groupHas = true; }
+      }
+      endGroup();
+      empty.hidden = any;
+      move(0);
+    }
+    function move(i) {
+      const items = visible();
+      items.forEach(el => el.classList.remove("on"));
+      if (!items.length) { active = -1; return; }
+      active = Math.max(0, Math.min(items.length - 1, i));
+      const el = items[active];
+      el.classList.add("on");
+      (long() ? search : btn).setAttribute("aria-activedescendant", el.id);
+      // keep it in view inside the list, without scrolling the panel
+      if (el.offsetTop < box.scrollTop) box.scrollTop = el.offsetTop - 4;
+      else if (el.offsetTop + el.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = el.offsetTop + el.offsetHeight - box.clientHeight + 4;
+    }
+    const outside = e => { if (!wrap.contains(e.target)) close(false); };
+    // the list floats above everything, under the button (or above it when there is no room below);
+    // scrolling the panel or resizing the window closes it
+    const away = e => { if (e.type === "resize" || !list.contains(e.target)) close(false); };
+    function place() {
+      const r = (o.anchor || btn).getBoundingClientRect(), below = innerHeight - r.bottom - 12, above = r.top - 12;
+      const up = below < 260 && above > below, max = Math.min(o.label ? 420 : 340, Math.max(160, up ? above : below));
+      Object.assign(list.style, { left: r.left + "px", width: r.width + "px", maxHeight: max + "px",
+        top: up ? "" : r.bottom + 4 + "px", bottom: up ? innerHeight - r.top + 4 + "px" : "" });
+    }
+    function open() {
+      fill(); search.value = ""; search.hidden = !long(); empty.hidden = true;
+      list.hidden = false; place();
+      btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-controls", list.id);
+      const items = visible(), cur = items.findIndex(el => +el.dataset.i === sel.selectedIndex);
+      move(Math.max(0, cur));
+      if (long()) search.focus({ preventScroll: true });
+      document.addEventListener("pointerdown", outside, true);
+      document.addEventListener("scroll", away, true); addEventListener("resize", away);
+    }
+    function close(focus) {
+      if (list.hidden) { if (focus) btn.focus(); return; }
+      list.hidden = true; btn.setAttribute("aria-expanded", "false");
+      btn.removeAttribute("aria-activedescendant"); search.removeAttribute("aria-activedescendant");
+      document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("scroll", away, true); removeEventListener("resize", away);
+      if (focus) btn.focus();
+    }
+    function choose(i) {
+      close(true);
+      const x = opts()[i];
+      if (!x || x.disabled || (sel.selectedIndex === i && !o.label)) return;
+      sel.selectedIndex = i; paint();
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    function keys(e) {
+      if (!list.hidden) e.stopPropagation();
+      if (list.hidden) {
+        if (e.target === btn && ["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) { e.preventDefault(); open(); }
+        return;
+      }
+      const n = visible().length;
+      const go = { ArrowDown: active + 1, ArrowUp: active - 1, PageDown: active + 8, PageUp: active - 8 }[e.key] ??
+        (e.target === btn ? { Home: 0, End: n - 1 }[e.key] : undefined);
+      if (go !== undefined) { e.preventDefault(); move(go); }
+      else if (e.key === "Enter" || (e.key === " " && e.target === btn)) {
+        e.preventDefault(); const el = visible()[active]; if (el) choose(+el.dataset.i);
+      }
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === "Tab") close(false);
+      else if (e.target === btn && e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+        typed = (Date.now() - typedAt < 700 ? typed : "") + e.key.toLocaleLowerCase(lang); typedAt = Date.now();
+        const k = visible().findIndex(el => sel.options[+el.dataset.i].textContent.toLocaleLowerCase(lang).startsWith(typed));
+        if (k >= 0) move(k);
+      }
+    }
+    btn.addEventListener("click", () => { if (list.hidden) open(); else close(true); });
+    btn.addEventListener("keydown", keys);
+    search.addEventListener("keydown", keys);
+    search.addEventListener("input", filter);
+    // keep the button in step when the studio sets the value or rebuilds the options
+    const desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+    Object.defineProperty(sel, "value", { configurable: true, get() { return desc.get.call(this); }, set(v) { desc.set.call(this, v); paint(); } });
+    new MutationObserver(paint).observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] });
+    paint();
+    return sel;
+  }
+
+  // what the rich options draw with: font files load the first time a menu needs them
+  const fontLinks = new Set();
+  function useFont(family) {
+    const f = C.fonts.find(x => x.family === family);
+    if (!f) return "";
+    if (!fontLinks.has(f.file)) { fontLinks.add(f.file); document.head.append(h("link", { rel: "stylesheet", href: `assets/fonts/${f.file}.css` })); }
+    return `"${f.family}",${f.fallback}`;
+  }
+  const varOf = (vars, k) => { let v = (vars.find(x => x[0] === k) || [])[1]; for (let i = 0; i < 4 && /^var\(--/.test(v || ""); i++) v = (vars.find(x => x[0] === v.slice(6, -1)) || [])[1]; return v; };
+  const dotsOf = vars => h("span", { class: "pk-dots" }, ...["paper", "ink", "accent", "accent-soft"].map(k => {
+    const i = h("i", {}); i.style.background = varOf(vars, k) || (k === "paper" ? "#ffffff" : "transparent"); return i; }));
+  // a ready-made style: its name in its title font, and its four colours
+  const drawStyle = withFont => (v, t) => {
+    if (!E.styleById(v)) return null;
+    const vars = styleVars(v), n = h("span", { class: "pk-t" }, t);
+    if (withFont) n.style.fontFamily = useFont(fontFamily(varOf(vars, "display")));
+    return h("span", { class: "pk-row" }, n, dotsOf(vars));
+  };
+  // a style's name in its title font only, for taking fonts from it
+  const drawStyleFont = (v, t) => {
+    if (!E.styleById(v)) return null;
+    const n = h("span", { class: "pk-t" }, t);
+    n.style.fontFamily = useFont(fontFamily(varOf(styleVars(v), "display")));
+    return n;
+  };
+  const drawFont = (v, t) => { if (!v) return null; const n = h("span", { class: "pk-t" }, t); n.style.fontFamily = useFont(v); return n; };
+  const drawIn = (role, prop) => (v, t) => {
+    const n = h("span", { class: "pk-t" }, t);
+    n.style.fontFamily = useFont(fontFamily(getVar(role))) || "";
+    n.style[prop] = v;
+    return n;
+  };
+  const asText = () => null;
+  // a quote as it prints: in the page's quote font and style, with its author under it
+  const drawQuote = (v, t) => {
+    const q = allQuotes()[v];
+    if (!q) return h("span", { class: "pk-t pk-ph" }, t);
+    const s = qText(q).replace(/\*/g, ""), n = h("span", { class: "pk-qt" }, s.length > 150 ? s.slice(0, 148).trim() + "…" : s);
+    n.style.fontFamily = useFont(fontFamily(getVar("serif"))) || "";
+    n.style.fontStyle = getVar("q-style") || "italic";
+    return h("span", { class: "pk-quote" }, n, h("span", { class: "pk-qa" }, (/^\d+$/.test(v) ? v + ". " : "") + cite(q)));
+  };
+  // Every menu in the studio is one of these: a select that is not one yet becomes one as soon as
+  // it is in the page, drawn by its _draw (or as plain text)
+  function richAll(root) {
+    root.querySelectorAll("select:not(.pk-native)").forEach(s => richSelect(s, s._draw || asText));
+  }
+  const drawShape = (v, t) => { const i = h("i", { class: "pk-shape" }); i.style.borderRadius = v; return h("span", { class: "pk-row" }, i, h("span", { class: "pk-t" }, t)); };
+  const drawLine = (v, t) => { const i = h("i", { class: "pk-line" }); i.style.borderTopStyle = v; return h("span", { class: "pk-row" }, i, h("span", { class: "pk-t" }, t)); };
+
+  // ------------------------------------------------------------ ready-made titles, kickers, labels
+  // A menu under a text field, grouped like the gallery (src/data/headings.js). Each option is drawn
+  // as it would print: a title in the page's title font with its *emphasis*. Choosing one fills the
+  // field in both languages; the menu shows which one the field holds now, if any.
+  const HD = C.headings;
+  const sameText = (a, b) => !!(a && b && typeof a === "object" && typeof b === "object") &&
+    Object.keys(C.i18n).every(l => a[l] === b[l]);
+  const unstar = s => String(s).replace(/\*/g, "");
+  function drawHeading(kind) {
+    return (v, t) => {
+      const e = HD[kind][v];
+      if (!e) return h("span", { class: "pk-t pk-ph" }, t);
+      const n = h("span", { class: "pk-t" + (kind === "title" ? " pk-title" : "") });
+      ptx(e.text).split("*").forEach((part, i) => n.append(i % 2 ? h("em", {}, part) : part));
+      if (kind === "title") n.style.fontFamily = useFont(fontFamily(getVar("display"))) || "";
+      return n;
+    };
+  }
+  const LIB_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h3v9h-3zM6.5 3.5h3v9h-3zM10.6 3.9l2.8-.8 2.1 8.7-2.8.8z"/></svg>';
+  // box: where the menu goes (inside the field, at its right end); anchor: the field
+  function textLib(kind, current, onPick, first, box, anchor) {
+    const groups = Object.keys(HD.groups).filter(g => Object.values(HD[kind]).some(e => e.group === g));
+    if (first) groups.sort((a, b) => (b === first) - (a === first));
+    const sel = h("select", { "data-name": T("lib_" + kind) },
+      groups.map(g => h("optgroup", { label: tx(HD.groups[g]) },
+        Object.entries(HD[kind]).filter(([, e]) => e.group === g).map(([id, e]) => h("option", { value: id }, unstar(ptx(e.text)))))));
+    const hit = Object.entries(HD[kind]).find(([, e]) => sameText(e.text, current));
+    sel.selectedIndex = -1;
+    if (hit) sel.value = hit[0];
+    sel.addEventListener("change", () => { const e = HD[kind][sel.value]; if (e) onPick(JSON.parse(JSON.stringify(e.text))); });
+    box.replaceChildren(sel);
+    richSelect(sel, drawHeading(kind), { anchor, label: () => {
+      const s = h("span", { class: "pk-libl", html: LIB_ICON }); s.append(T("libBtn")); return s; } });
+    box.querySelector(".pk-btn").title = T("lib_" + kind);
+    return box;
+  }
+  // a text field with the ready-made menu inside it: write your own, or pick one
+  function libField(field, kind, current, onPick, first) {
+    const box = h("div", { class: "tf-lib" });
+    textLib(kind, current, onPick, first, box, field.querySelector("input"));
+    return h("div", { class: "tf" }, field, box);
   }
 
   function buildFonts() {
@@ -484,7 +744,7 @@
       if (!id) return;
       takeFonts(styleVars(id));
       toast(T("fontsTaken", tx(E.styleById(id).name)));
-    }));
+    }, drawStyleFont));
     const fams = C.fonts.map(f => [f.family, f.family]);
     for (const k of FONT_ROLES) {
       const cur = fontFamily(cfg.vars.find(x => x[0] === k)?.[1]);
@@ -494,34 +754,53 @@
         if (f) setVar(c, k, `"${f.family}",${f.fallback}`);
         else if (k === "display-alt") setVar(c, k, null);
         recomputeFontCss(c);
-      })));
+      }), drawFont));
     }
   }
   function buildSizes() {
     const box = $("sizes"); box.textContent = "";
-    box.append(rangeRow(T("quoteSize"), "q-scale", 0.7, 1.4, 0.01));
-    box.append(rangeRow(T("titleSize"), "h1-scale", 0.6, 1.4, 0.01));
-    box.append(rangeRow(T("monthSize"), "mname-scale", 0.7, 1.6, 0.01));
-    box.append(rangeRow(T("numberSize"), "num-scale", 0.7, 1.4, 0.01));
+    // three groups, each naming the same parts in the same order: size, slant, weight
+    box.append(h("div", { class: "sub" }, T("subSize")));
+    for (const [label, k] of [["quoteSize", "q-scale"], ["titleSize", "h1-scale"], ["monthSize", "mname-scale"], ["numberSize", "num-scale"]])
+      box.append(rangeRow(T(label), k, ...CTL.ranges[k]));
     const styles = [["italic", T("italic")], ["normal", T("upright")]];
+    box.append(h("div", { class: "sub" }, T("subSlant")));
     box.append(h("div", { class: "row" },
-      selectRow(T("quotesStyle"), styles, getVar("q-style"), v => change(c => setVar(c, "q-style", v))),
-      selectRow(T("titleEmphasis"), styles, getVar("h1-em-style"), v => change(c => setVar(c, "h1-em-style", v)))));
-    box.append(selectRow(T("titleWeight"), [["400", T("w400")], ["500", T("w500")], ["700", T("w700")], ["800", T("w800")], ["900", T("w900")]],
-      String(getVar("h1-weight")), v => change(c => setVar(c, "h1-weight", v))));
+      selectRow(T("titleEmphasis"), styles, getVar("h1-em-style"), v => change(c => setVar(c, "h1-em-style", v)), drawIn("display", "fontStyle")),
+      selectRow(T("quotesStyle"), styles, getVar("q-style"), v => change(c => setVar(c, "q-style", v)), drawIn("serif", "fontStyle"))));
+    box.append(h("div", { class: "sub" }, T("subWeight")));
+    const weight = (label, k, role) => selectRow(T(label), withCurrent(WEIGHTS.map(w => [w, T("w" + w)]), getVar(k)),
+      String(getVar(k)), v => change(c => setVar(c, k, v)), drawIn(role, "fontWeight"));
+    box.append(h("div", { class: "row" }, weight("titleWeight", "h1-weight", "display"), weight("emWeight", "h1-em-weight", "display")));
+    box.append(h("div", { class: "row" }, weight("monthWeight", "mname-weight", "display"), weight("numberWeight", "num-weight", "num")));
+    box.append(h("div", { class: "row" }, weight("quoteWeight", "q-weight", "serif"), weight("quoteBoldWeight", "qb-weight", "serif")));
   }
 
   function buildRings() {
     const box = $("rings"); box.textContent = "";
     const r = getVar("mk-radius");
     const shape = SHAPES.find(s => s[0] === r) ? r : "50%";
-    box.append(selectRow(T("ringShape"), SHAPES.map(s => [s[0], T("shape_" + s[1])]), shape, v => change(c => {
-      setVar(c, "mk-radius", v); setVar(c, "sq-radius", SHAPES.find(s => s[0] === v)[2]);
-    })));
+    box.append(selectRow(T("ringShape"), withCurrent(SHAPES.map(s => [s[0], T("shape_" + s[1])]), r), SHAPES.find(s => s[0] === r) ? r : r || "50%", v => change(c => {
+      setVar(c, "mk-radius", v); const s = SHAPES.find(s => s[0] === v); if (s) setVar(c, "sq-radius", s[2]);
+    }, { rebuild: true }), drawShape));
+    const sq = getVar("sq-radius") || "1.2mm";
+    box.append(selectRow(T("boxCorners"), withCurrent(CORNERS.map(s => [s[0], T("corner_" + s[1])]), sq), sq,
+      v => change(c => setVar(c, "sq-radius", v)), drawShape));
     box.append(selectRow(T("ringLine"), [["solid", T("solid")], ["double", T("double")], ["dashed", T("dashed")], ["dotted", T("dotted")]],
-      getVar("mk-style"), v => change(c => setVar(c, "mk-style", v))));
-    box.append(rangeField(T("lineWidth"), 0.15, 1.2, 0.05, parseFloat(getVar("mk-bw")) || 0.35, v => v.toFixed(2) + " mm",
+      getVar("mk-style"), v => change(c => setVar(c, "mk-style", v)), drawLine));
+    box.append(rangeField(T("lineWidth"), ...CTL.ranges["mk-bw"], parseFloat(getVar("mk-bw")) || 0.35, v => v.toFixed(2) + " mm",
       v => change(c => setVar(c, "mk-bw", v + "mm"), { field: "mk-bw" })));
+    // weekends: coloured numbers on a shaded ground, coloured numbers only, or like any other day
+    const weMode = getVar("we-color") === "currentColor" ? "none" : getVar("we-bg") === "var(--paper)" ? "colour" : "both";
+    box.append(selectRow(T("weekends"), [["both", T("we_both")], ["colour", T("we_colour")], ["none", T("we_none")]], weMode, v => change(c => {
+      setVar(c, "we-color", v === "none" ? "currentColor" : getVar("we-color") === "currentColor" ? null : getVar("we-color"));
+      setVar(c, "we-bg", v === "both" ? null : "var(--paper)");
+    }, { rebuild: true })));
+    // the first day of each month: in its own colour (Colours → Month start), or like any other day
+    const msMode = getVar("ms-color") === "var(--mk-color)" ? "none" : "on";
+    box.append(selectRow(T("monthStarts"), [["on", T("ms_on")], ["none", T("ms_none")]], msMode, v => change(c => {
+      setVar(c, "ms-color", v === "none" ? "var(--mk-color)" : null);
+    }, { rebuild: true })));
     const code = h("code", {}, resolveColor("mk-color"));
     box.append(h("label", { class: "color" },
       h("input", { type: "color", value: resolveColor("mk-color"),
@@ -710,6 +989,11 @@
   // ------------------------------------------------------------ title, dates, ornaments
   function buildText() {
     $("title").value = $("sTitle").value = ptx(cfg.title); $("kicker").value = ptx(cfg.kicker);
+    // the panel is built again after a choice; the menu that made it keeps the focus
+    const pick = (key, box) => text => { change(c => { c[key] = text; }, { rebuild: true }); $(box).querySelector(".pk-btn").focus(); };
+    for (const [box, kind, input] of [["titleLib", "title", "title"], ["sTitleLib", "title", "sTitle"], ["kickerLib", "kicker", "kicker"]])
+      textLib(kind, cfg[kind], pick(kind, box), null, $(box), $(input));
+    showKicker(hasKicker);
     $("pageLang").value = cfg.lang;
     buildPeriod();
     $("numerals").value = cfg.numerals || "roman";
@@ -731,6 +1015,7 @@
     $("extraOn").addEventListener("change", e => change(c => { c.extraOn = e.target.checked; }));
     $("extra").addEventListener("input", e => change(c => { c.extra = e.target.value; }, { field: "extra" }));
     $("css").addEventListener("input", e => change(c => { c.css = e.target.value; }, { field: "css" }));
+    richSelect($("paletteFrom"), drawStyle(false));
     $("paletteFrom").addEventListener("change", e => {
       const id = e.target.value;
       if (!E.styleById(id)) return;
@@ -745,7 +1030,7 @@
       if (!(e.ctrlKey || e.metaKey)) return;
       // Ctrl+P prints the tracker, never the studio, even from a text field
       if (e.key.toLowerCase() === "p") { e.preventDefault(); printNow(); return; }
-      if (typing()) return;
+      if (writing()) return;
       if (e.key.toLowerCase() === "z" && !e.shiftKey) { e.preventDefault(); stepHistory(undo, redo); }
       else if (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey)) { e.preventDefault(); stepHistory(redo, undo); }
     });
@@ -782,7 +1067,7 @@
     sc.value = Math.min(E.MAX_MONTHS, Math.max(1, p.count || 3));
     $("sdate").value = iso(info.start); $("sdays").value = info.N; $("edate").value = iso(info.end);
     const chips = $("dchips"); chips.textContent = "";
-    DAY_CHIPS.forEach(n => chips.append(h("button", { type: "button", class: n === info.N ? "on" : "", onclick: () => setPeriod({ mode: "days", days: n }) }, T("nDays", n))));
+    DAY_CHIPS.forEach(n => chips.append(h("button", { type: "button", class: n === info.N ? "on" : "", "aria-pressed": String(n === info.N), onclick: () => setPeriod({ mode: "days", days: n }) }, T("nDays", n))));
     buildSchedule(info.on);
   }
 
@@ -804,7 +1089,7 @@
   }
   function quickChips(box, list, chosen, onPick) {
     box.textContent = "";
-    for (const [key, days] of list) box.append(h("button", { type: "button", class: sameDays(days, chosen) ? "on" : "", onclick: () => onPick(days) }, T(key)));
+    for (const [key, days] of list) box.append(h("button", { type: "button", class: sameDays(days, chosen) ? "on" : "", "aria-pressed": String(sameDays(days, chosen)), onclick: () => onPick(days) }, T(key)));
   }
   function buildSchedule(on) {
     const sel = $("onType");
@@ -945,11 +1230,20 @@
     shown = new Promise(res => { shownDone = res; });
     timer = setTimeout(renderPreview, 0);
   }
+  // A layout that prints no line above the title closes that field, and says so
+  let hasKicker = true;
+  function showKicker(on) {
+    hasKicker = on;
+    $("kickerTf").classList.toggle("off", !on);
+    $("kicker").disabled = !on;
+    const s = $("kickerLib").querySelector("select"); if (s) s.disabled = !on;   // its menu button follows
+  }
   async function renderPreview() {
     const my = ++seq;
     const photos = await enginePhotos();
     if (my !== seq) return;
     const r = E.render(cfg, { preview: true, prefix: "", base: baseHref, photos });
+    showKicker(/class="kicker"/.test(r.html));
     const key = r.html.replace(PATCHABLE, "");
     const done = shownDone;
     clearTimeout(reloadT);
@@ -968,6 +1262,14 @@
   function reload(r, key, my, done) {
     const back = frames[1 - active];
     back.onload = async () => {
+      try {   // keys pressed in the preview reach the studio's shortcuts (undo, redo, print, zoom)
+        back.contentWindow.addEventListener("keydown", e => {
+          const copy = new KeyboardEvent("keydown", { key: e.key, code: e.code, ctrlKey: e.ctrlKey, metaKey: e.metaKey,
+            shiftKey: e.shiftKey, altKey: e.altKey, bubbles: true, cancelable: true });
+          document.dispatchEvent(copy);
+          if (copy.defaultPrevented) e.preventDefault();
+        });
+      } catch (e) { /* not important */ }
       try { await back.contentDocument.fonts.ready; } catch (e) { /* not important */ }
       await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
       if (my !== seq) return;
@@ -1007,10 +1309,10 @@
     for (let i = 0; i < 14 && s > 0.62; i++) {
       s = Math.round((s - 0.04) * 100) / 100;
       change(c => setVar(c, "q-scale", String(s)), { field: "fit" });
-      if (!(await shown)) { buildSizes(); toast(T("fitted", start.toFixed(2), s.toFixed(2))); return; }
+      if (!(await shown)) { buildSizes(); toast(T("fitted", Math.round(start * 100) + "%", Math.round(s * 100) + "%")); return; }
     }
     change(c => setVar(c, "q-scale", String(start)), { field: "fit" });
-    buildFonts();
+    buildSizes();
     toast(T("didNotFit"), 5000);
   }
   // zoom: 1 fits the page to the window; the wheel over the preview and the buttons change it
@@ -1071,7 +1373,7 @@
     shield.addEventListener("pointerup", end); shield.addEventListener("pointercancel", end);
     shield.addEventListener("dblclick", e => setZoom(zoom > 1.001 ? 1 : 2, e.clientX, e.clientY));
     document.addEventListener("keydown", e => {
-      if (typing() || e.altKey) return;
+      if (typing() || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "+" || e.key === "=") { e.preventDefault(); setZoom(zoom * 1.25); }
       else if (e.key === "-") { e.preventDefault(); setZoom(zoom / 1.25); }
       else if (e.key === "0") { e.preventDefault(); setZoom(1); }
@@ -1135,12 +1437,96 @@
   function saveNamed() {
     const name = $("saveName").value.trim() || `${tx(cfg.name)} · ${tx(layoutOf(cfg.layout).name)}`;
     const saved = store.get(KEY.saved) || {};
+    if (saved[name] && !confirm(T("confirmOverwrite", name))) return;
     saved[name] = deep(cfg);
     if (!store.set(KEY.saved, saved)) { toast(T("storageBlocked")); return; }
     $("saveName").value = "";
     renderSaved(); toast(T("savedAs", name));
+    Dir.write(name, saved[name]);
   }
+
+  // ------------------------------------------------------------ a folder for the saved designs
+  // Saved designs live in this browser's storage, which has no path you can open. In Chrome and Edge
+  // you can link a folder of your own: each saved design is then also a file there
+  // (<name>.json), and designs found in it come back into the list. The link is kept (IndexedDB);
+  // the browser asks again for leave to use the folder after it restarts.
+  const Dir = (() => {
+    const can = !!window.showDirectoryPicker;
+    let handle = null, ok = false;
+    const db = () => new Promise((res, rej) => { const r = indexedDB.open("chain-studio-folder", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("h"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    const idb = async (mode, fn) => { const d = await db(); return new Promise((res, rej) => {
+      const t = d.transaction("h", mode), q = fn(t.objectStore("h")); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+    const fileName = name => name.replace(/[\\/:*?"<>|\x00-\x1f]+/g, "-").replace(/^[.\s]+|[.\s]+$/g, "").slice(0, 120) + ".json";
+    async function allowed(ask) {
+      if (!handle) return false;
+      const o = { mode: "readwrite" };
+      ok = (await handle.queryPermission(o)) === "granted" || (ask && (await handle.requestPermission(o)) === "granted");
+      return ok;
+    }
+    async function write(name, design) {
+      if (!handle || !(await allowed(false))) return;
+      try {
+        const f = await handle.getFileHandle(fileName(name), { create: true }), w = await f.createWritable();
+        await w.write(JSON.stringify({ chainStudio: 2, name, design }, null, 1)); await w.close();
+      } catch (e) { toast(T("folderFailed"), 5000); }
+    }
+    async function remove(name) {
+      if (handle && (await allowed(false))) try { await handle.removeEntry(fileName(name)); } catch (e) { /* not there */ }
+    }
+    // both ways: the list's designs into the folder, the folder's designs into the list
+    async function sync() {
+      if (!(await allowed(true))) { render(); return; }
+      const saved = store.get(KEY.saved) || {}, have = new Set();
+      let n = 0;
+      try {
+        for await (const [fname, entry] of handle.entries()) {
+          if (entry.kind !== "file" || !/\.json$/i.test(fname)) continue;
+          have.add(fname);
+          try {
+            const d = JSON.parse(await (await entry.getFile()).text());
+            if (d && d.chainStudio === 2 && typeof d.name === "string" && valid(d.design) && !saved[d.name]) { saved[d.name] = E.sanitize(d.design); n++; }
+          } catch (e) { /* some other JSON file */ }
+        }
+        store.set(KEY.saved, saved);
+        for (const [name, design] of Object.entries(saved)) if (!have.has(fileName(name))) await write(name, design);
+        renderSaved(); toast(T("folderSynced", handle.name, n));
+      } catch (e) { toast(T("folderFailed"), 5000); }
+    }
+    async function link() {
+      try { handle = await window.showDirectoryPicker({ id: "chain-studio-saves", mode: "readwrite" }); }
+      catch (e) { return; }
+      await idb("readwrite", st => st.put(handle, "saves")).catch(() => {});
+      await sync();
+    }
+    async function unlink() {
+      handle = null; ok = false;
+      await idb("readwrite", st => st.delete("saves")).catch(() => {});
+      render();
+    }
+    function render() {
+      const box = $("savedWhere"); if (!box) return;
+      box.textContent = "";
+      if (!can) { box.append(h("p", { class: "note" }, T("savedHere"))); return; }
+      if (!handle) {
+        box.append(h("p", { class: "note" }, T("savedHere") + " " + T("folderWhy")),
+          h("div", { class: "row" }, h("button", { type: "button", class: "btn sm", onclick: link }, T("folderLink"))));
+        return;
+      }
+      box.append(h("p", { class: "note" }, h("b", {}, T("folderIs", handle.name)), " ", ok ? T("folderOn") : T("folderAsk")),
+        h("div", { class: "row" },
+          h("button", { type: "button", class: "btn sm", onclick: sync }, ok ? T("folderSync") : T("folderAllow")),
+          h("button", { type: "button", class: "btn sm", onclick: link }, T("folderOther")),
+          h("button", { type: "button", class: "btn sm", onclick: unlink }, T("folderUnlink"))));
+    }
+    async function init() {
+      if (can) try { handle = (await idb("readonly", st => st.get("saves"))) || null; if (handle) await allowed(false); } catch (e) { handle = null; }
+      render();
+    }
+    return { write, remove, init, render };
+  })();
   function renderSaved() {
+    Dir.render();
     const box = $("saved"); box.textContent = "";
     const saved = store.get(KEY.saved) || {};
     const names = Object.keys(saved);
@@ -1157,6 +1543,7 @@
         h("button", { class: "btn sm", onclick: () => {
           if (!confirm(T("confirmDeleteSave", name))) return;
           const all = store.get(KEY.saved) || {}; delete all[name]; store.set(KEY.saved, all); renderSaved();
+          Dir.remove(name);
         } }, T("delete"))));
     }
   }
@@ -1317,6 +1704,9 @@
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     if (askedLang) cfg.lang = lang;   // a link with ?lang= also sets the page's language
     wireStatic();
+    richAll(document);
+    new MutationObserver(() => richAll(document)).observe(document.body, { childList: true, subtree: true });
+    Dir.init();
     wireModes();
     wireViews();
     wireMenus();

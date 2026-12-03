@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%277.5%27 fill=%27none%27 stroke=%27%23b0432b%27 stroke-width=%273.2%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%277.5%27 fill=%27none%27 stroke=%27%23b0432b%27 stroke-width=%273.2%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
 <title>Don't Break the Chain · Studio</title>
 <meta name="description" content="Design printable A4 habit trackers with Stoic and other quotes and public-domain paintings.">
 <script src="src/appearance.js"></script>
@@ -41,7 +44,8 @@
         </section>
         <section class="blk">
           <h2 data-i18n="secTracker"></h2>
-          <label class="f"><span data-i18n="titleLabel"></span><input type="text" id="sTitle"></label>
+          <div class="tf"><label class="f"><span data-i18n="titleLabel"></span><input type="text" id="sTitle"></label><div class="tf-lib" id="sTitleLib"></div></div>
+          <p class="note" data-i18n="textHelp"></p>
           <div class="sub" data-i18n="secDates"></div>
           <div class="seg" role="radiogroup" data-i18n-aria="lengthMode">
             <button type="button" role="radio" data-mode="months" data-i18n="modeMonths"></button>
@@ -89,8 +93,9 @@
         <details class="acc" id="acc-title">
           <summary><span class="acc-t" data-i18n="secTitle"></span><span class="acc-v" id="val-title"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
           <div class="acc-b">
-            <label class="f"><span data-i18n="titleLabel"></span><input type="text" id="title"></label>
-            <label class="f"><span data-i18n="kickerLabel"></span><input type="text" id="kicker"></label>
+            <div class="tf"><label class="f"><span data-i18n="titleLabel"></span><input type="text" id="title"></label><div class="tf-lib" id="titleLib"></div></div>
+            <div class="tf" id="kickerTf"><label class="f"><span><span data-i18n="kickerLabel"></span><em class="tf-off" data-i18n="notInLayout"></em></span><input type="text" id="kicker"></label><div class="tf-lib" id="kickerLib"></div></div>
+            <p class="note" data-i18n="textHelp"></p>
             <label class="f"><span data-i18n="pageLangLabel"></span>
               <select id="pageLang"><option value="en">English</option><option value="tr">Türkçe</option></select></label>
           </div>
@@ -168,15 +173,15 @@
   <main class="main">
     <div class="bar">
       <div class="views" role="tablist" data-i18n-aria="viewLabel">
-        <button type="button" role="tab" id="view-preview" data-view="preview" aria-controls="stage"><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5h6l3 3v12h-9z"/><path d="M11.5 2.5v3h3M8 10h4.5M8 13h4.5"/></svg><span data-i18n="preview"></span></button>
-        <button type="button" role="tab" id="view-styles" data-view="styles" aria-controls="stylesView"><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></svg><span data-i18n="viewStyles"></span><small class="n" id="nStylesBar"></small></button>
+        <button type="button" role="tab" id="view-preview" data-view="preview" aria-controls="stage" data-i18n-aria="preview"><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5h6l3 3v12h-9z"/><path d="M11.5 2.5v3h3M8 10h4.5M8 13h4.5"/></svg><span data-i18n="preview"></span></button>
+        <button type="button" role="tab" id="view-styles" data-view="styles" aria-controls="stylesView" data-i18n-aria="viewStyles"><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></svg><span data-i18n="viewStyles"></span><small class="n" id="nStylesBar"></small></button>
       </div>
       <div class="title" id="barTitle"></div>
       <div class="warn" id="warn" hidden><span data-i18n="overflow"></span> <button class="btn sm" id="fitBtn" data-i18n="fit"></button></div>
       <button class="btn icon" id="undo" data-i18n-title="undo" data-i18n-aria="undo"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L4 8l4 4"/><path d="M4 8h8a4 4 0 0 1 0 8H9"/></svg></button>
       <button class="btn icon" id="redo" data-i18n-title="redo" data-i18n-aria="redo"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l4 4-4 4"/><path d="M16 8H8a4 4 0 0 0 0 8h3"/></svg></button>
       <div class="split">
-        <button class="btn" id="randBtn" data-i18n-title="randomTitle"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5"/><circle cx="5.5" cy="5.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="5.5" r=".9" fill="currentColor" stroke="none"/><circle cx="5.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg><span data-i18n="random"></span></button>
+        <button class="btn" id="randBtn" data-i18n-title="randomTitle" data-i18n-aria="random"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5"/><circle cx="5.5" cy="5.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="5.5" r=".9" fill="currentColor" stroke="none"/><circle cx="5.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg><span data-i18n="random"></span></button>
         <button class="btn" id="randMenuBtn" data-i18n-title="randMenuTitle" aria-haspopup="true" aria-expanded="false" data-i18n-aria="randMenuTitle"><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
         <div class="pop" id="randMenu" hidden>
           <h3 data-i18n="randomChange"></h3>
@@ -189,11 +194,12 @@
         <div class="pop wide" id="saveMenu" hidden>
           <h3 data-i18n="saveThis"></h3>
           <div class="row">
-            <input type="text" id="saveName" data-i18n-ph="saveNamePh">
+            <input type="text" id="saveName" data-i18n-ph="saveNamePh" data-i18n-aria="saveThis" autocomplete="off">
             <button class="btn primary" id="saveBtn" style="flex:none" data-i18n="save"></button>
           </div>
           <h3 data-i18n="mySaves"></h3>
           <div class="saved" id="saved"></div>
+          <div class="where" id="savedWhere"></div>
           <h3 data-i18n="files"></h3>
           <button class="menu-item" id="saveHtml"><b data-i18n="saveHtml"></b><small data-i18n="saveHtmlHint"></small></button>
           <button class="menu-item" id="exportBtn"><b data-i18n="exportBtn"></b><small data-i18n="exportHint"></small></button>
@@ -201,7 +207,7 @@
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
       </div>
-      <button class="btn primary" id="printBtn"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h8v5"/><rect x="3" y="8" width="14" height="6" rx="1.5"/><path d="M6 12h8v5H6z"/></svg><span data-i18n="print"></span></button>
+      <button class="btn primary" id="printBtn" data-i18n-aria="print"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h8v5"/><rect x="3" y="8" width="14" height="6" rx="1.5"/><path d="M6 12h8v5H6z"/></svg><span data-i18n="print"></span></button>
     </div>
     <div class="work" id="work">
     <div class="stage" id="stage" role="tabpanel" aria-labelledby="view-preview">
@@ -245,6 +251,8 @@
 <script src="src/data/fonts.js"></script>
 <script src="src/data/presets.js"></script>
 <script src="src/data/examples.js"></script>
+<script src="src/data/headings.js"></script>
+<script src="src/data/controls.js"></script>
 <script src="src/i18n.js"></script>
 <script src="src/engine.js"></script>
 <script src="src/photos.js"></script>

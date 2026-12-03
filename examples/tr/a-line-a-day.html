@@ -11,9 +11,10 @@
     --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
     --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
     --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
-    --qcolor:#3d3731; --we-color:var(--accent);
+    --qcolor:#3d3731; --we-color:var(--accent); --we-bg:var(--tint); --ms-color:var(--accent);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  em.e { font-style: italic; color: var(--accent); }
   html, body { background: #e9e5df; }
   body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
@@ -39,7 +40,7 @@
   .wd span.we { color: var(--we-color); }
   .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
   .day { position: relative; display: grid; place-items: center; }
-  .grid .day.we { background: var(--tint); }
+  .grid .day.we { background: var(--we-bg); }
   .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
   .grid .day.first::before { left: 50%; }
   .grid .day.last::before { right: 50%; }
@@ -66,7 +67,7 @@
   .day .wk { position: absolute; bottom: .1mm; left: 0; right: 0; text-align: center; font-family: var(--sans); font-size: 5pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
   .day.we .wk { color: var(--we-color); opacity: .6; }
   .day .mon { position: absolute; top: -.6mm; left: 0; right: 0; text-align: center; font-family: var(--sans); font-size: 5.6pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-  .day.mstart .ring { border-color: var(--accent); }
+  .day.mstart .ring { border-color: var(--ms-color); }
   .day .n { position: absolute; top: .2mm; right: 1mm; font-family: var(--sans); font-size: 5pt; color: var(--soft); }
   .gap { height: var(--gapH); display: flex; align-items: center; justify-content: center; padding: 0 12mm; text-align: center; }
   .gap p { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); font-size: calc(9.2pt * var(--q-scale)); line-height: 1.26; color: var(--qcolor); text-wrap: balance; }
