@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.woff2 binary
+# generated pages: keep them out of diffs and language statistics
+examples/** linguist-generated
+gallery.html linguist-generated

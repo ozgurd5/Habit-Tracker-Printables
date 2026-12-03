@@ -1,0 +1,16 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# tooling
+node_modules/
+__pycache__/
+*.pyc
+.claude/
+
+# printed test output
+*.pdf

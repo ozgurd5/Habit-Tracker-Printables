@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · Not Tomorrow · Ruler</title>
+<link rel="stylesheet" href="../../assets/fonts/knight.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#171614; --muted:#6a655c; --soft:#a8a296; --line:#dad5ca; --tint:#ebe6dc; --accent:#7a1e1e; --accent-soft:#efd9d4; --paper:#f4f0e6; --qcolor:#1f1d1a; --hero-bg:#e9e2d2; --frame:#171614; --display:"Grenze Gotisch",Georgia,serif; --serif:"EB Garamond",Georgia,serif; --sans:"Alegreya Sans SC",system-ui,sans-serif; --num:"EB Garamond",Georgia,serif; --num-weight:600; --num-scale:1.1; --h1-weight:600; --h1-em-style:normal; --h1-em-weight:400; --q-scale:1.1; }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 0; }
+  .y4 .hero { position: relative; height: 148mm; flex: none; background: var(--hero-bg); }
+  .y4 .hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.05) 50%, rgba(0,0,0,.72) 100%); }
+  .y4 .hero .tt { position: absolute; left: 13mm; top: 11mm; color: #fff; }
+  .y4 .hero .tt .kicker { color: #fff; opacity: .9; }
+  .y4 .hero .tt h1 { color: #fff; font-size: calc(24pt * var(--h1-scale)); }
+  .y4 .hero .tt h1 em { color: var(--accent-soft); }
+  .y4 .hero .tt .range, .y4 .hero .tt .range b { color: rgba(255,255,255,.88); }
+  .y4 .hero .big { position: absolute; left: 13mm; right: 13mm; bottom: 9mm; color: #fff; }
+  .y4 .hero .big .qtxt { color: #fff; font-weight: var(--qb-weight); line-height: 1.18; text-wrap: balance; text-shadow: 0 .3mm 1.5mm rgba(0,0,0,.45); }
+  .y4 .hero .big cite { color: rgba(255,255,255,.85); margin-top: 2mm; }
+  .ruler { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 4mm 13mm 0; }
+  .rrow { display: grid; position: relative; border-top: .5mm solid var(--ink); }
+  .tk { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .tk::before { content: ""; width: .3mm; height: 2.4mm; background: var(--ink); }
+  .tk.mon::before { width: .7mm; background: var(--accent); }
+  .tk .d { font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; margin-top: .6mm; }
+  .tk.we .d { color: var(--we-color); }
+  .tk .w { font: 500 4.2pt var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: .4mm; }
+  .tk .b { border: var(--mk-bw) var(--mk-style) var(--mk-color); border-radius: var(--sq-radius); background: var(--paper); margin-top: .9mm; }
+  .tk.final .b { border-color: var(--accent); background: var(--accent-soft); }
+  .tk .m { position: absolute; top: -3.6mm; left: 0; font: 600 5pt var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .y4 .foot { display: flex; align-items: baseline; justify-content: center; gap: 4mm; padding: 3mm 13mm 0; text-align: center; }
+  .y4 .foot .qtxt { font-size: calc(10pt * var(--q-scale)); }
+  .y4 .foot cite { white-space: nowrap; margin-top: 0; color: var(--accent); }
+  .y4 .credit { padding: 2mm 13mm 6mm; text-align: center; }
+
+  /* scaled to the period */
+  .rrow { grid-template-columns: repeat(15, 12.27mm); }
+  .tk .d { font-size: calc(11.65pt * var(--num-scale)); }
+  .tk .b { width: 6mm; height: 6mm; }
+  .day.out .ring, .day.out .idx, .day.out .pin { opacity: .22; }
+</style>
+<style id="custom">
+
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#en-examples">← Gallery</a>
+  <span class="hint">When printing: <b>A4 portrait</b>, margins <b>None</b>, scale <b>100%</b>, <b>Background graphics</b> on.</span>
+  <span class="acts"><a href="../../studio.html?lang=en#example/not-tomorrow">Edit in the studio</a><button onclick="window.print()">Print / PDF</button></span>
+</div>
+<main class="page y4">
+  <section class="hero"><div class="clip"><img src="../../assets/paintings/d2.jpg" alt="Albrecht Dürer, Melencolia I" style="object-position:50% 38%;transform:scale(1.07);transform-origin:50% 38%"></div><div class="shade"></div>
+    <div class="tt"><div class="kicker">Forty days without putting off</div><h1>Not <em>tomorrow</em></h1><div class="range"><b>3 May 2027</b> &nbsp;→&nbsp; <b>11 June 2027</b> &nbsp;·&nbsp; 40 days</div></div>
+    <div class="big"><p class="qtxt" style="font-size:calc(26pt * var(--q-scale))">“While we put things off, life speeds by.”</p><cite>Seneca · Letters 1</cite></div>
+  </section>
+  <section class="ruler"><div class="rrow"><div class="tk mon"><span class="m">May</span><span class="d">3</span><span class="w">Mon</span><span class="b"></span></div><div class="tk"><span class="d">4</span><span class="w">Tue</span><span class="b"></span></div><div class="tk"><span class="d">5</span><span class="w">Wed</span><span class="b"></span></div><div class="tk"><span class="d">6</span><span class="w">Thu</span><span class="b"></span></div><div class="tk"><span class="d">7</span><span class="w">Fri</span><span class="b"></span></div><div class="tk we"><span class="d">8</span><span class="w">Sat</span><span class="b"></span></div><div class="tk we"><span class="d">9</span><span class="w">Sun</span><span class="b"></span></div><div class="tk mon"><span class="d">10</span><span class="w">Mon</span><span class="b"></span></div><div class="tk"><span class="d">11</span><span class="w">Tue</span><span class="b"></span></div><div class="tk"><span class="d">12</span><span class="w">Wed</span><span class="b"></span></div><div class="tk"><span class="d">13</span><span class="w">Thu</span><span class="b"></span></div><div class="tk"><span class="d">14</span><span class="w">Fri</span><span class="b"></span></div><div class="tk we"><span class="d">15</span><span class="w">Sat</span><span class="b"></span></div><div class="tk we"><span class="d">16</span><span class="w">Sun</span><span class="b"></span></div><div class="tk mon"><span class="d">17</span><span class="w">Mon</span><span class="b"></span></div></div><div class="rrow"><div class="tk"><span class="d">18</span><span class="w">Tue</span><span class="b"></span></div><div class="tk"><span class="d">19</span><span class="w">Wed</span><span class="b"></span></div><div class="tk"><span class="d">20</span><span class="w">Thu</span><span class="b"></span></div><div class="tk"><span class="d">21</span><span class="w">Fri</span><span class="b"></span></div><div class="tk we"><span class="d">22</span><span class="w">Sat</span><span class="b"></span></div><div class="tk we"><span class="d">23</span><span class="w">Sun</span><span class="b"></span></div><div class="tk mon"><span class="d">24</span><span class="w">Mon</span><span class="b"></span></div><div class="tk"><span class="d">25</span><span class="w">Tue</span><span class="b"></span></div><div class="tk"><span class="d">26</span><span class="w">Wed</span><span class="b"></span></div><div class="tk"><span class="d">27</span><span class="w">Thu</span><span class="b"></span></div><div class="tk"><span class="d">28</span><span class="w">Fri</span><span class="b"></span></div><div class="tk we"><span class="d">29</span><span class="w">Sat</span><span class="b"></span></div><div class="tk we"><span class="d">30</span><span class="w">Sun</span><span class="b"></span></div><div class="tk mon"><span class="d">31</span><span class="w">Mon</span><span class="b"></span></div><div class="tk"><span class="m">June</span><span class="d">1</span><span class="w">Tue</span><span class="b"></span></div></div><div class="rrow" style="width:122.67mm"><div class="tk"><span class="d">2</span><span class="w">Wed</span><span class="b"></span></div><div class="tk"><span class="d">3</span><span class="w">Thu</span><span class="b"></span></div><div class="tk"><span class="d">4</span><span class="w">Fri</span><span class="b"></span></div><div class="tk we"><span class="d">5</span><span class="w">Sat</span><span class="b"></span></div><div class="tk we"><span class="d">6</span><span class="w">Sun</span><span class="b"></span></div><div class="tk mon"><span class="d">7</span><span class="w">Mon</span><span class="b"></span></div><div class="tk"><span class="d">8</span><span class="w">Tue</span><span class="b"></span></div><div class="tk"><span class="d">9</span><span class="w">Wed</span><span class="b"></span></div><div class="tk"><span class="d">10</span><span class="w">Thu</span><span class="b"></span></div><div class="tk final"><span class="d">11</span><span class="w">Fri</span><span class="b"></span></div></div></section>
+  <footer class="foot"><p class="qtxt">“Most of life slips away while we do wrong, much of it while we do nothing, and all of it while we do something other than what we should.”</p><cite>Seneca · Letters 1</cite></footer>
+  <div class="credit">Images: Albrecht Dürer, <i>Melencolia I</i> (1514) — public domain, Wikimedia Commons</div>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

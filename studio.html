@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · Studio</title>
+<meta name="description" content="Design printable A4 habit trackers with Stoic and other quotes and public-domain paintings.">
+<script src="src/appearance.js"></script>
+<link rel="stylesheet" href="src/studio.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="bar">
+        <a class="btn sm" href="index.html"><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg><span data-i18n="gallery"></span></a>
+        <nav>
+          <div class="lang" id="langSwitch" role="group" data-i18n-aria="language">
+            <button type="button" data-lang="en">EN</button><button type="button" data-lang="tr">TR</button>
+          </div>
+          <button type="button" class="btn sm icon" data-appearance-toggle></button>
+        </nav>
+      </div>
+      <div><h1 data-i18n="brand"></h1><small data-i18n="brandSub"></small></div>
+    </div>
+
+    <div class="mode" role="tablist" data-i18n-aria="modeLabel">
+      <button type="button" role="tab" id="tab-simple" aria-controls="panel-simple" data-mode-tab="simple" data-i18n="modeSimple"></button>
+      <button type="button" role="tab" id="tab-advanced" aria-controls="panel-advanced" data-mode-tab="advanced" data-i18n="modeAdvanced"></button>
+    </div>
+
+    <div class="scroll" id="controls">
+
+      <!-- Simple: when, and a ready-made style -->
+      <div class="panel" role="tabpanel" id="panel-simple" aria-labelledby="tab-simple">
+        <section class="blk now">
+          <h2 data-i18n="secStyle"></h2>
+          <div class="cur" id="curStyle"></div>
+          <button type="button" class="btn primary big" id="browseStyles"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></svg><span data-i18n="browseStyles"></span><small class="n" id="nStylesSide"></small></button>
+          <p class="note" data-i18n="curStyleNote"></p>
+        </section>
+        <section class="blk">
+          <h2 data-i18n="secTracker"></h2>
+          <label class="f"><span data-i18n="titleLabel"></span><input type="text" id="sTitle"></label>
+          <div class="sub" data-i18n="secDates"></div>
+          <div class="seg" role="radiogroup" data-i18n-aria="lengthMode">
+            <button type="button" role="radio" data-mode="months" data-i18n="modeMonths"></button>
+            <button type="button" role="radio" data-mode="days" data-i18n="modeDays"></button>
+          </div>
+          <div id="pm-months" class="row">
+            <label class="f" style="flex:1.4"><span data-i18n="firstMonth"></span><select id="smonth"></select></label>
+            <label class="f"><span data-i18n="year"></span><input type="number" id="syear" min="2000" max="2100"></label>
+            <label class="f"><span data-i18n="howMany"></span><select id="scount"></select></label>
+          </div>
+          <div id="pm-days" class="sec">
+            <div class="row">
+              <label class="f" style="flex:1.4"><span data-i18n="startDate"></span><input type="date" id="sdate"></label>
+              <label class="f"><span data-i18n="numDays"></span><input type="number" id="sdays"></label>
+            </div>
+            <div class="chips" id="dchips"></div>
+            <label class="f"><span data-i18n="orEnd"></span><input type="date" id="edate"></label>
+          </div>
+          <label class="f"><span data-i18n="secOften"></span><select id="onType"></select></label>
+          <div id="on-weekdays" class="sec">
+            <div class="daypick" id="wdPick" role="group" data-i18n-aria="pickWeekdays"></div>
+            <div class="chips" id="wdQuick"></div>
+          </div>
+          <div id="on-weekly"><label class="f"><span data-i18n="timesLabel"></span><select id="onTimes"></select></label></div>
+          <div id="on-monthdays" class="sec">
+            <div class="daypick month" id="mdPick" role="group" data-i18n-aria="pickMonthdays"></div>
+            <div class="chips" id="mdQuick"></div>
+          </div>
+          <div id="on-every"><label class="f"><span data-i18n="everyLabel"></span><select id="onEvery"></select></label></div>
+          <p class="note" id="onNote"></p>
+          <p class="summary" id="rangeNote"></p>
+        </section>
+      </div>
+
+      <!-- Advanced: every part of the page -->
+      <div class="panel" role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" hidden>
+        <p class="lead" data-i18n="advancedNote"></p>
+        <details class="acc" id="acc-layout">
+          <summary><span class="acc-t" data-i18n="secLayout"></span><span class="acc-v" id="val-layout"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <p class="note" data-i18n="layoutNote"></p>
+            <div id="layoutSets" class="sec"></div>
+          </div>
+        </details>
+        <details class="acc" id="acc-title">
+          <summary><span class="acc-t" data-i18n="secTitle"></span><span class="acc-v" id="val-title"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <label class="f"><span data-i18n="titleLabel"></span><input type="text" id="title"></label>
+            <label class="f"><span data-i18n="kickerLabel"></span><input type="text" id="kicker"></label>
+            <label class="f"><span data-i18n="pageLangLabel"></span>
+              <select id="pageLang"><option value="en">English</option><option value="tr">Türkçe</option></select></label>
+          </div>
+        </details>
+        <details class="acc" id="acc-words">
+          <summary><span class="acc-t" data-i18n="secWords"></span><span class="acc-v" id="val-words"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <p class="note" data-i18n="wordsNote"></p>
+            <div id="words" class="sec"></div>
+          </div>
+        </details>
+        <details class="acc" id="acc-quotes">
+          <summary><span class="acc-t" data-i18n="secQuotes"></span><span class="acc-v" id="val-quotes"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <p class="note" data-i18n="quotesNote"></p>
+            <div id="slots" class="sec"></div>
+            <h3 data-i18n="yourQuotesHeading"></h3>
+            <div class="custom" id="custom"></div>
+            <div class="group">
+              <label class="f"><span data-i18n="quoteLabel"></span><textarea class="plain" id="cq-text" rows="3" placeholder="“…”"></textarea></label>
+              <div class="row">
+                <label class="f"><span data-i18n="whoLabel"></span><input type="text" id="cq-who" data-i18n-ph="whoPh"></label>
+                <label class="f"><span data-i18n="sourceLabel"></span><input type="text" id="cq-src" data-i18n-ph="sourcePh"></label>
+              </div>
+              <button class="btn" id="cq-add" data-i18n="addQuote"></button>
+            </div>
+          </div>
+        </details>
+        <details class="acc" id="acc-images">
+          <summary><span class="acc-t" data-i18n="secImages"></span><span class="acc-v" id="val-images"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <div class="sec" id="images"></div>
+          </div>
+        </details>
+        <details class="acc" id="acc-colors">
+          <summary><span class="acc-t" data-i18n="secPalette"></span><span class="acc-v" id="val-colors"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <label class="f"><span data-i18n="paletteFrom"></span><select id="paletteFrom"></select></label>
+            <div class="colors" id="colors"></div>
+          </div>
+        </details>
+        <details class="acc" id="acc-fonts">
+          <summary><span class="acc-t" data-i18n="secFonts"></span><span class="acc-v" id="val-fonts"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <div class="sec" id="fonts"></div>
+          </div>
+        </details>
+        <details class="acc" id="acc-sizes">
+          <summary><span class="acc-t" data-i18n="secSizes"></span><span class="acc-v" id="val-sizes"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <div class="sec" id="sizes"></div>
+          </div>
+        </details>
+        <details class="acc" id="acc-rings">
+          <summary><span class="acc-t" data-i18n="secRings"></span><span class="acc-v" id="val-rings"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <p class="note" data-i18n="ringsNote"></p>
+            <div class="sec" id="rings"></div>
+          </div>
+        </details>
+        <details class="acc" id="acc-code">
+          <summary><span class="acc-t" data-i18n="secCode"></span><span class="acc-v" id="val-code"></span><svg class="ico chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></summary>
+          <div class="acc-b">
+            <label class="f"><span data-i18n="numeralsLabel"></span>
+              <select id="numerals"><option value="roman">I · II · III</option><option value="arabic">01 · 02 · 03</option></select></label>
+            <label class="chk"><input type="checkbox" id="extraOn"> <span data-i18n="extraOn"></span></label>
+            <label class="f"><span data-i18n="extraLabel"></span><textarea id="extra" rows="6" spellcheck="false"></textarea></label>
+            <label class="f"><span data-i18n="cssLabel"></span><textarea id="css" rows="4" spellcheck="false" placeholder=".page { … }"></textarea></label>
+          </div>
+        </details>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="bar">
+      <div class="views" role="tablist" data-i18n-aria="viewLabel">
+        <button type="button" role="tab" id="view-preview" data-view="preview" aria-controls="stage"><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5h6l3 3v12h-9z"/><path d="M11.5 2.5v3h3M8 10h4.5M8 13h4.5"/></svg><span data-i18n="preview"></span></button>
+        <button type="button" role="tab" id="view-styles" data-view="styles" aria-controls="stylesView"><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></svg><span data-i18n="viewStyles"></span><small class="n" id="nStylesBar"></small></button>
+      </div>
+      <div class="title" id="barTitle"></div>
+      <div class="warn" id="warn" hidden><span data-i18n="overflow"></span> <button class="btn sm" id="fitBtn" data-i18n="fit"></button></div>
+      <button class="btn icon" id="undo" data-i18n-title="undo" data-i18n-aria="undo"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L4 8l4 4"/><path d="M4 8h8a4 4 0 0 1 0 8H9"/></svg></button>
+      <button class="btn icon" id="redo" data-i18n-title="redo" data-i18n-aria="redo"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l4 4-4 4"/><path d="M16 8H8a4 4 0 0 0 0 8h3"/></svg></button>
+      <div class="split">
+        <button class="btn" id="randBtn" data-i18n-title="randomTitle"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5"/><circle cx="5.5" cy="5.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="5.5" r=".9" fill="currentColor" stroke="none"/><circle cx="5.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg><span data-i18n="random"></span></button>
+        <button class="btn" id="randMenuBtn" data-i18n-title="randMenuTitle" aria-haspopup="true" aria-expanded="false" data-i18n-aria="randMenuTitle"><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+        <div class="pop" id="randMenu" hidden>
+          <h3 data-i18n="randomChange"></h3>
+          <div id="randOpts"></div>
+          <p class="note" style="margin-top:8px" data-i18n="randomNote"></p>
+        </div>
+      </div>
+      <div class="split">
+        <button class="btn" id="saveMenuBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="saveMenu"></span><svg class="ico sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+        <div class="pop wide" id="saveMenu" hidden>
+          <h3 data-i18n="saveThis"></h3>
+          <div class="row">
+            <input type="text" id="saveName" data-i18n-ph="saveNamePh">
+            <button class="btn primary" id="saveBtn" style="flex:none" data-i18n="save"></button>
+          </div>
+          <h3 data-i18n="mySaves"></h3>
+          <div class="saved" id="saved"></div>
+          <h3 data-i18n="files"></h3>
+          <button class="menu-item" id="saveHtml"><b data-i18n="saveHtml"></b><small data-i18n="saveHtmlHint"></small></button>
+          <button class="menu-item" id="exportBtn"><b data-i18n="exportBtn"></b><small data-i18n="exportHint"></small></button>
+          <button class="menu-item" id="importBtn"><b data-i18n="importBtn"></b><small data-i18n="importHint"></small></button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <button class="btn primary" id="printBtn"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h8v5"/><rect x="3" y="8" width="14" height="6" rx="1.5"/><path d="M6 12h8v5H6z"/></svg><span data-i18n="print"></span></button>
+    </div>
+    <div class="work" id="work">
+    <div class="stage" id="stage" role="tabpanel" aria-labelledby="view-preview">
+      <div class="sheet" id="sheet">
+        <iframe id="fa" data-i18n-title="preview" tabindex="-1"></iframe>
+        <iframe id="fb" data-i18n-title="preview" tabindex="-1" class="hidden"></iframe>
+        <div class="shield" id="shield"></div>
+      </div>
+    </div>
+    <div class="zoom" role="group" data-i18n-aria="zoom">
+      <button type="button" id="zoomOut" data-i18n-title="zoomOut" data-i18n-aria="zoomOut"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+      <button type="button" id="zoomPct" data-i18n-title="zoomFit" data-i18n-aria="zoomFit">100%</button>
+      <button type="button" id="zoomIn" data-i18n-title="zoomIn" data-i18n-aria="zoomIn"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button>
+    </div>
+    <div class="tip" data-i18n="printTip"></div>
+    <section class="sview" id="stylesView" role="tabpanel" aria-labelledby="view-styles" hidden>
+      <div class="sview-in">
+        <div class="sview-head">
+          <div><h2 data-i18n="secStyles"></h2><p class="note" data-i18n="stylesNote"></p></div>
+          <button type="button" class="btn sm" id="closeStyles"><span data-i18n="backToPreview"></span><kbd>Esc</kbd></button>
+        </div>
+        <div class="chips" id="styleFilter" role="group" data-i18n-aria="filterLabel"></div>
+        <div class="sgrid" id="styleCards"></div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <!-- narrow screens: one pane at a time -->
+  <nav class="mnav" id="mnav" data-i18n-aria="viewLabel">
+    <button type="button" data-go="controls"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.8" fill="var(--panel)"/><circle cx="13" cy="10" r="1.8" fill="var(--panel)"/><circle cx="7" cy="15" r="1.8" fill="var(--panel)"/></svg><span data-i18n="paneControls"></span></button>
+    <button type="button" data-go="preview"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5h6l3 3v12h-9z"/><path d="M11.5 2.5v3h3M8 10h4.5M8 13h4.5"/></svg><span data-i18n="panePage"></span></button>
+    <button type="button" data-go="styles"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></svg><span data-i18n="viewStyles"></span></button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAct" hidden></button></div>
+
+<script src="src/data/quotes.js"></script>
+<script src="src/data/paintings.js"></script>
+<script src="src/data/layouts.js"></script>
+<script src="src/data/themes.js"></script>
+<script src="src/data/fonts.js"></script>
+<script src="src/data/presets.js"></script>
+<script src="src/data/examples.js"></script>
+<script src="src/i18n.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/photos.js"></script>
+<script src="src/studio.js"></script>
+</body>
+</html>

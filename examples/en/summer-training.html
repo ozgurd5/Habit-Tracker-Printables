@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · Summer Training · Weeks</title>
+<link rel="stylesheet" href="../../assets/fonts/seasons.css">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 297mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 297mm; height: 210mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#26231d; --muted:#7a7366; --soft:#b3ab9a; --line:#e0dbcf; --tint:#ebe6da; --accent:#9c4a1f; --accent-soft:#f1dccd; --paper:#f6f4ee; --qcolor:#2e2a23; --hero-bg:#2b3a40; --frame:#3b2a1c; --display:"Bitter",Georgia,serif; --serif:"Literata",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif; --num:"Bitter",Georgia,serif; --num-weight:600; --h1-weight:800; --q-scale:.98; }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 0; }
+  .pano { position: relative; height: 62mm; flex: none; background: var(--hero-bg); }
+  .pano .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 45%, rgba(0,0,0,0) 70%); }
+  .pano .ttl { position: absolute; left: 11mm; bottom: 6mm; color: #fff; }
+  .pano .ttl .kicker { color: #fff; opacity: .9; }
+  .pano .ttl h1 { color: #fff; font-size: calc(34pt * var(--h1-scale)); }
+  .pano .ttl h1 em { color: var(--accent-soft); }
+  .pano .ttl .range, .pano .ttl .range b { color: #fff; }
+  .pano .over { position: absolute; right: 10mm; top: 8mm; max-width: 92mm; padding: 3.5mm 4.5mm; background: color-mix(in srgb, var(--paper) 90%, transparent); border-left: .9mm solid var(--accent); }
+  .pano .over .qtxt { font-size: calc(10.5pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); }
+  .weeks { padding: 6mm 11mm 0; flex: none; }
+  .wk-grid { display: grid; }
+  .wk-grid .ml { font: 600 6pt var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); white-space: nowrap; align-self: end; padding-bottom: 1mm; border-left: .3mm solid var(--accent); padding-left: 1.2mm; }
+  .wk-grid .wl { font: 600 6pt var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); align-self: center; }
+  .wk-grid .wl.we { color: var(--we-color); }
+  .wk-grid .c { position: relative; display: grid; place-items: center; }
+  .wk-grid .c.we { background: var(--tint); }
+  .wk-grid .c.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+  .wk-grid .c.mstart .ring { border-color: var(--accent); }
+  .wk-grid .wn { font: 500 4.8pt var(--sans); color: var(--soft); text-align: center; padding-top: .8mm; }
+  .tri { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9mm; padding: 4mm 11mm 0; align-content: center; }
+  .tri > div { border-top: .3mm solid var(--line); padding-top: 2.4mm; }
+  .tri .qtxt { font-size: calc(9.4pt * var(--q-scale)); }
+  .t5 .credit { padding: 0 11mm 6mm; }
+
+  /* scaled to the period */
+  .wk-grid { grid-template-columns: 11mm repeat(14, 18.86mm); grid-template-rows: 5mm repeat(7, 12.5mm); }
+  .wk-grid .ring { width: 10mm; height: 10mm; font-size: calc(10.94pt * var(--num-scale)); }
+  /* rest days: not on the schedule */
+  .rest:not(.out) { opacity: .3; }
+</style>
+<style id="custom">
+
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#en-examples">← Gallery</a>
+  <span class="hint">When printing: <b>A4 landscape</b>, margins <b>None</b>, scale <b>100%</b>, <b>Background graphics</b> on.</span>
+  <span class="acts"><a href="../../studio.html?lang=en#example/summer-training">Edit in the studio</a><button onclick="window.print()">Print / PDF</button></span>
+</div>
+<main class="page t5">
+  <section class="pano"><div class="clip"><img src="../../assets/paintings/g1.jpg" alt="Pieter Bruegel, Hunters in the Snow" style="object-position:50% 58%"></div><div class="shade"></div>
+    <div class="ttl"><div class="kicker">Three months, three sessions a week</div><h1>Summer <em>training</em></h1><div class="range"><b>1 June 2027</b> &nbsp;→&nbsp; <b>31 August 2027</b> &nbsp;·&nbsp; <b class="sched">Mon · Wed · Fri</b> &nbsp;·&nbsp; 92 days, 14 weeks</div></div>
+    <figure class="over"><p class="qtxt">“There are short and simple exercises that tire the body quickly and save time: running, lifting weights, jumping.”</p><cite>Seneca · Letters 15</cite></figure>
+  </section>
+  <section class="weeks"><div class="wk-grid"><div></div><div class="ml" style="grid-column: span 4">June 2027</div><div class="ml" style="grid-column: span 4">July 2027</div><div class="ml" style="grid-column: span 6">August 2027</div><div class="wl">Mon</div><div></div><div class="c"><span class="ring">7</span></div><div class="c"><span class="ring">14</span></div><div class="c"><span class="ring">21</span></div><div class="c"><span class="ring">28</span></div><div class="c"><span class="ring">5</span></div><div class="c"><span class="ring">12</span></div><div class="c"><span class="ring">19</span></div><div class="c"><span class="ring">26</span></div><div class="c"><span class="ring">2</span></div><div class="c"><span class="ring">9</span></div><div class="c"><span class="ring">16</span></div><div class="c"><span class="ring">23</span></div><div class="c"><span class="ring">30</span></div><div class="wl">Tue</div><div class="c rest mstart"><span class="ring">1</span></div><div class="c rest"><span class="ring">8</span></div><div class="c rest"><span class="ring">15</span></div><div class="c rest"><span class="ring">22</span></div><div class="c rest"><span class="ring">29</span></div><div class="c rest"><span class="ring">6</span></div><div class="c rest"><span class="ring">13</span></div><div class="c rest"><span class="ring">20</span></div><div class="c rest"><span class="ring">27</span></div><div class="c rest"><span class="ring">3</span></div><div class="c rest"><span class="ring">10</span></div><div class="c rest"><span class="ring">17</span></div><div class="c rest"><span class="ring">24</span></div><div class="c rest final"><span class="ring">31</span></div><div class="wl">Wed</div><div class="c"><span class="ring">2</span></div><div class="c"><span class="ring">9</span></div><div class="c"><span class="ring">16</span></div><div class="c"><span class="ring">23</span></div><div class="c"><span class="ring">30</span></div><div class="c"><span class="ring">7</span></div><div class="c"><span class="ring">14</span></div><div class="c"><span class="ring">21</span></div><div class="c"><span class="ring">28</span></div><div class="c"><span class="ring">4</span></div><div class="c"><span class="ring">11</span></div><div class="c"><span class="ring">18</span></div><div class="c"><span class="ring">25</span></div><div></div><div class="wl">Thu</div><div class="c rest"><span class="ring">3</span></div><div class="c rest"><span class="ring">10</span></div><div class="c rest"><span class="ring">17</span></div><div class="c rest"><span class="ring">24</span></div><div class="c rest mstart"><span class="ring">1</span></div><div class="c rest"><span class="ring">8</span></div><div class="c rest"><span class="ring">15</span></div><div class="c rest"><span class="ring">22</span></div><div class="c rest"><span class="ring">29</span></div><div class="c rest"><span class="ring">5</span></div><div class="c rest"><span class="ring">12</span></div><div class="c rest"><span class="ring">19</span></div><div class="c rest"><span class="ring">26</span></div><div></div><div class="wl">Fri</div><div class="c"><span class="ring">4</span></div><div class="c"><span class="ring">11</span></div><div class="c"><span class="ring">18</span></div><div class="c"><span class="ring">25</span></div><div class="c"><span class="ring">2</span></div><div class="c"><span class="ring">9</span></div><div class="c"><span class="ring">16</span></div><div class="c"><span class="ring">23</span></div><div class="c"><span class="ring">30</span></div><div class="c"><span class="ring">6</span></div><div class="c"><span class="ring">13</span></div><div class="c"><span class="ring">20</span></div><div class="c"><span class="ring">27</span></div><div></div><div class="wl we">Sat</div><div class="c we rest"><span class="ring">5</span></div><div class="c we rest"><span class="ring">12</span></div><div class="c we rest"><span class="ring">19</span></div><div class="c we rest"><span class="ring">26</span></div><div class="c we rest"><span class="ring">3</span></div><div class="c we rest"><span class="ring">10</span></div><div class="c we rest"><span class="ring">17</span></div><div class="c we rest"><span class="ring">24</span></div><div class="c we rest"><span class="ring">31</span></div><div class="c we rest"><span class="ring">7</span></div><div class="c we rest"><span class="ring">14</span></div><div class="c we rest"><span class="ring">21</span></div><div class="c we rest"><span class="ring">28</span></div><div></div><div class="wl we">Sun</div><div class="c we rest"><span class="ring">6</span></div><div class="c we rest"><span class="ring">13</span></div><div class="c we rest"><span class="ring">20</span></div><div class="c we rest"><span class="ring">27</span></div><div class="c we rest"><span class="ring">4</span></div><div class="c we rest"><span class="ring">11</span></div><div class="c we rest"><span class="ring">18</span></div><div class="c we rest"><span class="ring">25</span></div><div class="c we rest mstart"><span class="ring">1</span></div><div class="c we rest"><span class="ring">8</span></div><div class="c we rest"><span class="ring">15</span></div><div class="c we rest"><span class="ring">22</span></div><div class="c we rest"><span class="ring">29</span></div><div></div></div></section>
+  <section class="tri"><div><p class="qtxt">“Virtue is not only knowledge but practice.”</p><cite>Musonius Rufus · Lecture 6</cite></div><div><p class="qtxt">“Virtue without an adversary withers.”</p><cite>Seneca · On Providence 2</cite></div><div><p class="qtxt">“Keep the faculty of effort alive in you by a little gratuitous exercise every day.”</p><cite>William James · The Principles of Psychology, ch. 4</cite></div></section>
+  <div class="credit">Images: Pieter Bruegel, <i>Hunters in the Snow</i> (1565) — public domain, Wikimedia Commons</div>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

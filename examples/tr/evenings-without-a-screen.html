@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zinciri Kırma · Ekransız Akşamlar · Mozaik</title>
+<link rel="stylesheet" href="../../assets/fonts/quiet-room.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#393936; --muted:#7d7c77; --soft:#b3b1ab; --line:#dcdad5; --tint:#e9e7e2; --accent:#5d6b70; --accent-soft:#e1e5e6; --paper:#f4f3f0; --qcolor:#3c3c39; --hero-bg:#8a8780; --frame:#4a4945; --mk-bw:.25mm; --display:"Libre Franklin",Arial,sans-serif; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Libre Franklin",Arial,sans-serif; --num:"Libre Franklin",Arial,sans-serif; --h1-weight:300; --h1-em-weight:300; --h1-em-style:normal; --num-weight:300; --q-scale:1.14; --q-weight:500; --qb-weight:600; }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 0; }
+  .mhead2 { padding: 11mm 13mm 6mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; flex: none; }
+  .mhead2 h1 { font-size: calc(34pt * var(--h1-scale)); }
+  .mhead2 .note { max-width: 66mm; text-align: right; font-family: var(--sans); font-size: 7pt; color: var(--muted); line-height: 1.45; }
+  .mosaic { position: relative; flex: none; height: 194mm; background: var(--hero-bg); }
+  .tiles { position: absolute; inset: 9mm 8mm; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(9, 1fr); gap: 1.7mm; }
+  .tile { position: relative; border: .45mm solid color-mix(in srgb, var(--paper) 80%, transparent); border-radius: 1mm; display: grid; place-items: center; }
+  .tile .dot { width: 11.2mm; height: 11.2mm; border-radius: var(--mk-radius); background: var(--paper); border: var(--mk-bw) var(--mk-style) var(--mk-color); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--num); font-weight: var(--num-weight); font-size: calc(11pt * var(--num-scale)); color: var(--ink); line-height: 1; box-shadow: 0 .4mm 1.2mm rgba(0,0,0,.35); }
+  .tile.we .dot { color: var(--we-color); background: color-mix(in srgb, var(--tint) 60%, var(--paper)); }
+  .tile .dot small { font: 600 4.2pt var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .5mm; }
+  .tile .tag { position: absolute; top: .9mm; left: .9mm; padding: .3mm 1mm; border-radius: .6mm; background: var(--accent); color: #fff; font: 600 4.8pt var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+  .tile .n { position: absolute; top: .9mm; right: .9mm; padding: .3mm .9mm; border-radius: .6mm; background: color-mix(in srgb, var(--paper) 85%, transparent); font: 600 4.6pt var(--sans); color: var(--ink); }
+  .tile.mstart .dot { border-color: var(--accent); border-width: max(var(--mk-bw), .5mm); }
+  .tile.final { border-color: var(--accent); border-width: .7mm; }
+  .tile.final .dot { background: var(--accent-soft); border-color: var(--accent); }
+  .mfoot { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 3mm 18mm 6mm; }
+  .mfoot .qtxt { font-size: calc(14pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); text-wrap: balance; }
+  .mfoot cite { color: var(--accent); margin-top: 2mm; }
+  .mfoot .credit { margin-top: 3.5mm; }
+
+  /* scaled to the period */
+  .tiles { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr); }
+  .tile .dot { width: 14mm; height: 14mm; font-size: calc(13.75pt * var(--num-scale)); }
+  .tile .dot small { font-size: 5.25pt; } .tile .tag { font-size: 6pt; } .tile .n { font-size: 5.75pt; }
+  .day.out .ring, .day.out .idx, .day.out .pin { opacity: .22; }
+</style>
+<style id="custom">
+
+  h1 { letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#tr-examples">← Galeri</a>
+  <span class="hint">Yazdırırken: <b>A4 dikey</b>, kenar boşlukları <b>Yok</b>, ölçek <b>%100</b>, <b>Arka plan grafikleri</b> açık.</span>
+  <span class="acts"><a href="../../studio.html?lang=tr#example/evenings-without-a-screen">Stüdyoda düzenle</a><button onclick="window.print()">Yazdır / PDF</button></span>
+</div>
+<main class="page n2">
+  <header class="mhead2">
+    <div><div class="kicker">Ekransız otuz akşam</div><h1>Boş bir <em>oda</em></h1><div class="range"><b>1 Mart 2027</b> &nbsp;→&nbsp; <b>30 Mart 2027</b></div></div>
+    <div class="note">Tablonun üstünde 30 kare. Her kare bir gün; yaptığın günün dairesini çarpıyla kapat.</div>
+  </header>
+  <section class="mosaic"><div class="clip"><img src="../../assets/paintings/a1.jpg" alt="Vilhelm Hammershøi, Strandgade'deki Evde Bir Oda" style="object-position:50% 50%"></div><div class="tiles"><div class="tile mstart"><span class="tag">Mar</span><span class="dot">1<small>Pzt</small></span></div><div class="tile"><span class="dot">2<small>Sal</small></span></div><div class="tile"><span class="dot">3<small>Çar</small></span></div><div class="tile"><span class="dot">4<small>Per</small></span></div><div class="tile"><span class="dot">5<small>Cum</small></span></div><div class="tile we"><span class="dot">6<small>Cmt</small></span></div><div class="tile we"><span class="dot">7<small>Paz</small></span></div><div class="tile"><span class="dot">8<small>Pzt</small></span></div><div class="tile"><span class="dot">9<small>Sal</small></span></div><div class="tile"><span class="n">10</span><span class="dot">10<small>Çar</small></span></div><div class="tile"><span class="dot">11<small>Per</small></span></div><div class="tile"><span class="dot">12<small>Cum</small></span></div><div class="tile we"><span class="dot">13<small>Cmt</small></span></div><div class="tile we"><span class="dot">14<small>Paz</small></span></div><div class="tile"><span class="dot">15<small>Pzt</small></span></div><div class="tile"><span class="dot">16<small>Sal</small></span></div><div class="tile"><span class="dot">17<small>Çar</small></span></div><div class="tile"><span class="dot">18<small>Per</small></span></div><div class="tile"><span class="dot">19<small>Cum</small></span></div><div class="tile we"><span class="n">20</span><span class="dot">20<small>Cmt</small></span></div><div class="tile we"><span class="dot">21<small>Paz</small></span></div><div class="tile"><span class="dot">22<small>Pzt</small></span></div><div class="tile"><span class="dot">23<small>Sal</small></span></div><div class="tile"><span class="dot">24<small>Çar</small></span></div><div class="tile"><span class="dot">25<small>Per</small></span></div><div class="tile"><span class="dot">26<small>Cum</small></span></div><div class="tile we"><span class="dot">27<small>Cmt</small></span></div><div class="tile we"><span class="dot">28<small>Paz</small></span></div><div class="tile"><span class="dot">29<small>Pzt</small></span></div><div class="tile final"><span class="n">30</span><span class="dot">30<small>Sal</small></span></div></div></section>
+  <footer class="mfoot"><div class="seal"><span>30</span><span>GÜN</span></div><p class="qtxt">“İnsanın bütün mutsuzluğu tek bir şeyden gelir: Bir odada sessizce oturmayı bilmemek.”</p><cite>Blaise Pascal · Düşünceler 139</cite><div class="credit">Görsel: Vilhelm Hammershøi, <i>Strandgade'deki Evde Bir Oda</i> (1901) — kamu malı, Wikimedia Commons</div></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

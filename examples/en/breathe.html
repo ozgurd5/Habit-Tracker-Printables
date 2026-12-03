@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · Breathe · Spiral</title>
+<link rel="stylesheet" href="../../assets/fonts/wanderer.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#1f2a30; --muted:#6f7b80; --soft:#a9b3b6; --line:#dde2e2; --tint:#eceeec; --accent:#b4772f; --accent-soft:#f3e6d3; --paper:#fafaf7; --qcolor:#27343a; --display:"DM Serif Display",Georgia,serif; --serif:"Source Serif 4",Georgia,serif; --sans:"Jost",system-ui,sans-serif; --num:"DM Serif Display",Georgia,serif; --num-weight:400; --h1-weight:400; --h1-em-weight:400; --hero-bg:#1f2a30; }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 11mm 13mm 9mm; }
+  .t3 .head { text-align: center; }
+  .t3 .head h1 { font-size: calc(30pt * var(--h1-scale)); }
+  .t3 .head .lead { max-width: 150mm; margin: 2.5mm auto 0; }
+  .t3 .head .lead .qtxt { font-size: calc(10pt * var(--q-scale)); text-wrap: balance; }
+  .spiral { position: relative; width: 184mm; height: 184mm; margin: 4mm auto 0; flex: none; }
+  .spiral svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .spiral .track { fill: none; stroke: var(--line); stroke-width: .55; stroke-linecap: round; }
+  .spiral .disc { position: absolute; border-radius: 50%; background: var(--hero-bg); box-shadow: 0 0 0 .9mm var(--paper), 0 0 0 1.3mm var(--accent); }
+  .spiral .disc .clip { clip-path: circle(50% at 50% 50%); }
+  .spiral .day { position: absolute; z-index: 1; }
+  .spiral .day.we .ring { background: var(--tint); }
+  .spiral .day.mstart .ring { border-color: var(--accent); }
+  .spiral .mon { position: absolute; z-index: 2; transform: translate(-50%, -50%); font: 600 4.8pt var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; background: var(--paper); padding: 0 .6mm; }
+  .duo { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; align-content: center; }
+  .duo > div { border-top: .3mm solid var(--line); padding-top: 2.6mm; }
+  .duo .qtxt { font-size: calc(10pt * var(--q-scale)); }
+
+  /* scaled to the period */
+  .spiral .ring { width: 10.5mm; height: 10.5mm; font-size: calc(10.39pt * var(--num-scale)); }
+  .spiral .mon { font-size: 5pt; }
+  .day.out .ring, .day.out .idx, .day.out .pin { opacity: .22; }
+</style>
+<style id="custom">
+
+  .n1 .shade { background: linear-gradient(180deg, rgba(250,250,247,0) 40%, rgba(250,250,247,.75) 75%, var(--paper) 100%); }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#en-examples">← Gallery</a>
+  <span class="hint">When printing: <b>A4 portrait</b>, margins <b>None</b>, scale <b>100%</b>, <b>Background graphics</b> on.</span>
+  <span class="acts"><a href="../../studio.html?lang=en#example/breathe">Edit in the studio</a><button onclick="window.print()">Print / PDF</button></span>
+</div>
+<main class="page t3">
+  <header class="head"><div class="kicker">Twenty-one days of breathing</div><h1>Just <em>breathe</em></h1><div class="range"><b>2 August 2027</b> &nbsp;→&nbsp; <b>22 August 2027</b> &nbsp;·&nbsp; 21 days, outside in</div>
+    <div class="lead"><p class="qtxt">“Each of us lives only in the present moment; the rest is either already lived or uncertain.”</p><cite>Marcus Aurelius · Meditations 3.10</cite></div></header>
+  <section class="spiral"><svg viewBox="0 0 184 184" aria-hidden="true"><path class="track" d="M92.00,6.00 L93.69,6.11 L95.37,6.25 L97.05,6.42 L98.72,6.63 L100.38,6.87 L102.04,7.14 L103.69,7.45 L105.34,7.79 L106.97,8.15 L108.59,8.55 L110.21,8.99 L111.81,9.45 L113.41,9.94 L114.99,10.47 L116.56,11.02 L118.12,11.61 L119.66,12.22 L121.19,12.87 L122.70,13.54 L124.20,14.24 L125.68,14.97 L127.15,15.73 L128.60,16.52 L130.03,17.34 L131.45,18.18 L132.84,19.05 L134.22,19.94 L135.58,20.86 L136.92,21.81 L138.24,22.78 L139.53,23.78 L140.81,24.80 L142.06,25.84 L143.30,26.91 L144.51,28.00 L145.69,29.12 L146.86,30.25 L147.99,31.41 L149.11,32.58 L150.20,33.78 L151.26,35.00 L152.30,36.24 L153.32,37.49 L154.31,38.77 L155.27,40.06 L156.20,41.37 L157.11,42.69 L157.99,44.03 L158.85,45.39 L159.67,46.76 L160.47,48.15 L161.24,49.55 L161.98,50.96 L162.69,52.39 L163.37,53.83 L164.03,55.28 L164.65,56.74 L165.25,58.21 L165.81,59.69 L166.35,61.18 L166.85,62.68 L167.33,64.19 L167.77,65.70 L168.18,67.22 L168.57,68.75 L168.92,70.28 L169.24,71.82 L169.54,73.36 L169.80,74.91 L170.03,76.46 L170.23,78.01 L170.40,79.56 L170.53,81.11 L170.64,82.67 L170.72,84.22 L170.76,85.78 L170.78,87.33 L170.76,88.88 L170.72,90.43 L170.64,91.97 L170.53,93.52 L170.40,95.05 L170.23,96.59 L170.03,98.11 L169.81,99.64 L169.55,101.15 L169.26,102.66 L168.95,104.16 L168.61,105.65 L168.23,107.13 L167.83,108.61 L167.40,110.07 L166.94,111.53 L166.46,112.97 L165.94,114.40 L165.40,115.82 L164.83,117.22 L164.24,118.62 L163.61,120.00 L162.97,121.36 L162.29,122.71 L161.59,124.05 L160.87,125.37 L160.12,126.67 L159.34,127.96 L158.54,129.23 L157.72,130.48 L156.87,131.71 L156.00,132.93 L155.11,134.13 L154.20,135.31 L153.26,136.46 L152.30,137.60 L151.32,138.72 L150.32,139.82 L149.30,140.89 L148.26,141.95 L147.20,142.98 L146.13,143.99 L145.03,144.98 L143.92,145.94 L142.79,146.88 L141.64,147.80 L140.47,148.70 L139.29,149.56 L138.10,150.41 L136.89,151.23 L135.66,152.03 L134.42,152.80 L133.17,153.54 L131.90,154.26 L130.62,154.95 L129.33,155.62 L128.03,156.26 L126.72,156.87 L125.40,157.46 L124.07,158.02 L122.73,158.55 L121.38,159.06 L120.02,159.54 L118.66,159.99 L117.28,160.41 L115.91,160.81 L114.52,161.18 L113.13,161.52 L111.74,161.83 L110.34,162.12 L108.94,162.37 L107.54,162.60 L106.13,162.80 L104.72,162.98 L103.31,163.12 L101.90,163.24 L100.49,163.33 L99.08,163.39 L97.67,163.42 L96.26,163.43 L94.85,163.41 L93.45,163.36 L92.05,163.28 L90.65,163.18 L89.26,163.04 L87.87,162.88 L86.48,162.70 L85.11,162.48 L83.74,162.24 L82.37,161.98 L81.01,161.68 L79.66,161.36 L78.32,161.02 L76.99,160.65 L75.67,160.25 L74.35,159.83 L73.05,159.38 L71.76,158.90 L70.48,158.41 L69.21,157.88 L67.95,157.34 L66.71,156.77 L65.47,156.17 L64.26,155.56 L63.05,154.92 L61.86,154.25 L60.69,153.57 L59.53,152.86 L58.39,152.13 L57.26,151.38 L56.15,150.61 L55.05,149.82 L53.98,149.00 L52.92,148.17 L51.88,147.32 L50.85,146.45 L49.85,145.55 L48.87,144.65 L47.90,143.72 L46.95,142.77 L46.03,141.81 L45.12,140.83 L44.24,139.84 L43.38,138.83 L42.53,137.80 L41.71,136.76 L40.91,135.71 L40.14,134.64 L39.38,133.55 L38.65,132.46 L37.94,131.35 L37.25,130.23 L36.59,129.09 L35.95,127.95 L35.33,126.79 L34.74,125.63 L34.17,124.45 L33.63,123.27 L33.11,122.07 L32.61,120.87 L32.14,119.66 L31.69,118.44 L31.27,117.22 L30.87,115.99 L30.50,114.75 L30.15,113.51 L29.83,112.26 L29.53,111.01 L29.26,109.76 L29.01,108.50 L28.79,107.24 L28.59,105.98 L28.42,104.71 L28.27,103.44 L28.15,102.18 L28.05,100.91 L27.98,99.64 L27.94,98.37 L27.92,97.11 L27.92,95.84 L27.95,94.58 L28.00,93.32 L28.08,92.06 L28.18,90.81 L28.31,89.56 L28.46,88.32 L28.64,87.08 L28.84,85.84 L29.06,84.62 L29.31,83.39 L29.58,82.18 L29.88,80.97 L30.20,79.77 L30.54,78.58 L30.90,77.40 L31.29,76.23 L31.70,75.06 L32.13,73.91 L32.59,72.77 L33.06,71.63 L33.56,70.51 L34.08,69.40 L34.62,68.30 L35.18,67.22 L35.76,66.15 L36.36,65.09 L36.98,64.04 L37.62,63.01 L38.28,62.00 L38.96,60.99 L39.66,60.01 L40.38,59.03 L41.11,58.08 L41.86,57.14 L42.63,56.21 L43.41,55.31 L44.22,54.42 L45.03,53.55 L45.87,52.69 L46.72,51.85 L47.58,51.04 L48.46,50.23 L49.35,49.45 L50.26,48.69 L51.18,47.95 L52.12,47.22 L53.06,46.52 L54.02,45.83 L54.99,45.17 L55.97,44.53 L56.97,43.90 L57.97,43.30 L58.98,42.72 L60.01,42.16 L61.04,41.62 L62.08,41.10 L63.13,40.60 L64.19,40.12 L65.26,39.67 L66.33,39.24 L67.41,38.83 L68.49,38.44 L69.58,38.07 L70.68,37.73 L71.78,37.41 L72.89,37.11 L74.00,36.83 L75.11,36.58 L76.23,36.34 L77.35,36.13 L78.47,35.95 L79.59,35.78 L80.71,35.64 L81.84,35.52 L82.96,35.42 L84.09,35.35 L85.21,35.29 L86.34,35.26 L87.46,35.25 L88.58,35.27 L89.70,35.30 L90.81,35.36 L91.92,35.44 L93.03,35.54 L94.14,35.66 L95.24,35.81 L96.33,35.98 L97.42,36.16 L98.51,36.37 L99.59,36.60 L100.66,36.85 L101.72,37.12 L102.78,37.41 L103.83,37.73 L104.87,38.06 L105.91,38.41 L106.93,38.78 L107.94,39.17 L108.95,39.58 L109.95,40.01 L110.93,40.46 L111.91,40.93 L112.87,41.42 L113.82,41.92 L114.76,42.44 L115.69,42.98 L116.61,43.54 L117.51,44.11 L118.40,44.70 L119.28,45.31 L120.14,45.93 L120.99,46.57 L121.82,47.22 L122.65,47.89 L123.45,48.58 L124.24,49.28 L125.02,49.99 L125.78,50.72 L126.52,51.46 L127.25,52.21 L127.96,52.98 L128.66,53.76 L129.34,54.55 L130.00,55.36 L130.64,56.17 L131.27,57.00 L131.88,57.84 L132.47,58.68 L133.04,59.54 L133.60,60.41 L134.14,61.29 L134.66,62.17 L135.16,63.07 L135.64,63.97 L136.10,64.88 L136.55,65.80 L136.97,66.72 L137.38,67.65 L137.77,68.59 L138.14,69.53 L138.49,70.48 L138.81,71.44 L139.12,72.39 L139.41,73.36 L139.68,74.32 L139.94,75.29 L140.17,76.26 L140.38,77.24 L140.57,78.22 L140.74,79.20 L140.90,80.18 L141.03,81.16 L141.14,82.14 L141.23,83.13 L141.31,84.11 L141.36,85.09 L141.40,86.07 L141.41,87.05 L141.41,88.03 L141.39,89.01 L141.34,89.98 L141.28,90.95 L141.20,91.92 L141.10,92.88 L140.98,93.84 L140.84,94.80 L140.69,95.75 L140.51,96.70 L140.32,97.64 L140.11,98.57 L139.88,99.50 L139.63,100.42 L139.37,101.34 L139.09,102.25 L138.79,103.15 L138.47,104.04 L138.14,104.93 L137.78,105.80 L137.42,106.67 L137.03,107.53 L136.63,108.38 L136.22,109.22 L135.79,110.05 L135.34,110.87 L134.88,111.68 L134.40,112.47 L133.91,113.26 L133.40,114.04 L132.88,114.80 L132.35,115.55 L131.80,116.29 L131.23,117.02 L130.66,117.73 L130.07,118.43 L129.47,119.12 L128.86,119.80 L128.23,120.46 L127.60,121.11 L126.95,121.74 L126.29,122.36 L125.62,122.96 L124.94,123.55 L124.25,124.13 L123.55,124.69 L122.84,125.23 L122.12,125.77 L121.39,126.28 L120.65,126.78 L119.90,127.26 L119.15,127.73 L118.39,128.18 L117.62,128.62 L116.85,129.04 L116.07,129.44 L115.28,129.83 L114.48,130.20 L113.69,130.55 L112.88,130.89 L112.07,131.21 L111.26,131.51 L110.44,131.80 L109.62,132.07 L108.79,132.32 L107.96,132.56 L107.13,132.78 L106.30,132.98 L105.46,133.17 L104.63,133.33 L103.79,133.49 L102.95,133.62 L102.11,133.74 L101.26,133.84 L100.42,133.92 L99.58,133.99 L98.74,134.04 L97.90,134.07 L97.07,134.09 L96.23,134.09 L95.39,134.07 L94.56,134.04 L93.73,133.99 L92.91,133.92 L92.08,133.84 L91.26,133.74 L90.45,133.63 L89.64,133.50 L88.83,133.35 L88.03,133.19 L87.23,133.01 L86.44,132.82 L85.65,132.61 L84.87,132.39 L84.10,132.15 L83.33,131.90 L82.57,131.63 L81.82,131.35 L81.07,131.05 L80.33,130.74 L79.60,130.42 L78.88,130.08 L78.17,129.73 L77.46,129.36 L76.77,128.99"/></svg>
+    <div class="disc" style="left:60.45mm;top:60.45mm;width:63.10mm;height:63.10mm"><div class="clip"><img src="../../assets/paintings/f2.jpg" alt="Caspar David Friedrich, The Monk by the Sea" style="object-position:50% 50%"></div></div>
+    <div class="day mstart" style="left:86.75mm;top:0.75mm"><span class="ring">2</span></div><div class="day" style="left:116.73mm;top:7.97mm"><span class="ring">3</span></div><div class="day" style="left:142.09mm;top:25.49mm"><span class="ring">4</span></div><div class="day" style="left:159.24mm;top:51.10mm"><span class="ring">5</span></div><div class="day" style="left:165.52mm;top:81.27mm"><span class="ring">6</span></div><div class="day we" style="left:159.76mm;top:111.53mm"><span class="ring">7</span></div><div class="day we" style="left:142.61mm;top:137.10mm"><span class="ring">8</span></div><div class="day" style="left:116.64mm;top:153.62mm"><span class="ring">9</span></div><div class="day" style="left:86.18mm;top:157.99mm"><span class="ring">10</span></div><div class="day" style="left:56.74mm;top:149.08mm"><span class="ring">11</span></div><div class="day" style="left:34.11mm;top:128.27mm"><span class="ring">12</span></div><div class="day" style="left:23.18mm;top:99.56mm"><span class="ring">13</span></div><div class="day we" style="left:26.73mm;top:69.06mm"><span class="ring">14</span></div><div class="day we" style="left:44.38mm;top:43.97mm"><span class="ring">15</span></div><div class="day" style="left:72.09mm;top:30.88mm"><span class="ring">16</span></div><div class="day" style="left:102.56mm;top:33.87mm"><span class="ring">17</span></div><div class="day" style="left:126.69mm;top:52.67mm"><span class="ring">18</span></div><div class="day" style="left:136.16mm;top:81.69mm"><span class="ring">19</span></div><div class="day" style="left:126.81mm;top:110.69mm"><span class="ring">20</span></div><div class="day we" style="left:101.56mm;top:127.61mm"><span class="ring">21</span></div><div class="day we final" style="left:71.52mm;top:123.74mm"><span class="ring">22</span></div><span class="mon" style="left:92.00mm;top:-8.72mm">Aug</span>
+  </section>
+  <section class="duo"><div><p class="qtxt">“Nowhere can you find a quieter or more untroubled retreat than in your own soul.”</p><cite>Marcus Aurelius · Meditations 4.3</cite></div><div><p class="qtxt">“Some things are up to us, and some are not.”</p><cite>Epictetus · Enchiridion 1</cite></div></section>
+  <div class="credit">Images: Caspar David Friedrich, <i>The Monk by the Sea</i> (1808–10) — public domain, Wikimedia Commons</div>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

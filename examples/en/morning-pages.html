@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · Morning Pages · Journal</title>
+<link rel="stylesheet" href="../../assets/fonts/quiet-room.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#393936; --muted:#7d7c77; --soft:#b3b1ab; --line:#dcdad5; --tint:#e9e7e2; --accent:#5d6b70; --accent-soft:#e1e5e6; --paper:#f4f3f0; --qcolor:#3c3c39; --hero-bg:#8a8780; --frame:#4a4945; --mk-bw:.25mm; --display:"Libre Franklin",Arial,sans-serif; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Libre Franklin",Arial,sans-serif; --num:"Libre Franklin",Arial,sans-serif; --h1-weight:300; --h1-em-weight:300; --h1-em-style:normal; --num-weight:300; --q-scale:1.14; --q-weight:500; --qb-weight:600; }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 11mm 13mm 9mm; }
+  .letter { display: grid; grid-template-columns: 1fr 40mm; gap: 8mm; align-items: center; }
+  .letter h1 { font-size: calc(30pt * var(--h1-scale)); }
+  .letter .body { margin-top: 3mm; padding-left: 4mm; border-left: .8mm solid var(--accent); }
+  .letter .body .qtxt { font-size: calc(11pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); }
+  .oval { position: relative; width: 40mm; height: 52mm; border-radius: 50%; background: var(--hero-bg); box-shadow: 0 0 0 .8mm var(--paper), 0 0 0 1.2mm var(--accent); }
+  .oval .clip { clip-path: ellipse(50% 50% at 50% 50%); }
+  .log { flex: 1; display: grid; gap: 0 7mm; margin-top: 6mm; border-top: .5mm solid var(--ink); padding-top: 1.5mm; }
+  .log .col { display: grid; }
+  .row { display: grid; grid-template-columns: 6.4mm 6mm var(--bx) 1fr; align-items: center; gap: 1.8mm; border-bottom: .25mm dotted var(--soft); }
+  .row .d { font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); text-align: right; line-height: 1; }
+  .row .w { font: 600 5pt var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .row.we .d, .row.we .w { color: var(--we-color); }
+  .row .b { width: var(--bx); height: var(--bx); border: var(--mk-bw) var(--mk-style) var(--mk-color); border-radius: min(var(--sq-radius), 1mm); background: var(--paper); }
+  .row.final .b { border-color: var(--accent); background: var(--accent-soft); }
+  .row .m { font: 600 5pt var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); justify-self: end; }
+  .row.mstart { border-top: .4mm solid var(--accent); }
+  .y3 .foot { margin-top: 4mm; display: flex; align-items: baseline; justify-content: center; gap: 4mm; text-align: center; padding: 0 8mm; }
+  .y3 .foot .qtxt { font-size: calc(11pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); }
+  .y3 .foot cite { color: var(--accent); white-space: nowrap; margin-top: 0; }
+  .y3 .credit { margin-top: 2.5mm; text-align: center; }
+
+  /* scaled to the period */
+  .log { grid-template-columns: repeat(3, 1fr); }
+  .log .col { grid-template-rows: repeat(28, 6.77mm); }
+  .log { --bx: 3.8mm; }
+  .row .d { font-size: calc(8.46pt * var(--num-scale)); }
+  .day.out .ring, .day.out .idx, .day.out .pin { opacity: .22; }
+</style>
+<style id="custom">
+
+  h1 { letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#en-examples">← Gallery</a>
+  <span class="hint">When printing: <b>A4 portrait</b>, margins <b>None</b>, scale <b>100%</b>, <b>Background graphics</b> on.</span>
+  <span class="acts"><a href="../../studio.html?lang=en#example/morning-pages">Edit in the studio</a><button onclick="window.print()">Print / PDF</button></span>
+</div>
+<main class="page y3">
+  <header class="letter"><div><div class="kicker">Three pages, every morning, before anything else</div><h1>Morning <em>pages</em></h1><div class="range"><b>11 January 2027</b> &nbsp;→&nbsp; <b>4 April 2027</b> &nbsp;·&nbsp; 84 days, 84 lines</div>
+    <div class="body"><p class="qtxt">“Your mind takes on the colour of the thoughts you think most often.”</p><cite>Marcus Aurelius · Meditations 5.16</cite></div></div>
+    <div class="oval"><div class="clip"><img src="../../assets/paintings/a3.jpg" alt="Vilhelm Hammershøi, Interior with a Woman Seen from Behind" style="object-position:50% 40%"></div></div></header>
+  <section class="log"><div class="col"><div class="row mstart"><span class="d">11</span><span class="w">Mon</span><span class="b"></span><span class="m">January</span></div><div class="row"><span class="d">12</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">13</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">14</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">15</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">16</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">17</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">18</span><span class="w">Mon</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">19</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">20</span><span class="w">Wed</span><span class="b"></span><span class="m">10</span></div><div class="row"><span class="d">21</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">22</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">23</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">24</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">25</span><span class="w">Mon</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">26</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">27</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">28</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">29</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">30</span><span class="w">Sat</span><span class="b"></span><span class="m">20</span></div><div class="row we"><span class="d">31</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div><div class="row mstart"><span class="d">1</span><span class="w">Mon</span><span class="b"></span><span class="m">February</span></div><div class="row"><span class="d">2</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">3</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">4</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">5</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">6</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">7</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div></div><div class="col"><div class="row"><span class="d">8</span><span class="w">Mon</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">9</span><span class="w">Tue</span><span class="b"></span><span class="m">30</span></div><div class="row"><span class="d">10</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">11</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">12</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">13</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">14</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">15</span><span class="w">Mon</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">16</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">17</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">18</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">19</span><span class="w">Fri</span><span class="b"></span><span class="m">40</span></div><div class="row we"><span class="d">20</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">21</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">22</span><span class="w">Mon</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">23</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">24</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">25</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">26</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">27</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">28</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div><div class="row mstart"><span class="d">1</span><span class="w">Mon</span><span class="b"></span><span class="m">March</span></div><div class="row"><span class="d">2</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">3</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">4</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">5</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">6</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">7</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div></div><div class="col"><div class="row"><span class="d">8</span><span class="w">Mon</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">9</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">10</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">11</span><span class="w">Thu</span><span class="b"></span><span class="m">60</span></div><div class="row"><span class="d">12</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">13</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">14</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">15</span><span class="w">Mon</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">16</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">17</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">18</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">19</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">20</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">21</span><span class="w">Sun</span><span class="b"></span><span class="m">70</span></div><div class="row"><span class="d">22</span><span class="w">Mon</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">23</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">24</span><span class="w">Wed</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">25</span><span class="w">Thu</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">26</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">27</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">28</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">29</span><span class="w">Mon</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">30</span><span class="w">Tue</span><span class="b"></span><span class="m"></span></div><div class="row"><span class="d">31</span><span class="w">Wed</span><span class="b"></span><span class="m">80</span></div><div class="row mstart"><span class="d">1</span><span class="w">Thu</span><span class="b"></span><span class="m">April</span></div><div class="row"><span class="d">2</span><span class="w">Fri</span><span class="b"></span><span class="m"></span></div><div class="row we"><span class="d">3</span><span class="w">Sat</span><span class="b"></span><span class="m"></span></div><div class="row we final"><span class="d">4</span><span class="w">Sun</span><span class="b"></span><span class="m"></span></div></div></section>
+  <footer class="foot"><p class="qtxt">“Claim yourself back for yourself; gather and guard the time that until now was taken from you, stolen, or allowed to slip away.”</p><cite>Seneca · Letters 1</cite></footer>
+  <div class="credit">Images: Vilhelm Hammershøi, <i>Interior with a Woman Seen from Behind</i> (1903–04) — public domain, Wikimedia Commons</div>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zinciri Kırma · Yüz Basamak · Merdiven</title>
+<link rel="stylesheet" href="../../assets/fonts/prisons.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#25211b; --muted:#73695a; --soft:#ada290; --line:#ddd4c4; --tint:#ebe3d3; --accent:#7a5a2e; --accent-soft:#ece0cc; --paper:#f2ece0; --qcolor:#2b261f; --hero-bg:#e8e0cf; --frame:#25211b; --mk-radius:50% 50% .4mm .4mm; --display:"Marcellus",Georgia,serif; --serif:"Spectral",Georgia,serif; --sans:"Barlow Condensed",Arial,sans-serif; --num:"Marcellus",Georgia,serif; --h1-weight:400; --h1-em-weight:400; --num-weight:400; --q-scale:1.02; }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 11mm 13mm 9mm; }
+  .y1 .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+  .y1 .top h1 { font-size: calc(32pt * var(--h1-scale)); }
+  .y1 .opener { max-width: 88mm; text-align: right; border-right: .8mm solid var(--accent); padding-right: 4mm; }
+  .y1 .opener .qtxt { font-size: calc(11pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); }
+  .stairs { position: relative; flex: none; margin-top: 6mm; }
+  .stairs .bg { position: absolute; inset: 0; opacity: .2; filter: grayscale(.3); }
+  .blk { position: absolute; background: var(--tint); border-top: .7mm solid var(--ink); box-shadow: inset .35mm 0 0 var(--ink); }
+  .blk:nth-of-type(even) { background: color-mix(in srgb, var(--tint) 82%, var(--ink)); }
+  .stairs .day { position: absolute; z-index: 1; }
+  .stairs .day.we .ring { color: var(--we-color); }
+  .stairs .day.mstart .ring { border-color: var(--accent); }
+  .stairs .lab { position: absolute; z-index: 1; font: 600 4.6pt var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .stairs .n { position: absolute; z-index: 1; font: 500 4.4pt var(--sans); color: var(--muted); }
+  .summit { position: absolute; z-index: 1; transform: translateX(-50%); font: 700 6pt var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .y1 .foot { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 0 14mm; }
+  .y1 .foot .qtxt { font-size: calc(12.5pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); text-wrap: balance; }
+  .y1 .foot cite { color: var(--accent); }
+
+  /* scaled to the period */
+  .stairs { width: 184mm; height: 214mm; }
+  .stairs .ring { width: 7.99mm; height: 7.99mm; font-size: calc(8.32pt * var(--num-scale)); }
+  .day.out .ring, .day.out .idx, .day.out .pin { opacity: .22; }
+</style>
+<style id="custom">
+
+  .kicker, cite, figcaption { letter-spacing: .16em; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#tr-examples">← Galeri</a>
+  <span class="hint">Yazdırırken: <b>A4 dikey</b>, kenar boşlukları <b>Yok</b>, ölçek <b>%100</b>, <b>Arka plan grafikleri</b> açık.</span>
+  <span class="acts"><a href="../../studio.html?lang=tr#example/a-hundred-steps">Stüdyoda düzenle</a><button onclick="window.print()">Yazdır / PDF</button></span>
+</div>
+<main class="page y1">
+  <header class="top"><div><div class="kicker">Yüz gün boyunca her gün şınav</div><h1>Adım <em>adım</em></h1><div class="range"><b>1 Temmuz 2027</b> &nbsp;→&nbsp; <b>8 Ekim 2027</b> &nbsp;·&nbsp; 100 gün, 9 basamak</div></div>
+    <figure class="opener"><p class="qtxt">“Beni öldürmeyen şey güçlendirir.”</p><cite>Friedrich Nietzsche · Putların Alacakaranlığı, Özdeyişler 8</cite></figure></header>
+  <section class="stairs"><div class="bg"><div class="clip"><img src="../../assets/paintings/z1.jpg" alt="Giovanni Battista Piranesi, Hayali Zindanlar VII: Asma Köprü" style="object-position:50% 50%;transform:scale(1.1);transform-origin:50% 50%"></div></div><div class="blk" style="left:0.00mm;top:94.16mm;width:20.44mm;height:119.84mm"></div><div class="blk" style="left:20.44mm;top:83.39mm;width:20.44mm;height:130.61mm"></div><div class="blk" style="left:40.89mm;top:72.62mm;width:20.44mm;height:141.38mm"></div><div class="blk" style="left:61.33mm;top:61.85mm;width:20.44mm;height:152.15mm"></div><div class="blk" style="left:81.78mm;top:51.08mm;width:20.44mm;height:162.92mm"></div><div class="blk" style="left:102.22mm;top:40.31mm;width:20.44mm;height:173.69mm"></div><div class="blk" style="left:122.67mm;top:29.54mm;width:20.44mm;height:184.46mm"></div><div class="blk" style="left:143.11mm;top:18.77mm;width:20.44mm;height:195.23mm"></div><div class="blk" style="left:163.56mm;top:8.00mm;width:20.44mm;height:206.00mm"></div><div class="day mstart" style="left:6.23mm;top:205.01mm"><span class="ring">1</span></div><span class="lab" style="left:1.20mm;top:207.81mm">Tem</span><div class="day" style="left:6.23mm;top:195.03mm"><span class="ring">2</span></div><div class="day we" style="left:6.23mm;top:185.04mm"><span class="ring">3</span></div><div class="day we" style="left:6.23mm;top:175.05mm"><span class="ring">4</span></div><div class="day" style="left:6.23mm;top:165.07mm"><span class="ring">5</span></div><div class="day" style="left:6.23mm;top:155.08mm"><span class="ring">6</span></div><div class="day" style="left:6.23mm;top:145.09mm"><span class="ring">7</span></div><div class="day" style="left:6.23mm;top:135.11mm"><span class="ring">8</span></div><div class="day" style="left:6.23mm;top:125.12mm"><span class="ring">9</span></div><div class="day we" style="left:6.23mm;top:115.13mm"><span class="ring">10</span></div><span class="n" style="left:15.02mm;top:118.13mm">10</span><div class="day we" style="left:6.23mm;top:105.15mm"><span class="ring">11</span></div><div class="day" style="left:6.23mm;top:95.16mm"><span class="ring">12</span></div><div class="day" style="left:26.67mm;top:194.24mm"><span class="ring">13</span></div><div class="day" style="left:26.67mm;top:184.26mm"><span class="ring">14</span></div><div class="day" style="left:26.67mm;top:174.27mm"><span class="ring">15</span></div><div class="day" style="left:26.67mm;top:164.28mm"><span class="ring">16</span></div><div class="day we" style="left:26.67mm;top:154.30mm"><span class="ring">17</span></div><div class="day we" style="left:26.67mm;top:144.31mm"><span class="ring">18</span></div><div class="day" style="left:26.67mm;top:134.32mm"><span class="ring">19</span></div><div class="day" style="left:26.67mm;top:124.34mm"><span class="ring">20</span></div><span class="n" style="left:35.46mm;top:127.33mm">20</span><div class="day" style="left:26.67mm;top:114.35mm"><span class="ring">21</span></div><div class="day" style="left:26.67mm;top:104.36mm"><span class="ring">22</span></div><div class="day" style="left:26.67mm;top:94.38mm"><span class="ring">23</span></div><div class="day we" style="left:26.67mm;top:84.39mm"><span class="ring">24</span></div><div class="day we" style="left:47.12mm;top:183.47mm"><span class="ring">25</span></div><div class="day" style="left:47.12mm;top:173.49mm"><span class="ring">26</span></div><div class="day" style="left:47.12mm;top:163.50mm"><span class="ring">27</span></div><div class="day" style="left:47.12mm;top:153.51mm"><span class="ring">28</span></div><div class="day" style="left:47.12mm;top:143.53mm"><span class="ring">29</span></div><div class="day" style="left:47.12mm;top:133.54mm"><span class="ring">30</span></div><span class="n" style="left:55.91mm;top:136.53mm">30</span><div class="day we" style="left:47.12mm;top:123.55mm"><span class="ring">31</span></div><div class="day we mstart" style="left:47.12mm;top:113.57mm"><span class="ring">1</span></div><span class="lab" style="left:42.09mm;top:116.36mm">Ağu</span><div class="day" style="left:47.12mm;top:103.58mm"><span class="ring">2</span></div><div class="day" style="left:47.12mm;top:93.59mm"><span class="ring">3</span></div><div class="day" style="left:47.12mm;top:83.61mm"><span class="ring">4</span></div><div class="day" style="left:47.12mm;top:73.62mm"><span class="ring">5</span></div><div class="day" style="left:67.56mm;top:172.70mm"><span class="ring">6</span></div><div class="day we" style="left:67.56mm;top:162.72mm"><span class="ring">7</span></div><div class="day we" style="left:67.56mm;top:152.73mm"><span class="ring">8</span></div><div class="day" style="left:67.56mm;top:142.74mm"><span class="ring">9</span></div><span class="n" style="left:76.35mm;top:145.74mm">40</span><div class="day" style="left:67.56mm;top:132.76mm"><span class="ring">10</span></div><div class="day" style="left:67.56mm;top:122.77mm"><span class="ring">11</span></div><div class="day" style="left:67.56mm;top:112.78mm"><span class="ring">12</span></div><div class="day" style="left:67.56mm;top:102.80mm"><span class="ring">13</span></div><div class="day we" style="left:67.56mm;top:92.81mm"><span class="ring">14</span></div><div class="day we" style="left:67.56mm;top:82.82mm"><span class="ring">15</span></div><div class="day" style="left:67.56mm;top:72.84mm"><span class="ring">16</span></div><div class="day" style="left:67.56mm;top:62.85mm"><span class="ring">17</span></div><div class="day" style="left:88.01mm;top:161.93mm"><span class="ring">18</span></div><div class="day" style="left:88.01mm;top:151.95mm"><span class="ring">19</span></div><span class="n" style="left:96.79mm;top:154.94mm">50</span><div class="day" style="left:88.01mm;top:141.96mm"><span class="ring">20</span></div><div class="day we" style="left:88.01mm;top:131.97mm"><span class="ring">21</span></div><div class="day we" style="left:88.01mm;top:121.99mm"><span class="ring">22</span></div><div class="day" style="left:88.01mm;top:112.00mm"><span class="ring">23</span></div><div class="day" style="left:88.01mm;top:102.01mm"><span class="ring">24</span></div><div class="day" style="left:88.01mm;top:92.03mm"><span class="ring">25</span></div><div class="day" style="left:88.01mm;top:82.04mm"><span class="ring">26</span></div><div class="day" style="left:88.01mm;top:72.05mm"><span class="ring">27</span></div><div class="day we" style="left:88.01mm;top:62.07mm"><span class="ring">28</span></div><div class="day we" style="left:88.01mm;top:52.08mm"><span class="ring">29</span></div><span class="n" style="left:96.79mm;top:55.07mm">60</span><div class="day" style="left:108.45mm;top:151.16mm"><span class="ring">30</span></div><div class="day" style="left:108.45mm;top:141.18mm"><span class="ring">31</span></div><div class="day mstart" style="left:108.45mm;top:131.19mm"><span class="ring">1</span></div><span class="lab" style="left:103.42mm;top:133.98mm">Eyl</span><div class="day" style="left:108.45mm;top:121.20mm"><span class="ring">2</span></div><div class="day" style="left:108.45mm;top:111.22mm"><span class="ring">3</span></div><div class="day we" style="left:108.45mm;top:101.23mm"><span class="ring">4</span></div><div class="day we" style="left:108.45mm;top:91.24mm"><span class="ring">5</span></div><div class="day" style="left:108.45mm;top:81.26mm"><span class="ring">6</span></div><div class="day" style="left:108.45mm;top:71.27mm"><span class="ring">7</span></div><div class="day" style="left:108.45mm;top:61.28mm"><span class="ring">8</span></div><span class="n" style="left:117.24mm;top:64.28mm">70</span><div class="day" style="left:108.45mm;top:51.30mm"><span class="ring">9</span></div><div class="day" style="left:108.45mm;top:41.31mm"><span class="ring">10</span></div><div class="day we" style="left:128.89mm;top:140.39mm"><span class="ring">11</span></div><div class="day we" style="left:128.89mm;top:130.41mm"><span class="ring">12</span></div><div class="day" style="left:128.89mm;top:120.42mm"><span class="ring">13</span></div><div class="day" style="left:128.89mm;top:110.43mm"><span class="ring">14</span></div><div class="day" style="left:128.89mm;top:100.45mm"><span class="ring">15</span></div><div class="day" style="left:128.89mm;top:90.46mm"><span class="ring">16</span></div><div class="day" style="left:128.89mm;top:80.47mm"><span class="ring">17</span></div><div class="day we" style="left:128.89mm;top:70.49mm"><span class="ring">18</span></div><span class="n" style="left:137.68mm;top:73.48mm">80</span><div class="day we" style="left:128.89mm;top:60.50mm"><span class="ring">19</span></div><div class="day" style="left:128.89mm;top:50.51mm"><span class="ring">20</span></div><div class="day" style="left:128.89mm;top:40.53mm"><span class="ring">21</span></div><div class="day" style="left:128.89mm;top:30.54mm"><span class="ring">22</span></div><div class="day" style="left:149.34mm;top:129.62mm"><span class="ring">23</span></div><div class="day" style="left:149.34mm;top:119.64mm"><span class="ring">24</span></div><div class="day we" style="left:149.34mm;top:109.65mm"><span class="ring">25</span></div><div class="day we" style="left:149.34mm;top:99.66mm"><span class="ring">26</span></div><div class="day" style="left:149.34mm;top:89.68mm"><span class="ring">27</span></div><div class="day" style="left:149.34mm;top:79.69mm"><span class="ring">28</span></div><span class="n" style="left:158.13mm;top:82.68mm">90</span><div class="day" style="left:149.34mm;top:69.70mm"><span class="ring">29</span></div><div class="day" style="left:149.34mm;top:59.72mm"><span class="ring">30</span></div><div class="day mstart" style="left:149.34mm;top:49.73mm"><span class="ring">1</span></div><span class="lab" style="left:144.31mm;top:52.52mm">Eki</span><div class="day we" style="left:149.34mm;top:39.74mm"><span class="ring">2</span></div><div class="day we" style="left:149.34mm;top:29.76mm"><span class="ring">3</span></div><div class="day" style="left:149.34mm;top:19.77mm"><span class="ring">4</span></div><div class="day" style="left:169.78mm;top:118.85mm"><span class="ring">5</span></div><div class="day" style="left:169.78mm;top:108.87mm"><span class="ring">6</span></div><div class="day" style="left:169.78mm;top:98.88mm"><span class="ring">7</span></div><div class="day final" style="left:169.78mm;top:88.89mm"><span class="ring">8</span></div><span class="n" style="left:178.57mm;top:91.89mm">100</span><span class="summit" style="left:172.00mm;top:83.89mm">Zirve</span></section>
+  <footer class="foot"><p class="qtxt">“Bedeninin ne kadar güzel ve güçlü olabileceğini görmeden ihmal yüzünden yaşlanmak utançtır.”</p><cite>Sokrates · Ksenophon, Sokrates'ten Anılar 3.12</cite><div class="credit" style="margin-top:2.5mm">Görsel: Giovanni Battista Piranesi, <i>Hayali Zindanlar VII: Asma Köprü</i> (1750) — kamu malı, Wikimedia Commons</div></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

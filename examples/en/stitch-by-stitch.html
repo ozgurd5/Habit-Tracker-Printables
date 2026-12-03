@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · Stitch by Stitch · Honeycomb</title>
+<link rel="stylesheet" href="../../assets/fonts/garden.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#24332a; --muted:#7a8574; --soft:#a7b39d; --line:#dbe2d0; --tint:#f1f4e9; --accent:#577a45; --accent-soft:#e3ecd6; --qcolor:#33443a; --display:"Lora",Georgia,serif; --serif:"Lora",Georgia,serif; --display-alt:"Caveat",cursive; --sans:"Nunito Sans",system-ui,sans-serif; --num:"Lora",Georgia,serif; --mk-radius:62% 0; --sq-radius:3.5mm 0; --q-scale:.97; --h1-weight:700; --mname-scale:1.45; --mname-weight:700; --hero-bg:var(--ink); }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 11mm 13mm 9mm; }
+  .t4 .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+  .t4 .top h1 { font-size: calc(30pt * var(--h1-scale)); }
+  .t4 .opener { max-width: 84mm; text-align: right; border-right: .8mm solid var(--accent); padding-right: 4mm; }
+  .t4 .opener .qtxt { font-size: calc(10.5pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); }
+  .plate { margin-top: 5mm; flex: none; border: .3mm solid var(--ink); padding: 2.4mm; background: var(--paper); }
+  .plate .pic { position: relative; height: 88mm; background: var(--hero-bg); }
+  .plate .legend { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.8mm; font-family: var(--sans); font-size: 6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .plate .legend b { color: var(--accent); font-weight: 700; }
+  .hivewrap { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .hive { position: relative; }
+  .hx { position: absolute; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--mk-color); }
+  .hx .in { position: absolute; inset: var(--mk-bw); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .hx.we .in { background: var(--tint); color: var(--we-color); }
+  .hx .in small { font: 600 4pt var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: .4mm; }
+  .hx.mstart { background: var(--accent); }
+  .hx.mstart .in small { color: var(--accent); }
+  .hx.final { background: var(--accent); } .hx.final .in { background: var(--accent-soft); }
+  .t4 .foot { text-align: center; padding: 0 14mm; }
+  .t4 .foot .qtxt { font-size: calc(12pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); text-wrap: balance; }
+  .t4 .foot cite { color: var(--accent); }
+  .t4 .foot .credit { margin-top: 2.4mm; }
+
+  /* scaled to the period */
+  .hx { width: 17.21mm; height: 19.88mm; }
+  .hx .in { font-size: calc(12.91pt * var(--num-scale)); }
+  .hive { width: 171.19mm; height: 114mm; }
+  .day.out .ring, .day.out .idx, .day.out .pin { opacity: .22; }
+</style>
+<style id="custom">
+
+  h1 em { font-family: "Caveat", cursive; font-style: normal; font-weight: 700; font-size: 1.28em; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#en-examples">← Gallery</a>
+  <span class="hint">When printing: <b>A4 portrait</b>, margins <b>None</b>, scale <b>100%</b>, <b>Background graphics</b> on.</span>
+  <span class="acts"><a href="../../studio.html?lang=en#example/stitch-by-stitch">Edit in the studio</a><button onclick="window.print()">Print / PDF</button></span>
+</div>
+<main class="page t4">
+  <header class="top"><div><div class="kicker">Sixty days of handwork</div><h1>Stitch by <em>stitch</em></h1><div class="range"><b>4 October 2027</b> &nbsp;→&nbsp; <b>2 December 2027</b> &nbsp;·&nbsp; 60 cells</div></div>
+    <figure class="opener"><p class="qtxt">“Nothing great comes into being all at once, not even a bunch of grapes or a fig. Let it first blossom, then bear fruit, then ripen.”</p><cite>Epictetus · Discourses 1.15</cite></figure></header>
+  <figure class="plate"><div class="pic"><div class="clip"><img src="../../assets/paintings/r6.jpg" alt="Johannes Vermeer, The Lacemaker" style="object-position:50% 40%"></div></div>
+    <figcaption class="legend"><b>Plate · 60 days</b><span>Johannes Vermeer · The Lacemaker · c. 1669–70 · public domain</span></figcaption></figure>
+  <section class="hivewrap"><div class="hive"><div class="hx mstart" style="left:0.00mm;top:0.00mm"><span class="in">4<small>Oct</small></span></div><div class="hx" style="left:18.11mm;top:0.00mm"><span class="in">5<small>Tue</small></span></div><div class="hx" style="left:36.23mm;top:0.00mm"><span class="in">6<small>Wed</small></span></div><div class="hx" style="left:54.34mm;top:0.00mm"><span class="in">7<small>Thu</small></span></div><div class="hx" style="left:72.46mm;top:0.00mm"><span class="in">8<small>Fri</small></span></div><div class="hx we" style="left:90.57mm;top:0.00mm"><span class="in">9<small>Sat</small></span></div><div class="hx we" style="left:108.69mm;top:0.00mm"><span class="in">10<small>Sun</small></span></div><div class="hx" style="left:126.80mm;top:0.00mm"><span class="in">11<small>Mon</small></span></div><div class="hx" style="left:144.92mm;top:0.00mm"><span class="in">12<small>Tue</small></span></div><div class="hx" style="left:9.06mm;top:15.69mm"><span class="in">13<small>Wed</small></span></div><div class="hx" style="left:27.17mm;top:15.69mm"><span class="in">14<small>Thu</small></span></div><div class="hx" style="left:45.29mm;top:15.69mm"><span class="in">15<small>Fri</small></span></div><div class="hx we" style="left:63.40mm;top:15.69mm"><span class="in">16<small>Sat</small></span></div><div class="hx we" style="left:81.51mm;top:15.69mm"><span class="in">17<small>Sun</small></span></div><div class="hx" style="left:99.63mm;top:15.69mm"><span class="in">18<small>Mon</small></span></div><div class="hx" style="left:117.74mm;top:15.69mm"><span class="in">19<small>Tue</small></span></div><div class="hx" style="left:135.86mm;top:15.69mm"><span class="in">20<small>Wed</small></span></div><div class="hx" style="left:153.97mm;top:15.69mm"><span class="in">21<small>Thu</small></span></div><div class="hx" style="left:0.00mm;top:31.37mm"><span class="in">22<small>Fri</small></span></div><div class="hx we" style="left:18.11mm;top:31.37mm"><span class="in">23<small>Sat</small></span></div><div class="hx we" style="left:36.23mm;top:31.37mm"><span class="in">24<small>Sun</small></span></div><div class="hx" style="left:54.34mm;top:31.37mm"><span class="in">25<small>Mon</small></span></div><div class="hx" style="left:72.46mm;top:31.37mm"><span class="in">26<small>Tue</small></span></div><div class="hx" style="left:90.57mm;top:31.37mm"><span class="in">27<small>Wed</small></span></div><div class="hx" style="left:108.69mm;top:31.37mm"><span class="in">28<small>Thu</small></span></div><div class="hx" style="left:126.80mm;top:31.37mm"><span class="in">29<small>Fri</small></span></div><div class="hx we" style="left:144.92mm;top:31.37mm"><span class="in">30<small>Sat</small></span></div><div class="hx we" style="left:9.06mm;top:47.06mm"><span class="in">31<small>Sun</small></span></div><div class="hx mstart" style="left:27.17mm;top:47.06mm"><span class="in">1<small>Nov</small></span></div><div class="hx" style="left:45.29mm;top:47.06mm"><span class="in">2<small>Tue</small></span></div><div class="hx" style="left:63.40mm;top:47.06mm"><span class="in">3<small>Wed</small></span></div><div class="hx" style="left:81.51mm;top:47.06mm"><span class="in">4<small>Thu</small></span></div><div class="hx" style="left:99.63mm;top:47.06mm"><span class="in">5<small>Fri</small></span></div><div class="hx we" style="left:117.74mm;top:47.06mm"><span class="in">6<small>Sat</small></span></div><div class="hx we" style="left:135.86mm;top:47.06mm"><span class="in">7<small>Sun</small></span></div><div class="hx" style="left:153.97mm;top:47.06mm"><span class="in">8<small>Mon</small></span></div><div class="hx" style="left:0.00mm;top:62.75mm"><span class="in">9<small>Tue</small></span></div><div class="hx" style="left:18.11mm;top:62.75mm"><span class="in">10<small>Wed</small></span></div><div class="hx" style="left:36.23mm;top:62.75mm"><span class="in">11<small>Thu</small></span></div><div class="hx" style="left:54.34mm;top:62.75mm"><span class="in">12<small>Fri</small></span></div><div class="hx we" style="left:72.46mm;top:62.75mm"><span class="in">13<small>Sat</small></span></div><div class="hx we" style="left:90.57mm;top:62.75mm"><span class="in">14<small>Sun</small></span></div><div class="hx" style="left:108.69mm;top:62.75mm"><span class="in">15<small>Mon</small></span></div><div class="hx" style="left:126.80mm;top:62.75mm"><span class="in">16<small>Tue</small></span></div><div class="hx" style="left:144.92mm;top:62.75mm"><span class="in">17<small>Wed</small></span></div><div class="hx" style="left:9.06mm;top:78.44mm"><span class="in">18<small>Thu</small></span></div><div class="hx" style="left:27.17mm;top:78.44mm"><span class="in">19<small>Fri</small></span></div><div class="hx we" style="left:45.29mm;top:78.44mm"><span class="in">20<small>Sat</small></span></div><div class="hx we" style="left:63.40mm;top:78.44mm"><span class="in">21<small>Sun</small></span></div><div class="hx" style="left:81.51mm;top:78.44mm"><span class="in">22<small>Mon</small></span></div><div class="hx" style="left:99.63mm;top:78.44mm"><span class="in">23<small>Tue</small></span></div><div class="hx" style="left:117.74mm;top:78.44mm"><span class="in">24<small>Wed</small></span></div><div class="hx" style="left:135.86mm;top:78.44mm"><span class="in">25<small>Thu</small></span></div><div class="hx" style="left:153.97mm;top:78.44mm"><span class="in">26<small>Fri</small></span></div><div class="hx we" style="left:0.00mm;top:94.12mm"><span class="in">27<small>Sat</small></span></div><div class="hx we" style="left:18.11mm;top:94.12mm"><span class="in">28<small>Sun</small></span></div><div class="hx" style="left:36.23mm;top:94.12mm"><span class="in">29<small>Mon</small></span></div><div class="hx" style="left:54.34mm;top:94.12mm"><span class="in">30<small>Tue</small></span></div><div class="hx mstart" style="left:72.46mm;top:94.12mm"><span class="in">1<small>Dec</small></span></div><div class="hx final" style="left:90.57mm;top:94.12mm"><span class="in">2<small>Thu</small></span></div></div></section>
+  <footer class="foot"><p class="qtxt">“Living well is achieved little by little, and yet it is no little thing.”</p><cite>Zeno · Diogenes Laërtius 7.26</cite></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>
