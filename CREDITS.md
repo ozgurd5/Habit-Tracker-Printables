@@ -4,7 +4,7 @@
 
 ## Paintings
 
-All 99 paintings are public domain or CC0 and come from Wikimedia Commons.
+All 103 paintings are public domain or CC0 and come from Wikimedia Commons.
 `tools/fetch-paintings.js --check` checks each licence again on Commons.
 
 | Key | Artist | Title | Year | Licence | Source |
@@ -108,6 +108,10 @@ All 99 paintings are public domain or CC0 and come from Wikimedia Commons.
 | r6 | Johannes Vermeer | The Lacemaker | c. 1669–70 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_lacemaker_(c.1669-1671).jpg) |
 | qm1 | Quentin Matsys | The Moneylender and His Wife | 1514 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg) |
 | ms1 | Luc-Olivier Merson | The Soldier of Marathon | 1869 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Phidippides.jpg) |
+| m5 | Claude Monet | The Magpie | 1868–69 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg) |
+| m6 | Claude Monet | Water Lilies | 1916 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_Google_Art_Project_(462013).jpg) |
+| m7 | Claude Monet | Woman with a Parasol | 1875 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Claude_Monet,_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son,_1875,_NGA_61379.jpg) |
+| sr1 | Georges Seurat | A Sunday on La Grande Jatte | 1884–86 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg) |
 
 ## Fonts
 

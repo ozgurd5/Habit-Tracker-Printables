@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · The Mountain Does Not Move · Film Strip</title>
+<link rel="stylesheet" href="../../assets/fonts/great-wave.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#1b2a41; --muted:#6f7682; --soft:#a3abb6; --line:#d9d2c1; --tint:#e9e2d0; --accent:#c23b22; --accent-soft:#f5ddd5; --paper:#f5efe1; --qcolor:#23324a; --display:"Noto Serif Display",Georgia,serif; --serif:"Noto Serif",Georgia,serif; --sans:"Noto Sans",system-ui,sans-serif; --num:"Noto Serif",Georgia,serif; --mk-color:#1b2a41; --we-color:#c23b22; --q-scale:.95; --h1-weight:800; --hero-bg:#1b2a41; }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 11mm 13mm 9mm; }
+  .t2 .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+  .t2 .opener { max-width: 82mm; border-left: .8mm solid var(--accent); padding-left: 4mm; }
+  .t2 .opener .qtxt { font-size: calc(11pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); }
+  .banner { position: relative; height: 40mm; margin-top: 5mm; background: var(--ink); padding: 3.2mm 0; flex: none; }
+  .banner::before, .banner::after { content: ""; position: absolute; left: 0; right: 0; height: 1.4mm;
+    background: repeating-linear-gradient(90deg, var(--paper) 0 2mm, transparent 2mm 4.2mm); }
+  .banner::before { top: .9mm; } .banner::after { bottom: .9mm; }
+  .banner .win { position: relative; height: 100%; }
+  .reel { flex: 1; display: grid; gap: 2.6mm; margin-top: 4.5mm; }
+  .strip { position: relative; background: var(--ink); border-radius: .8mm; padding: 2mm 3.4mm; display: grid; gap: .8mm; }
+  .strip::before, .strip::after { content: ""; position: absolute; top: 1.5mm; bottom: 1.5mm; width: 1.3mm;
+    background: repeating-linear-gradient(180deg, var(--paper) 0 1.6mm, transparent 1.6mm 3.4mm); border-radius: .3mm; }
+  .strip::before { left: 1mm; } .strip::after { right: 1mm; }
+  .fr { position: relative; background: var(--paper); border-radius: .5mm; display: grid; place-items: center; }
+  .fr.we { background: var(--tint); }
+  .fr b { font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .fr.we b { color: var(--we-color); }
+  .fr i { position: absolute; top: .5mm; left: .8mm; font: 600 4.4pt var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .fr em { position: absolute; bottom: .4mm; right: .8mm; font: 600 4.2pt var(--sans); font-style: normal; color: var(--soft); }
+  .fr.mstart { box-shadow: inset 0 0 0 .5mm var(--accent); }
+  .fr.mstart i { color: var(--accent); }
+  .fr.final { background: var(--accent-soft); box-shadow: inset 0 0 0 .6mm var(--accent); }
+  .caps { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; margin-top: 4.5mm; }
+  .caps > div { border-top: .3mm solid var(--line); padding-top: 2.4mm; }
+  .caps .qtxt { font-size: calc(9.6pt * var(--q-scale)); }
+  .t2 .credit { margin-top: 3mm; }
+
+  /* scaled to the period */
+  .reel { grid-template-columns: repeat(7, 1fr); height: 166.5mm; flex: none; }
+  .strip { grid-template-rows: repeat(13, 1fr); }
+  .fr b { font-size: calc(17pt * var(--num-scale)); }
+</style>
+<style id="custom">
+
+  .seal { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 15mm; height: 17mm;
+          background: var(--accent); color: #fff; border-radius: 1.4mm; font-family: var(--display); font-weight: 800; line-height: 1;
+          box-shadow: inset 0 0 0 .55mm #fff, inset 0 0 0 .9mm var(--accent); z-index: 3; }
+  .seal span:first-child { font-size: 15pt; }
+  .seal span:last-child { font-size: 5.6pt; letter-spacing: .22em; margin-top: 1.2mm; font-family: var(--sans); }
+  .n1 .seal { position: absolute; top: 11mm; left: 13mm; }
+  .n2 .seal { margin: 0 auto 3mm; }
+  .n3 .seal { position: absolute; top: 0; right: 0; }
+  .n4 .seal { position: absolute; top: 0; right: 0; }
+  .n5 .seal { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#en-examples">← Gallery</a>
+  <span class="hint">When printing: <b>A4 portrait</b>, margins <b>None</b>, scale <b>100%</b>, <b>Background graphics</b> on.</span>
+  <span class="acts"><a href="../../studio.html?lang=en#example/the-mountain-does-not-move">Edit in the studio</a><button onclick="window.print()">Print / PDF</button></span>
+</div>
+<main class="page t2">
+  <header class="top"><div><div class="kicker">December · January · February · clean every day</div><h1>The mountain does not <em>move</em></h1><div class="range"><b>1 December 2026</b> &nbsp;→&nbsp; <b>28 February 2027</b> &nbsp;·&nbsp; 90 frames</div></div>
+    <figure class="opener"><p class="qtxt">“We are wrong to think of death as something ahead of us; much of it has already passed. Every year behind you is already in death's hands.”</p><figcaption>Seneca · Letters 1</figcaption></figure>
+  </header>
+  <div class="banner"><div class="win"><div class="clip"><img src="../../assets/paintings/h2.jpg" alt="Katsushika Hokusai, Fine Wind, Clear Morning (Red Fuji)" style="object-position:55% 50%"></div></div></div>
+  <section class="reel"><div class="strip"><div class="fr mstart"><i>Dec</i><b>1</b><em>1</em></div><div class="fr"><i>Wed</i><b>2</b><em>2</em></div><div class="fr"><i>Thu</i><b>3</b><em>3</em></div><div class="fr"><i>Fri</i><b>4</b><em>4</em></div><div class="fr we"><i>Sat</i><b>5</b><em>5</em></div><div class="fr we"><i>Sun</i><b>6</b><em>6</em></div><div class="fr"><i>Mon</i><b>7</b><em>7</em></div><div class="fr"><i>Tue</i><b>8</b><em>8</em></div><div class="fr"><i>Wed</i><b>9</b><em>9</em></div><div class="fr"><i>Thu</i><b>10</b><em>10</em></div><div class="fr"><i>Fri</i><b>11</b><em>11</em></div><div class="fr we"><i>Sat</i><b>12</b><em>12</em></div><div class="fr we"><i>Sun</i><b>13</b><em>13</em></div></div><div class="strip"><div class="fr"><i>Mon</i><b>14</b><em>14</em></div><div class="fr"><i>Tue</i><b>15</b><em>15</em></div><div class="fr"><i>Wed</i><b>16</b><em>16</em></div><div class="fr"><i>Thu</i><b>17</b><em>17</em></div><div class="fr"><i>Fri</i><b>18</b><em>18</em></div><div class="fr we"><i>Sat</i><b>19</b><em>19</em></div><div class="fr we"><i>Sun</i><b>20</b><em>20</em></div><div class="fr"><i>Mon</i><b>21</b><em>21</em></div><div class="fr"><i>Tue</i><b>22</b><em>22</em></div><div class="fr"><i>Wed</i><b>23</b><em>23</em></div><div class="fr"><i>Thu</i><b>24</b><em>24</em></div><div class="fr"><i>Fri</i><b>25</b><em>25</em></div><div class="fr we"><i>Sat</i><b>26</b><em>26</em></div></div><div class="strip"><div class="fr we"><i>Sun</i><b>27</b><em>27</em></div><div class="fr"><i>Mon</i><b>28</b><em>28</em></div><div class="fr"><i>Tue</i><b>29</b><em>29</em></div><div class="fr"><i>Wed</i><b>30</b><em>30</em></div><div class="fr"><i>Thu</i><b>31</b><em>31</em></div><div class="fr mstart"><i>Jan</i><b>1</b><em>32</em></div><div class="fr we"><i>Sat</i><b>2</b><em>33</em></div><div class="fr we"><i>Sun</i><b>3</b><em>34</em></div><div class="fr"><i>Mon</i><b>4</b><em>35</em></div><div class="fr"><i>Tue</i><b>5</b><em>36</em></div><div class="fr"><i>Wed</i><b>6</b><em>37</em></div><div class="fr"><i>Thu</i><b>7</b><em>38</em></div><div class="fr"><i>Fri</i><b>8</b><em>39</em></div></div><div class="strip"><div class="fr we"><i>Sat</i><b>9</b><em>40</em></div><div class="fr we"><i>Sun</i><b>10</b><em>41</em></div><div class="fr"><i>Mon</i><b>11</b><em>42</em></div><div class="fr"><i>Tue</i><b>12</b><em>43</em></div><div class="fr"><i>Wed</i><b>13</b><em>44</em></div><div class="fr"><i>Thu</i><b>14</b><em>45</em></div><div class="fr"><i>Fri</i><b>15</b><em>46</em></div><div class="fr we"><i>Sat</i><b>16</b><em>47</em></div><div class="fr we"><i>Sun</i><b>17</b><em>48</em></div><div class="fr"><i>Mon</i><b>18</b><em>49</em></div><div class="fr"><i>Tue</i><b>19</b><em>50</em></div><div class="fr"><i>Wed</i><b>20</b><em>51</em></div><div class="fr"><i>Thu</i><b>21</b><em>52</em></div></div><div class="strip"><div class="fr"><i>Fri</i><b>22</b><em>53</em></div><div class="fr we"><i>Sat</i><b>23</b><em>54</em></div><div class="fr we"><i>Sun</i><b>24</b><em>55</em></div><div class="fr"><i>Mon</i><b>25</b><em>56</em></div><div class="fr"><i>Tue</i><b>26</b><em>57</em></div><div class="fr"><i>Wed</i><b>27</b><em>58</em></div><div class="fr"><i>Thu</i><b>28</b><em>59</em></div><div class="fr"><i>Fri</i><b>29</b><em>60</em></div><div class="fr we"><i>Sat</i><b>30</b><em>61</em></div><div class="fr we"><i>Sun</i><b>31</b><em>62</em></div><div class="fr mstart"><i>Feb</i><b>1</b><em>63</em></div><div class="fr"><i>Tue</i><b>2</b><em>64</em></div><div class="fr"><i>Wed</i><b>3</b><em>65</em></div></div><div class="strip"><div class="fr"><i>Thu</i><b>4</b><em>66</em></div><div class="fr"><i>Fri</i><b>5</b><em>67</em></div><div class="fr we"><i>Sat</i><b>6</b><em>68</em></div><div class="fr we"><i>Sun</i><b>7</b><em>69</em></div><div class="fr"><i>Mon</i><b>8</b><em>70</em></div><div class="fr"><i>Tue</i><b>9</b><em>71</em></div><div class="fr"><i>Wed</i><b>10</b><em>72</em></div><div class="fr"><i>Thu</i><b>11</b><em>73</em></div><div class="fr"><i>Fri</i><b>12</b><em>74</em></div><div class="fr we"><i>Sat</i><b>13</b><em>75</em></div><div class="fr we"><i>Sun</i><b>14</b><em>76</em></div><div class="fr"><i>Mon</i><b>15</b><em>77</em></div><div class="fr"><i>Tue</i><b>16</b><em>78</em></div></div><div class="strip"><div class="fr"><i>Wed</i><b>17</b><em>79</em></div><div class="fr"><i>Thu</i><b>18</b><em>80</em></div><div class="fr"><i>Fri</i><b>19</b><em>81</em></div><div class="fr we"><i>Sat</i><b>20</b><em>82</em></div><div class="fr we"><i>Sun</i><b>21</b><em>83</em></div><div class="fr"><i>Mon</i><b>22</b><em>84</em></div><div class="fr"><i>Tue</i><b>23</b><em>85</em></div><div class="fr"><i>Wed</i><b>24</b><em>86</em></div><div class="fr"><i>Thu</i><b>25</b><em>87</em></div><div class="fr"><i>Fri</i><b>26</b><em>88</em></div><div class="fr we"><i>Sat</i><b>27</b><em>89</em></div><div class="fr we final"><i>Sun</i><b>28</b><em>90</em></div></div></section>
+  <section class="caps"><div><p class="qtxt">“We are spinning our own fates, good or evil, and never to be undone. Every smallest stroke of virtue or of vice leaves its never so little scar.”</p><cite>William James · The Principles of Psychology, ch. 4</cite></div><div><p class="qtxt">“Nothing is stronger than habit.”</p><cite>Ovid · The Art of Love 2.345</cite></div></section>
+  <div class="credit">Images: Katsushika Hokusai, <i>Fine Wind, Clear Morning (Red Fuji)</i> (c. 1830) — public domain, Wikimedia Commons</div>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

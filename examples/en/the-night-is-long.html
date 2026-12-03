@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · The Night Is Long · Rings</title>
+<link rel="stylesheet" href="../../assets/fonts/starry-night.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#13244f; --muted:#5f6b8a; --soft:#a3acc4; --line:#dde2ee; --tint:#e8ecf6; --accent:#c98a0b; --accent-soft:#faecc9; --paper:#f7f5ee; --qcolor:#182a57; --we-color:#2f5bb7; --hero-bg:#13244f; --frame:#13244f; --mk-style:dashed; --display:"Instrument Serif",Georgia,serif; --serif:"Literata",Georgia,serif; --sans:"Lexend",system-ui,sans-serif; --num:"Instrument Serif",Georgia,serif; --h1-weight:400; --h1-em-weight:400; --h1-scale:1.15; --num-weight:400; --num-scale:1.2; --q-scale:.96; }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 11mm 13mm 8mm; }
+  .head3 { position: relative; text-align: center; }
+  .head3 h1 { font-size: calc(30pt * var(--h1-scale)); }
+  .orbit { position: relative; width: 184mm; height: 184mm; margin-top: 5mm; flex: none; }
+  .orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .orbit .track { fill: none; stroke: var(--line); stroke-width: .5; }
+  .orbit .disc { position: absolute; left: 36mm; top: 36mm; width: 112mm; height: 112mm; border-radius: 50%; box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.4mm var(--accent); background: var(--hero-bg); }
+  .orbit .disc .clip { clip-path: circle(50% at 50% 50%); border-radius: 50%; }
+  .orbit .core { position: absolute; left: 67mm; top: 67mm; width: 50mm; height: 50mm; border-radius: 50%; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6mm; box-shadow: 0 0 0 .4mm var(--accent); }
+  .orbit .core .qtxt { font-size: calc(9.4pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); text-wrap: balance; }
+  .orbit .core cite { font-size: 5pt; margin-top: 1.2mm; color: var(--accent); }
+  .orbit .day { position: absolute; z-index: 1; }
+  .orbit .o .ring { width: 9.2mm; height: 9.2mm; font-size: calc(9pt * var(--num-scale)); }
+  .orbit .i .ring { width: 8.4mm; height: 8.4mm; font-size: calc(8.2pt * var(--num-scale)); }
+  .orbit .day.we .ring { background: var(--tint); }
+  .orbit .mon { position: absolute; z-index: 2; font: 600 5.4pt var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .trio { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; align-content: center; }
+  .trio > div { border-top: .3mm solid var(--line); padding-top: 2.6mm; }
+  .trio .qtxt { font-size: calc(9.4pt * var(--q-scale)); }
+
+</style>
+<style id="custom">
+
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#en-examples">← Gallery</a>
+  <span class="hint">When printing: <b>A4 portrait</b>, margins <b>None</b>, scale <b>100%</b>, <b>Background graphics</b> on.</span>
+  <span class="acts"><a href="../../studio.html?lang=en#example/the-night-is-long">Edit in the studio</a><button onclick="window.print()">Print / PDF</button></span>
+</div>
+<main class="page n3">
+  <header class="head3"><div class="seal"><span>90</span><span>DAYS</span></div>
+    <div class="kicker">December · January · February · read every night</div><h1>The night is <em>long</em>, life is short</h1><div class="range"><b>1 December 2026</b> &nbsp;→&nbsp; <b>28 February 2027</b> &nbsp;·&nbsp; outer ring 1–45, inner ring 46–90</div>
+  </header>
+  <section class="orbit"><svg viewBox="0 0 184 184" aria-hidden="true">
+      <circle class="track" cx="92" cy="92" r="84"/><circle class="track" cx="92" cy="92" r="70"/>
+      <path class="track" d="M80.31,8.82 Q85.15,12.41 92.00,22.00"/>
+    </svg>
+    <div class="disc"><div class="clip"><img src="../../assets/paintings/w1.jpg" alt="Vincent van Gogh, The Starry Night" style="object-position:50% 50%"></div></div>
+    <div class="core"><p class="qtxt">“If you let your attention slip for a while, do not imagine you can call it back whenever you like.”</p><cite>Epictetus</cite></div>
+    <div class="day o" style="left:87.40mm;top:3.40mm"><span class="ring">1</span></div><div class="day o" style="left:99.09mm;top:4.22mm"><span class="ring">2</span></div><div class="day o" style="left:110.55mm;top:6.65mm"><span class="ring">3</span></div><div class="day o" style="left:121.57mm;top:10.66mm"><span class="ring">4</span></div><div class="day o we" style="left:131.91mm;top:16.16mm"><span class="ring">5</span></div><div class="day o we" style="left:141.39mm;top:23.05mm"><span class="ring">6</span></div><div class="day o" style="left:149.82mm;top:31.19mm"><span class="ring">7</span></div><div class="day o" style="left:157.04mm;top:40.43mm"><span class="ring">8</span></div><div class="day o" style="left:162.90mm;top:50.58mm"><span class="ring">9</span></div><div class="day o" style="left:167.29mm;top:61.44mm"><span class="ring">10</span></div><div class="day o" style="left:170.12mm;top:72.81mm"><span class="ring">11</span></div><div class="day o we" style="left:171.35mm;top:84.47mm"><span class="ring">12</span></div><div class="day o we" style="left:170.94mm;top:96.18mm"><span class="ring">13</span></div><div class="day o" style="left:168.90mm;top:107.72mm"><span class="ring">14</span></div><div class="day o" style="left:165.28mm;top:118.87mm"><span class="ring">15</span></div><div class="day o" style="left:160.15mm;top:129.40mm"><span class="ring">16</span></div><div class="day o" style="left:153.59mm;top:139.12mm"><span class="ring">17</span></div><div class="day o" style="left:145.75mm;top:147.82mm"><span class="ring">18</span></div><div class="day o we" style="left:136.77mm;top:155.36mm"><span class="ring">19</span></div><div class="day o we" style="left:126.84mm;top:161.57mm"><span class="ring">20</span></div><div class="day o" style="left:116.13mm;top:166.33mm"><span class="ring">21</span></div><div class="day o" style="left:104.86mm;top:169.56mm"><span class="ring">22</span></div><div class="day o" style="left:93.26mm;top:171.20mm"><span class="ring">23</span></div><div class="day o" style="left:81.54mm;top:171.20mm"><span class="ring">24</span></div><div class="day o" style="left:69.94mm;top:169.56mm"><span class="ring">25</span></div><div class="day o we" style="left:58.67mm;top:166.33mm"><span class="ring">26</span></div><div class="day o we" style="left:47.96mm;top:161.57mm"><span class="ring">27</span></div><div class="day o" style="left:38.03mm;top:155.36mm"><span class="ring">28</span></div><div class="day o" style="left:29.05mm;top:147.82mm"><span class="ring">29</span></div><div class="day o" style="left:21.21mm;top:139.12mm"><span class="ring">30</span></div><div class="day o" style="left:14.65mm;top:129.40mm"><span class="ring">31</span></div><div class="day o" style="left:9.52mm;top:118.87mm"><span class="ring">1</span></div><div class="day o we" style="left:5.90mm;top:107.72mm"><span class="ring">2</span></div><div class="day o we" style="left:3.86mm;top:96.18mm"><span class="ring">3</span></div><div class="day o" style="left:3.45mm;top:84.47mm"><span class="ring">4</span></div><div class="day o" style="left:4.68mm;top:72.81mm"><span class="ring">5</span></div><div class="day o" style="left:7.51mm;top:61.44mm"><span class="ring">6</span></div><div class="day o" style="left:11.90mm;top:50.58mm"><span class="ring">7</span></div><div class="day o" style="left:17.76mm;top:40.43mm"><span class="ring">8</span></div><div class="day o we" style="left:24.98mm;top:31.19mm"><span class="ring">9</span></div><div class="day o we" style="left:33.41mm;top:23.05mm"><span class="ring">10</span></div><div class="day o" style="left:42.89mm;top:16.16mm"><span class="ring">11</span></div><div class="day o" style="left:53.23mm;top:10.66mm"><span class="ring">12</span></div><div class="day o" style="left:64.25mm;top:6.65mm"><span class="ring">13</span></div><div class="day o" style="left:75.71mm;top:4.22mm"><span class="ring">14</span></div><div class="day i" style="left:87.80mm;top:17.80mm"><span class="ring">15</span></div><div class="day i we" style="left:97.54mm;top:18.48mm"><span class="ring">16</span></div><div class="day i we" style="left:107.09mm;top:20.51mm"><span class="ring">17</span></div><div class="day i" style="left:116.27mm;top:23.85mm"><span class="ring">18</span></div><div class="day i" style="left:124.89mm;top:28.44mm"><span class="ring">19</span></div><div class="day i" style="left:132.80mm;top:34.18mm"><span class="ring">20</span></div><div class="day i" style="left:139.82mm;top:40.96mm"><span class="ring">21</span></div><div class="day i" style="left:145.83mm;top:48.66mm"><span class="ring">22</span></div><div class="day i we" style="left:150.72mm;top:57.11mm"><span class="ring">23</span></div><div class="day i we" style="left:154.37mm;top:66.17mm"><span class="ring">24</span></div><div class="day i" style="left:156.74mm;top:75.64mm"><span class="ring">25</span></div><div class="day i" style="left:157.76mm;top:85.36mm"><span class="ring">26</span></div><div class="day i" style="left:157.42mm;top:95.12mm"><span class="ring">27</span></div><div class="day i" style="left:155.72mm;top:104.73mm"><span class="ring">28</span></div><div class="day i" style="left:152.70mm;top:114.02mm"><span class="ring">29</span></div><div class="day i we" style="left:148.42mm;top:122.80mm"><span class="ring">30</span></div><div class="day i we" style="left:142.96mm;top:130.90mm"><span class="ring">31</span></div><div class="day i" style="left:136.43mm;top:138.15mm"><span class="ring">1</span></div><div class="day i" style="left:128.94mm;top:144.43mm"><span class="ring">2</span></div><div class="day i" style="left:120.66mm;top:149.61mm"><span class="ring">3</span></div><div class="day i" style="left:111.74mm;top:153.58mm"><span class="ring">4</span></div><div class="day i" style="left:102.35mm;top:156.27mm"><span class="ring">5</span></div><div class="day i we" style="left:92.68mm;top:157.63mm"><span class="ring">6</span></div><div class="day i we" style="left:82.92mm;top:157.63mm"><span class="ring">7</span></div><div class="day i" style="left:73.25mm;top:156.27mm"><span class="ring">8</span></div><div class="day i" style="left:63.86mm;top:153.58mm"><span class="ring">9</span></div><div class="day i" style="left:54.94mm;top:149.61mm"><span class="ring">10</span></div><div class="day i" style="left:46.66mm;top:144.43mm"><span class="ring">11</span></div><div class="day i" style="left:39.17mm;top:138.15mm"><span class="ring">12</span></div><div class="day i we" style="left:32.64mm;top:130.90mm"><span class="ring">13</span></div><div class="day i we" style="left:27.18mm;top:122.80mm"><span class="ring">14</span></div><div class="day i" style="left:22.90mm;top:114.02mm"><span class="ring">15</span></div><div class="day i" style="left:19.88mm;top:104.73mm"><span class="ring">16</span></div><div class="day i" style="left:18.18mm;top:95.12mm"><span class="ring">17</span></div><div class="day i" style="left:17.84mm;top:85.36mm"><span class="ring">18</span></div><div class="day i" style="left:18.86mm;top:75.64mm"><span class="ring">19</span></div><div class="day i we" style="left:21.23mm;top:66.17mm"><span class="ring">20</span></div><div class="day i we" style="left:24.88mm;top:57.11mm"><span class="ring">21</span></div><div class="day i" style="left:29.77mm;top:48.66mm"><span class="ring">22</span></div><div class="day i" style="left:35.78mm;top:40.96mm"><span class="ring">23</span></div><div class="day i" style="left:42.80mm;top:34.18mm"><span class="ring">24</span></div><div class="day i" style="left:50.71mm;top:28.44mm"><span class="ring">25</span></div><div class="day i" style="left:59.33mm;top:23.85mm"><span class="ring">26</span></div><div class="day i we" style="left:68.51mm;top:20.51mm"><span class="ring">27</span></div><div class="day i we final" style="left:78.06mm;top:18.48mm"><span class="ring">28</span></div><span class="mon" style="left:92.00mm;top:0.70mm;transform:translate(-50%,-50%) rotate(0deg)">December</span><span class="mon" style="left:7.35mm;top:126.20mm;transform:translate(-50%,-50%) rotate(68deg)">January</span><span class="mon" style="left:145.49mm;top:147.39mm;transform:translate(-50%,-50%) rotate(316deg)">February</span>
+  </section>
+  <section class="trio"><div><p class="qtxt">“Iron rusts from disuse; still water loses its purity and freezes in the cold; even so does inaction sap the vigour of the mind.”</p><cite>Leonardo da Vinci · Codex Atlanticus</cite></div><div><p class="qtxt">“The mass of men lead lives of quiet desperation.”</p><cite>Henry David Thoreau · Walden, ch. 1</cite></div><div><p class="qtxt">“How late it is to begin living just when you should be finishing!”</p><cite>Seneca · On the Shortness of Life 3</cite></div></section>
+  <div class="credit">Images: Vincent van Gogh, <i>The Starry Night</i> (1889) — public domain, Wikimedia Commons</div>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

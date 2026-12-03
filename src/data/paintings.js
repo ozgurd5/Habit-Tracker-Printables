@@ -102,4 +102,8 @@
   r6: {"artist": "Johannes Vermeer", "title": {"en": "The Lacemaker", "tr": "Dantel İşleyen Kız"}, "year": "1669–70", "circa": true, "file": "Johannes Vermeer - The lacemaker (c.1669-1671).jpg", "license": "Public domain"},
   qm1: {"artist": "Quentin Matsys", "title": {"en": "The Moneylender and His Wife", "tr": "Sarraf ve Karısı"}, "year": "1514", "file": "Massysm Quentin — The Moneylender and his Wife — 1514.jpg", "license": "Public domain"},
   ms1: {"artist": "Luc-Olivier Merson", "title": {"en": "The Soldier of Marathon", "tr": "Maraton Askeri"}, "year": "1869", "file": "Phidippides.jpg", "license": "Public domain"},
+  m5: {"artist": "Claude Monet", "title": {"en": "The Magpie", "tr": "Saksağan"}, "year": "1868–69", "file": "Claude Monet - The Magpie - Google Art Project.jpg", "license": "Public domain"},
+  m6: {"artist": "Claude Monet", "title": {"en": "Water Lilies", "tr": "Nilüferler"}, "year": "1916", "file": "Claude Monet - Water Lilies - Google Art Project (462013).jpg", "license": "Public domain"},
+  m7: {"artist": "Claude Monet", "title": {"en": "Woman with a Parasol", "tr": "Şemsiyeli Kadın"}, "year": "1875", "file": "Claude Monet, Woman with a Parasol - Madame Monet and Her Son, 1875, NGA 61379.jpg", "license": "CC0"},
+  sr1: {"artist": "Georges Seurat", "title": {"en": "A Sunday on La Grande Jatte", "tr": "Grande Jatte Adasında Bir Pazar Öğleden Sonrası"}, "year": "1884–86", "file": "Georges Seurat - A Sunday on La Grande Jatte -- 1884 - Google Art Project.jpg", "license": "Public domain"},
 };

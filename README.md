@@ -4,7 +4,7 @@ Printable A4 habit trackers with quotes (mostly Stoic) and public-domain paintin
 studio in your browser, print it, put it on the wall and cross out a day every time you keep your
 habit. Don't break the chain.
 
-![The gallery, the site's home page: fifty examples and forty ready-made styles to start from](docs/screenshots/gallery.png)
+![The gallery, the site's home page: sixty examples and forty ready-made styles to start from](docs/screenshots/gallery.png)
 
 - **40 ready-made styles.** Each one is a whole page: a layout, colours, fonts, quotes and
   paintings. Pick one and print, or change any part of it.
@@ -15,7 +15,7 @@ habit. Don't break the chain.
   other writers whose words help keep a chain going, from Hesiod and Horace to Samuel Johnson,
   William James and Thoreau. Every quote names its work and passage. You choose which quote goes
   where.
-- **99 public-domain paintings**, from the Limbourg brothers and Bruegel to Vermeer, Van Gogh, Hokusai
+- **103 public-domain paintings**, from the Limbourg brothers and Bruegel to Vermeer, Van Gogh, Hokusai
   and Hilma af Klint.
 - **Your own photos and quotes.** Add a photo to any picture slot and your own quotes to any quote
   slot. Photos are resized in your browser and never uploaded anywhere.
@@ -48,7 +48,7 @@ blocks fonts from a parent folder on disk):
 python -m http.server 8000      # then open http://localhost:8000
 ```
 
-The gallery has fifty examples, each made for a purpose, its painting, layout and quotes chosen to
+The gallery has sixty examples, each made for a purpose, its painting, layout and quotes chosen to
 serve it. They are grouped by what they are for, with a button for each group: for anything (a year
 on one page, thirty days, a hundred days…), breaking free (smoking, drinking, screens, beginning
 again), going without, body, mind, learning, art and craft, money, and counting down. The gallery
@@ -151,7 +151,7 @@ src/
     themes.js         themes: colours, fonts, title, and quotes and paintings for each layout
     layouts.js        the 21 layouts, how the studio groups them, and the CSS each one prints with
     fonts.js          the font families the studio offers
-    examples.js       the gallery's fifty examples and their groups, each a style (or a theme and
+    examples.js       the gallery's sixty examples and their groups, each a style (or a theme and
                       a layout), a period and a few changes; and the old examples' names
 assets/
   paintings/          1920 px paintings      thumbs/   small copies for the studio (about 500 px)
