@@ -17,7 +17,7 @@
   const MIN_DAYS = 14, MAX_DAYS = 366, MAX_MONTHS = 12;
   // Layouts that draw month by month only fit so many months; the others fit about half a year
   // (186 days), the road fewer, and the Year layout a whole year.
-  const MONTH_LAYOUTS = { monthly: 4, milestones: 4, notebook: 4, "museum-wall": 4, triptych: 4, "book-of-hours": 4, bookmarks: 4 };
+  const MONTH_LAYOUTS = { monthly: 4, milestones: 4, notebook: 4, "museum-wall": 4, triptych: 4, "book-of-hours": 4, bookmarks: 4, framed: 4 };
   const HALF_YEAR = 186;
   const MAX_DAYS_LAYOUT = { journey: 120, year: MAX_DAYS };
   const DEFAULT_PERIOD = { mode: "months", y: 2026, m: 12, d: 1, count: 3, days: 90 };
@@ -211,6 +211,7 @@
       case "mosaic": p.img = imgs[1] || imgs[0]; p.pos = imagePos(p.img); p.q = next(); break;
       case "rings": p.img = imgs[2] || imgs[0]; p.pos = imagePos(p.img); p.center = next(); p.trio = fill(p.trio); break;
       case "museum-wall": p.img = imgs[0]; p.pos = imagePos(imgs[0]); p.q = next(); p.q2 = next(); break;
+      case "framed": p.img = imgs[0]; p.pos = imagePos(imgs[0]); p.q = next(); p.qs = fill(p.qs); break;
       case "triptych":
         p.imgs = imgs.slice(0, 3); p.pos = p.imgs.map(imagePos); p.top = next();
         p.quotes = fill(p.quotes); if (words) p.words = words.slice(0, 3); break;
@@ -230,6 +231,11 @@
       const x = cfg.picks[id]; if (!x) continue;
       const next = quoteFeeder(quotePool(t), quotesIn(x));
       while (x.months.length < P.k) x.months.push({ word: freshWord(x.months.map(m => m.word)), qs: [next(), next()] });
+    }
+    const fr = cfg.picks.framed;
+    if (fr) {
+      const next = quoteFeeder(quotePool(t), quotesIn(fr));
+      while (fr.qs.length < P.k) fr.qs.push(next());
     }
     const sn = cfg.picks.snake;
     if (sn) {
@@ -1523,6 +1529,36 @@ ${FIT_SCRIPT}
     return [D().styles.year, body, false];
   }
 
+  // Painting and Calendar: a large painting on top, the title with one quote, and the months side by
+  // side as plain calendars, each with a quote of its own. Plain on purpose: the painting brings the
+  // colour.
+  function framed(ctx) {
+    const t = ctx.cfg, c = t.picks.framed, k = ctx.months.length, S = ctx.S;
+    const cols = k === 4 ? 2 : Math.min(k, 3), R = Math.ceil(k / cols);
+    const hasMQ = (c.qs || []).slice(0, k).some(ctx.has);
+    // the days as large as the width allows (and not too tall), then the painting takes the rest
+    const W = (182 - (cols - 1) * 8) / cols;
+    const row = Math.min(W / 7, R > 1 ? 7.2 : 9.5);
+    const monthsH = R * (10 + 6 * row + (hasMQ ? 18 : 0)) + (R - 1) * 7;
+    const imgH = clamp(297 - 22 - 6 - 30 - 12 - monthsH, 70, 160);
+    ctx.dyn += `\n  .fr .art { height: ${imgH}mm; }\n  .fr .cal { grid-template-columns: repeat(${cols}, 1fr); }` +
+      `\n  .fr .grid { grid-auto-rows: ${r2(row)}mm; }\n  ${ringCss(".fr .ring", row * 0.8, 11.5, 10)}`;
+    let months = "";
+    ctx.months.forEach(([y, m], i) => {
+      const cells = monthGrid(ctx, y, m, (d, ix, cls) => `<div class="${cls.join(" ")}"><span class="ring">${d}</span></div>`, 42);
+      const q = (c.qs || [])[i];
+      months += `<div class="fm"><div class="fh"><b>${ctx.mon(m)}</b><small>${y}</small></div>${wdRow(ctx)}<div class="grid">${cells}</div>` +
+        (ctx.has(q) ? `<div class="mq">${qblock(ctx, q)}</div>` : "") + "</div>";
+    });
+    const body = `<main class="page fr">
+  <figure class="art">${img(ctx, c.img, c.pos, c.zoom)}</figure>
+  <div class="credit">${credit(ctx, [c.img])}</div>
+  <header class="head"><div>${headBlock(ctx, S.nDays(ctx.N))}</div>${ctx.has(c.q) ? `<figure class="gq">${qblock(ctx, c.q)}</figure>` : ""}</header>
+  <section class="cal">${months}</section>
+</main>`;
+    return [D().styles.framed, body, false];
+  }
+
   // Bookmarks
   function bookmarks(ctx) {
     const t = ctx.cfg, c = t.picks.bookmarks, k = ctx.months.length, N = ctx.N, S = ctx.S;
@@ -1572,7 +1608,7 @@ ${FIT_SCRIPT}
     monthly, milestones, snake, manifesto, notebook,
     cover, mosaic, rings, "museum-wall": museumWall, triptych,
     "book-of-hours": bookOfHours, "film-strip": filmStrip, spiral, honeycomb, weeks: weeksLayout,
-    staircase, journey, journal, ruler, bookmarks, year: yearLayout,
+    staircase, journey, journal, ruler, bookmarks, year: yearLayout, framed,
   };
 
   // opts: { preview, base: url for <base>, prefix: path from the page to the repo root, photos }

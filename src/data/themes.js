@@ -247,6 +247,7 @@
       "mosaic": {"img":"v2","pos":"50% 50%","q":2},
       "rings": {"img":"v4","pos":"50% 50%","center":4,"trio":[2,14,10]},
       "museum-wall": {"img":"v1","pos":"50% 50%","q":14,"q2":4},
+      "framed": {"img":"v3","pos":"50% 50%","q":2,"qs":[4,16,10]},
       "triptych": {"imgs":["v1","v2","v3"],"pos":["50% 50%","45% 50%","50% 50%"],"top":2,"words":[{"en":"Remember","tr":"Hatırla"},{"en":"Weigh","tr":"Tart"},{"en":"Let go","tr":"Bırak"}],"quotes":[4,16,8]},
     },
   },

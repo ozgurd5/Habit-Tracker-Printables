@@ -1,4 +1,4 @@
-// The 21 page layouts and the CSS each one prints with. `group` is how the studio groups them;
+// The 22 page layouts and the CSS each one prints with. `group` is how the studio groups them;
 // `set` (1–4) picks which built-in theme lends its quote slots to themes that have no picks.
 // Layout code lives in src/engine.js; `base` is shared by all layouts.
 // Every user-facing string is { en, tr }. Edit freely; no build step is needed.
@@ -38,6 +38,7 @@ CHAIN.layouts = [
   {"id": "ruler", "set": 4, "group": "days", "landscape": false, "name": {"en": "Ruler", "tr": "Cetvel"}, "desc": {"en": "A large painting and quote; below, the days are the ticks of a ruler.", "tr": "Büyük tablo ve söz; altında günler bir cetvelin çentikleri."}},
   {"id": "bookmarks", "set": 4, "group": "cutout", "landscape": false, "name": {"en": "Bookmarks", "tr": "Ayraçlar"}, "desc": {"en": "A bookmark for every month to cut out and keep in your book, with its painting and quote.", "tr": "Her ay kesilip kitaba konacak bir ayraç; tablosu ve sözüyle."}},
   {"id": "year", "set": 4, "group": "calendar", "landscape": false, "name": {"en": "A Year", "tr": "Bir Yıl"}, "desc": {"en": "Up to a whole year on one page: small months side by side, with a painting band if you like and a line under each month.", "tr": "Bir yıla kadar tek sayfada: yan yana küçük aylar; istersen bir tablo şeridi ve her ayın altında bir satır."}},
+  {"id": "framed", "set": 2, "group": "calendar", "landscape": false, "name": {"en": "Painting and Calendar", "tr": "Tablo ve Takvim"}, "desc": {"en": "A large painting, the title with one quote, and plain month calendars side by side, each with its own quote.", "tr": "Büyük bir tablo, tek bir sözle başlık ve yan yana sade ay takvimleri; her ayın kendi sözüyle."}},
 ];
 
 CHAIN.styles = {
@@ -714,5 +715,32 @@ CHAIN.styles = {
   .y6 .motto .qtxt { font-weight: var(--qb-weight); font-size: calc(12.5pt * var(--q-scale)); line-height: 1.3; text-wrap: balance; color: var(--ink); }
   .y6 .motto cite { color: var(--accent); margin-top: 2mm; }
   .y6 .credit { margin-top: 2.5mm; text-align: center; flex: none; }
+`,
+  "framed": `
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 12mm 14mm 10mm; }
+  .fr .art { position: relative; flex: none; background: var(--hero-bg); }
+  .fr .credit { margin-top: 1.6mm; text-align: right; flex: none; }
+  .fr .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; margin-top: 5mm; flex: none; }
+  .fr .head h1 { font-size: calc(27pt * var(--h1-scale)); }
+  .fr .gq { max-width: 84mm; text-align: right; }
+  .fr .gq .qtxt { font-size: calc(10.5pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); text-wrap: balance; }
+  .fr .gq cite { margin-top: 1.4mm; }
+  .fr .cal { flex: 1; display: grid; gap: 7mm 8mm; margin-top: 6mm; padding-top: 5mm; border-top: .3mm solid var(--line); align-content: start; }
+  .fh { display: flex; align-items: baseline; gap: 1.6mm; height: 6mm; }
+  .fh b { font-family: var(--display-alt, var(--display)); font-weight: var(--mname-weight); font-size: calc(15pt * var(--mname-scale)); line-height: 1; }
+  .fh small { font: 600 6.5pt var(--sans); letter-spacing: .16em; color: var(--muted); }
+  .fr .wd { height: 4mm; align-items: center; } .fr .wd span { font-size: 5.6pt; }
+  .fr .grid .day::before { display: none; }
+  .fr .grid .day.we { background: none; }
+  .mq { margin-top: 3mm; padding-top: 2.2mm; border-top: .25mm solid var(--line); }
+  .mq .qtxt { font-size: calc(7.9pt * var(--q-scale)); }
+  .mq cite { font-size: 5.4pt; margin-top: 1mm; }
 `,
 };

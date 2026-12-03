@@ -4,11 +4,11 @@ Printable A4 habit trackers with quotes (mostly Stoic) and public-domain paintin
 studio in your browser, print it, put it on the wall and cross out a day every time you keep your
 habit. Don't break the chain.
 
-![The gallery, the site's home page: sixty examples and forty ready-made styles to start from](docs/screenshots/gallery.png)
+![The gallery, the site's home page: seventy examples and forty ready-made styles to start from](docs/screenshots/gallery.png)
 
 - **40 ready-made styles.** Each one is a whole page: a layout, colours, fonts, quotes and
   paintings. Pick one and print, or change any part of it.
-- **21 page layouts.** Month calendars, a whole year on one page, rows of day boxes (squares, a
+- **22 page layouts.** Month calendars, a large painting over plain month calendars, a whole year on one page, rows of day boxes (squares, a
   film strip, a honeycomb, a ruler, a journal), shapes (a snake, rings, a spiral, a staircase, a
   winding road) and cut-out bookmarks. Every style works with every layout.
 - **128 quotes**, mostly the Stoics (Seneca, Marcus Aurelius, Epictetus, Musonius Rufus, Zeno), and
@@ -48,7 +48,7 @@ blocks fonts from a parent folder on disk):
 python -m http.server 8000      # then open http://localhost:8000
 ```
 
-The gallery has sixty examples, each made for a purpose, its painting, layout and quotes chosen to
+The gallery has seventy examples, each made for a purpose, its painting, layout and quotes chosen to
 serve it. They are grouped by what they are for, with a button for each group: for anything (a year
 on one page, thirty days, a hundred days…), breaking free (smoking, drinking, screens, beginning
 again), going without, body, mind, learning, art and craft, money, and counting down. The gallery
@@ -149,9 +149,9 @@ src/
     paintings.js      the paintings, with their Commons file and licence
     presets.js        the ready-made styles: a theme, a layout and a few changes on top
     themes.js         themes: colours, fonts, title, and quotes and paintings for each layout
-    layouts.js        the 21 layouts, how the studio groups them, and the CSS each one prints with
+    layouts.js        the 22 layouts, how the studio groups them, and the CSS each one prints with
     fonts.js          the font families the studio offers
-    examples.js       the gallery's sixty examples and their groups, each a style (or a theme and
+    examples.js       the gallery's seventy examples and their groups, each a style (or a theme and
                       a layout), a period and a few changes; and the old examples' names
 assets/
   paintings/          1920 px paintings      thumbs/   small copies for the studio (about 500 px)

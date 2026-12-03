@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zinciri Kırma · İki Adam ve Ay · Tablo ve Takvim</title>
+<link rel="stylesheet" href="../../assets/fonts/vanitas.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--tint); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#f2efe9; --muted:#918c83; --soft:#4d4a44; --line:#2d2c29; --tint:#1b1a19; --accent:#d6c28d; --accent-soft:#2a2723; --paper:#121211; --qcolor:#d9d5cd; --gold:#a8842c; --display:"Playfair Display",Georgia,serif; --serif:"EB Garamond",Georgia,serif; --sans:"EB Garamond",Georgia,serif; --num:"Playfair Display",Georgia,serif; --q-scale:1.12; --num-weight:700; --h1-weight:900; --hero-bg:#000000; --we-color:#918c83; --mk-color:#4d4a44; }
+</style>
+<style>
+  .seal { display: none; }
+  .credit { font-family: var(--sans); font-size: 5.4pt; color: var(--muted); letter-spacing: .02em; line-height: 1.35; text-transform: none !important; }
+  .credit i { font-style: italic; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+
+  .page { padding: 12mm 14mm 10mm; }
+  .fr .art { position: relative; flex: none; background: var(--hero-bg); }
+  .fr .credit { margin-top: 1.6mm; text-align: right; flex: none; }
+  .fr .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; margin-top: 5mm; flex: none; }
+  .fr .head h1 { font-size: calc(27pt * var(--h1-scale)); }
+  .fr .gq { max-width: 84mm; text-align: right; }
+  .fr .gq .qtxt { font-size: calc(10.5pt * var(--q-scale)); font-weight: var(--qb-weight); color: var(--ink); text-wrap: balance; }
+  .fr .gq cite { margin-top: 1.4mm; }
+  .fr .cal { flex: 1; display: grid; gap: 7mm 8mm; margin-top: 6mm; padding-top: 5mm; border-top: .3mm solid var(--line); align-content: start; }
+  .fh { display: flex; align-items: baseline; gap: 1.6mm; height: 6mm; }
+  .fh b { font-family: var(--display-alt, var(--display)); font-weight: var(--mname-weight); font-size: calc(15pt * var(--mname-scale)); line-height: 1; }
+  .fh small { font: 600 6.5pt var(--sans); letter-spacing: .16em; color: var(--muted); }
+  .fr .wd { height: 4mm; align-items: center; } .fr .wd span { font-size: 5.6pt; }
+  .fr .grid .day::before { display: none; }
+  .fr .grid .day.we { background: none; }
+  .mq { margin-top: 3mm; padding-top: 2.2mm; border-top: .25mm solid var(--line); }
+  .mq .qtxt { font-size: calc(7.9pt * var(--q-scale)); }
+  .mq cite { font-size: 5.4pt; margin-top: 1mm; }
+
+  /* scaled to the period */
+  .fr .art { height: 151.57142857142856mm; }
+  .fr .cal { grid-template-columns: repeat(3, 1fr); }
+  .fr .grid { grid-auto-rows: 7.9mm; }
+  .fr .ring { width: 6.32mm; height: 6.32mm; font-size: calc(7.27pt * var(--num-scale)); }
+</style>
+<style id="custom">
+
+  .kicker, cite, figcaption, .cap b, .legend, .kick, .mline { letter-spacing: .2em; }
+  .n4 .frame { box-shadow: inset 0 0 0 .6mm var(--gold), 0 1.5mm 3mm rgba(0,0,0,.25); }
+  .n5 .arch { box-shadow: 0 0 0 .5mm var(--gold), 0 0 0 2.4mm #2a1f15; }
+  .n5 .arch { margin: 2.4mm 2.4mm 0; }
+  .orbit .disc { box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.6mm var(--gold), 0 0 0 3.4mm #2a1f15; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#tr-examples">← Galeri</a>
+  <span class="hint">Yazdırırken: <b>A4 dikey</b>, kenar boşlukları <b>Yok</b>, ölçek <b>%100</b>, <b>Arka plan grafikleri</b> açık.</span>
+  <span class="acts"><a href="../../studio.html?lang=tr#example/moonrise-clean">Stüdyoda düzenle</a><button onclick="window.print()">Yazdır / PDF</button></span>
+</div>
+<main class="page fr">
+  <figure class="art"><div class="clip"><img src="../../assets/paintings/f4.jpg" alt="Caspar David Friedrich, Ay'ı Seyreden İki Adam" style="object-position:60% 45%"></div></figure>
+  <div class="credit">Görsel: Caspar David Friedrich, <i>Ay'ı Seyreden İki Adam</i> (1819–20) — kamu malı, Wikimedia Commons</div>
+  <header class="head"><div><div class="kicker">Doksan gün · her gece temiz uyu</div><h1><em>Ay</em> doğar, sen de kalk</h1><div class="range"><b>1 Aralık 2026</b> &nbsp;→&nbsp; <b>28 Şubat 2027</b> &nbsp;·&nbsp; 90 gün</div></div><figure class="gq"><p class="qtxt">“Ölümü ileride bekleyen bir şey sanarak yanılıyoruz; onun büyük kısmı çoktan geçti. Geride bıraktığın her yıl artık ölümün elinde.”</p><cite>Seneca · Ahlak Mektupları 1</cite></figure></header>
+  <section class="cal"><div class="fm"><div class="fh"><b>Aralık</b><small>2026</small></div><div class="wd"><span class="">Pzt</span><span class="">Sal</span><span class="">Çar</span><span class="">Per</span><span class="">Cum</span><span class="we">Cmt</span><span class="we">Paz</span></div><div class="grid"><div class="day empty"></div><div class="day first"><span class="ring">1</span></div><div class="day"><span class="ring">2</span></div><div class="day"><span class="ring">3</span></div><div class="day"><span class="ring">4</span></div><div class="day we"><span class="ring">5</span></div><div class="day we last"><span class="ring">6</span></div><div class="day first"><span class="ring">7</span></div><div class="day"><span class="ring">8</span></div><div class="day"><span class="ring">9</span></div><div class="day"><span class="ring">10</span></div><div class="day"><span class="ring">11</span></div><div class="day we"><span class="ring">12</span></div><div class="day we last"><span class="ring">13</span></div><div class="day first"><span class="ring">14</span></div><div class="day"><span class="ring">15</span></div><div class="day"><span class="ring">16</span></div><div class="day"><span class="ring">17</span></div><div class="day"><span class="ring">18</span></div><div class="day we"><span class="ring">19</span></div><div class="day we last"><span class="ring">20</span></div><div class="day first"><span class="ring">21</span></div><div class="day"><span class="ring">22</span></div><div class="day"><span class="ring">23</span></div><div class="day"><span class="ring">24</span></div><div class="day"><span class="ring">25</span></div><div class="day we"><span class="ring">26</span></div><div class="day we last"><span class="ring">27</span></div><div class="day first"><span class="ring">28</span></div><div class="day"><span class="ring">29</span></div><div class="day"><span class="ring">30</span></div><div class="day last"><span class="ring">31</span></div><div class="day empty"></div><div class="day empty we"></div><div class="day empty we"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty we"></div><div class="day empty we"></div></div><div class="mq"><p class="qtxt">“Felsefe yapmak ölmeyi öğrenmektir.”</p><cite>Michel de Montaigne · Denemeler 1.20</cite></div></div><div class="fm"><div class="fh"><b>Ocak</b><small>2027</small></div><div class="wd"><span class="">Pzt</span><span class="">Sal</span><span class="">Çar</span><span class="">Per</span><span class="">Cum</span><span class="we">Cmt</span><span class="we">Paz</span></div><div class="grid"><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day first"><span class="ring">1</span></div><div class="day we"><span class="ring">2</span></div><div class="day we last"><span class="ring">3</span></div><div class="day first"><span class="ring">4</span></div><div class="day"><span class="ring">5</span></div><div class="day"><span class="ring">6</span></div><div class="day"><span class="ring">7</span></div><div class="day"><span class="ring">8</span></div><div class="day we"><span class="ring">9</span></div><div class="day we last"><span class="ring">10</span></div><div class="day first"><span class="ring">11</span></div><div class="day"><span class="ring">12</span></div><div class="day"><span class="ring">13</span></div><div class="day"><span class="ring">14</span></div><div class="day"><span class="ring">15</span></div><div class="day we"><span class="ring">16</span></div><div class="day we last"><span class="ring">17</span></div><div class="day first"><span class="ring">18</span></div><div class="day"><span class="ring">19</span></div><div class="day"><span class="ring">20</span></div><div class="day"><span class="ring">21</span></div><div class="day"><span class="ring">22</span></div><div class="day we"><span class="ring">23</span></div><div class="day we last"><span class="ring">24</span></div><div class="day first"><span class="ring">25</span></div><div class="day"><span class="ring">26</span></div><div class="day"><span class="ring">27</span></div><div class="day"><span class="ring">28</span></div><div class="day"><span class="ring">29</span></div><div class="day we"><span class="ring">30</span></div><div class="day we last"><span class="ring">31</span></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty we"></div><div class="day empty we"></div></div><div class="mq"><p class="qtxt">“Yaptığın her işi, hayatının son işiymiş gibi yap.”</p><cite>Marcus Aurelius · Kendime Düşünceler 2.5</cite></div></div><div class="fm"><div class="fh"><b>Şubat</b><small>2027</small></div><div class="wd"><span class="">Pzt</span><span class="">Sal</span><span class="">Çar</span><span class="">Per</span><span class="">Cum</span><span class="we">Cmt</span><span class="we">Paz</span></div><div class="grid"><div class="day first"><span class="ring">1</span></div><div class="day"><span class="ring">2</span></div><div class="day"><span class="ring">3</span></div><div class="day"><span class="ring">4</span></div><div class="day"><span class="ring">5</span></div><div class="day we"><span class="ring">6</span></div><div class="day we last"><span class="ring">7</span></div><div class="day first"><span class="ring">8</span></div><div class="day"><span class="ring">9</span></div><div class="day"><span class="ring">10</span></div><div class="day"><span class="ring">11</span></div><div class="day"><span class="ring">12</span></div><div class="day we"><span class="ring">13</span></div><div class="day we last"><span class="ring">14</span></div><div class="day first"><span class="ring">15</span></div><div class="day"><span class="ring">16</span></div><div class="day"><span class="ring">17</span></div><div class="day"><span class="ring">18</span></div><div class="day"><span class="ring">19</span></div><div class="day we"><span class="ring">20</span></div><div class="day we last"><span class="ring">21</span></div><div class="day first"><span class="ring">22</span></div><div class="day"><span class="ring">23</span></div><div class="day"><span class="ring">24</span></div><div class="day"><span class="ring">25</span></div><div class="day"><span class="ring">26</span></div><div class="day we"><span class="ring">27</span></div><div class="day we last final"><span class="ring">28</span></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty we"></div><div class="day empty we"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty we"></div><div class="day empty we"></div></div><div class="mq"><p class="qtxt">“Birkaç gün ayır; o günlerde en az ve en ucuz yiyecekle yetin ve kendine sor: “Korktuğum şey bu muydu?””</p><cite>Seneca · Ahlak Mektupları 18</cite></div></div></section>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

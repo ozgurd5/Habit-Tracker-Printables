@@ -229,6 +229,8 @@
         [T("sBends"), [0, 1, 2, 3, 4].map(i => ["q", T("sBend", i + 1), ["quotes", i]])]];
       case "journal": return [[T("sLetter"), [["q", T("sBelowTitle"), ["q"]]]], [T("sFooter"), [["q", T("sClosing"), ["q2"]]]]];
       case "ruler": return [[T("sOverPainting"), [["q", T("sBigQ"), ["q"]]]], [T("sBelowRuler"), [["q", T("sBottom"), ["q2"]]]]];
+      case "framed": return [[T("sHeader"), [["q", T("sBelowTitle"), ["q"]]]],
+        ...range0(k).map(i => [T("sMonth", i + 1, mn[i]), [["q", T("sMonthQ"), ["qs", i]]]])];
       case "year": return [[T("sHeader"), [["q", T("sBelowTitle"), ["q"]], ["t", T("sMonthLine"), ["note"]]]],
         [T("sBelowMonths"), [["q", T("sClosing"), ["q2"]]]]];
       case "bookmarks": return [top,
@@ -550,6 +552,7 @@
     ruler: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><rect x="2" y="2" width="22" height="15" rx="1.5" fill="currentColor" opacity=".25"/><path d="M4 21h18M4 21v2M7 21v1.4M10 21v1.4M13 21v2M16 21v1.4M19 21v1.4M22 21v2M4 27h18M4 27v2M8 27v1.4M13 27v2M18 27v1.4"/>',
     bookmarks: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M4.5 6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v24h-5zM11 6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v24h-5zM17.5 6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v24h-5z"/><circle cx="7" cy="6" r=".6" fill="currentColor"/><circle cx="13.5" cy="6" r=".6" fill="currentColor"/><circle cx="20" cy="6" r=".6" fill="currentColor"/>',
     year: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M5 7h10"/><path d="M5 12h4v4H5zM11 12h4v4h-4zM17 12h4v4h-4zM5 18h4v4H5zM11 18h4v4h-4zM17 18h4v4h-4zM5 24h4v4H5zM11 24h4v4h-4zM17 24h4v4h-4z" opacity=".55"/>',
+    framed: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><rect x="2" y="2" width="22" height="14" rx="1.5" fill="currentColor" opacity=".25"/><path d="M5 20h4M11 20h4M17 20h4"/><path d="M5 23h4v5H5zM11 23h4v5h-4zM17 23h4v5h-4z" opacity=".55"/>',
   };
   const whyNot = sup => T(sup.reason.type === "months" ? "whyMonths" : "whyDays", sup.reason.max, sup.reason.value) +
     (sup.reason.type === "days" && sup.reason.value > E.HALF_YEAR ? " " + T("yearHint") : "");
