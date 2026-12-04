@@ -36,7 +36,7 @@ habit. Don't break the chain.
   on a shaded ground, or like any other day) are each a menu. Every theme, style and example is
   built only from what these controls set, so any of them can be made again by hand.
   There are also undo and redo, a Random button, saved designs, export and import, and saving as
-  an HTML file.
+  an HTML file or as a PNG picture.
 - **Ready-made texts.** Like the quotes, the title, the line above it, the small labels, the
   lines under each month and the months' words come from a library of about 300 texts in both
   languages, grouped by purpose (reading, breaking free, body, mind and more). Write your own, or
@@ -115,6 +115,13 @@ On a phone or a narrow window the studio shows one thing at a time: **Settings**
 
 Then press **Print / PDF**. In the print dialog, set margins to **None**, scale to **100%** and turn
 **Background graphics** on.
+
+To keep the page as a picture, choose **Save → Download as PNG**: the page as it shows in the
+preview, at print quality (300 dpi, 2480 × 3508 pixels for A4 portrait, 3508 × 2480 for
+landscape), with its fonts, painting and your photos. A page with a painting makes a file of
+about 10 MB. The browser builds the picture from the fonts and paintings in the folder, which it
+can read only when the studio is served (`python -m http.server`, above); opened straight from
+the file, the studio says so, and Print / PDF still works.
 
 The site speaks English and Turkish. Switch with **EN / TR** at the top, or link straight to a
 language with `?lang=tr`; the first time, it follows the browser's language. The printed page

@@ -1036,6 +1036,7 @@
     });
     $("printBtn").addEventListener("click", printNow);
     $("saveHtml").addEventListener("click", saveHtml);
+    $("savePng").addEventListener("click", savePng);
     $("saveBtn").addEventListener("click", saveNamed);
     $("saveName").addEventListener("keydown", e => { if (e.key === "Enter") saveNamed(); });
     $("exportBtn").addEventListener("click", exportJson);
@@ -1390,7 +1391,7 @@
   const slug = s => s.toLowerCase().replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
     .replace(/ö/g, "o").replace(/ç/g, "c").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   async function saveFile(name, text, type, desc) {
-    const blob = new Blob([text], { type });
+    const blob = text instanceof Blob ? text : new Blob([text], { type });
     if (window.showSaveFilePicker) {
       try {
         const handle = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: desc, accept: { [type]: ["." + name.split(".").pop()] } }] });
@@ -1411,6 +1412,91 @@
     const r = E.render(cfg, { prefix: "", photos });
     const name = `${slug(tx(cfg.name))}-${cfg.layout}.html`;
     if (await saveFile(name, r.html, "text/html", T("htmlPage"))) toast(T("htmlSaved"), 6000);
+  }
+  // ------------------------------------------------------------ PNG
+  // The page as a picture, at print quality (300 dpi: 2480 × 3508 px for A4). It is drawn from the
+  // preview as it stands: its styles, fonts, painting and photos are put inside one SVG image
+  // (fonts and pictures as data: URLs, only the fonts the page actually uses), which the browser
+  // draws onto a canvas. Reading the fonts and paintings needs the page served over http(s): a
+  // browser opening the files straight from disk (file://) refuses it, and the studio says so.
+  const PNG_DPI = 300;
+  const dataUrl = async url => {
+    if (url.startsWith("data:")) return url;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("fetch " + url);
+    const blob = await res.blob();
+    return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+  };
+  // every url(...) in a piece of CSS, made absolute against its sheet and then inlined
+  async function inlineUrls(css, base) {
+    const found = [...new Set([...css.matchAll(/url\((['"]?)([^'")]+)\1\)/g)].map(m => m[2]))];
+    for (const u of found) css = css.split(u).join(await dataUrl(new URL(u, base).href));
+    return css;
+  }
+  async function pageAsPng() {
+    // right after the studio opens, the first preview may still be loading: wait for it
+    const shown = () => frames[active].contentDocument && frames[active].contentDocument.querySelector(".page");
+    for (let t = 0; !shown() && t < 100; t++) await new Promise(r => setTimeout(r, 150));
+    const d = frames[active].contentDocument;
+    if (d.fonts) await d.fonts.ready;
+    const page = d.querySelector(".page"), box = page.getBoundingClientRect();
+    // the fonts in use: a face the page never loaded (another script, another weight) stays out
+    const norm = v => (v || "").replace(/["']/g, "").trim();
+    const used = new Set();
+    if (d.fonts) d.fonts.forEach(f => { if (f.status === "loaded") used.add([norm(f.family), f.weight, f.style, f.unicodeRange].join("|")); });
+    let css = "";
+    for (const sheet of d.styleSheets) {
+      const rules = sheet.cssRules;   // throws for a sheet the browser won't let us read (file://)
+      for (const rule of rules) {
+        if (rule instanceof CSSFontFaceRule) {
+          const s = rule.style, key = [norm(s.getPropertyValue("font-family")), norm(s.getPropertyValue("font-weight")) || "400",
+            norm(s.getPropertyValue("font-style")) || "normal", norm(s.getPropertyValue("unicode-range")) || "U+0-10FFFF"].join("|");
+          if (!used.has(key)) continue;
+        }
+        css += await inlineUrls(rule.cssText, sheet.href || d.baseURI) + "\n";
+      }
+    }
+    const root = d.documentElement.cloneNode(true);
+    root.querySelectorAll("script, link, style, .toolbar").forEach(n => n.remove());
+    for (const img of root.querySelectorAll("img")) {
+      const src = img.getAttribute("src");
+      if (src) img.setAttribute("src", await dataUrl(new URL(src, d.baseURI).href));
+      img.removeAttribute("loading");
+    }
+    for (const el of root.querySelectorAll("[style*='url(']")) el.setAttribute("style", await inlineUrls(el.getAttribute("style"), d.baseURI));
+    const head = root.querySelector("head") || root.insertBefore(d.createElement("head"), root.firstChild);
+    const style = d.createElement("style");
+    style.textContent = css + "\nhtml, body { background: transparent !important; } .page { margin: 0 !important; box-shadow: none !important; }";
+    head.append(style);
+    const W = box.width, H = box.height;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+      `<foreignObject x="${-box.left}" y="${-box.top}" width="${W + box.left}" height="${H + box.top}">` +
+      new XMLSerializer().serializeToString(root) + `</foreignObject></svg>`;
+    const img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    await img.decode();
+    await new Promise(r => setTimeout(r, 150));   // let the fonts inside the picture settle before drawing
+    const k = PNG_DPI / 96, canvas = document.createElement("canvas");
+    canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
+    const g = canvas.getContext("2d");
+    g.fillStyle = getComputedStyle(page).backgroundColor || "#fff";
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return new Promise((ok, no) => canvas.toBlob(b => b ? ok(b) : no(new Error("canvas")), "image/png"));
+  }
+  let pngBusy = false;
+  async function savePng() {
+    if (pngBusy) return;
+    pngBusy = true;
+    toast(T("pngMaking"), 60000);
+    try {
+      const blob = await pageAsPng();
+      const name = `${slug(tx(cfg.name))}-${cfg.layout}.png`;
+      toast(await saveFile(name, blob, "image/png", T("pngImage")) ? T("pngSaved") : T("pngCancelled"), 5000);
+    } catch (e) {
+      console.error(e);
+      toast(location.protocol === "file:" ? T("pngNeedsServer") : T("pngFailed"), 10000);
+    } finally { pngBusy = false; }
   }
   async function exportJson() {
     const data = { chainStudio: 2, saved: store.get(KEY.saved) || {}, current: cfg, photos: await P.exportAll() };
@@ -1640,7 +1726,7 @@
       closeMenus();
       if (open) $(open[0]).focus();
     });
-    ["saveHtml", "exportBtn", "importBtn"].forEach(id => $(id).addEventListener("click", closeMenus));
+    ["saveHtml", "savePng", "exportBtn", "importBtn"].forEach(id => $(id).addEventListener("click", closeMenus));
   }
   const MODES = ["simple", "advanced"];
   function showMode(name) {
