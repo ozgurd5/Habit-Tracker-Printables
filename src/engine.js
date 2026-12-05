@@ -17,9 +17,12 @@
   const MIN_DAYS = 14, MAX_DAYS = 366, MAX_MONTHS = 12;
   // Layouts that draw month by month only fit so many months; the others fit about half a year
   // (186 days), the road fewer, and the Year layout a whole year.
-  const MONTH_LAYOUTS = { monthly: 4, milestones: 4, notebook: 4, "museum-wall": 4, triptych: 4, "book-of-hours": 4, bookmarks: 4, framed: 4 };
+  const MONTH_LAYOUTS = { monthly: 4, milestones: 4, notebook: 4, "museum-wall": 4, triptych: 4, "book-of-hours": 4, bookmarks: 4, framed: 4,
+    tree: 6, stamps: 3, habits: 1 };
   const HALF_YEAR = 186;
-  const MAX_DAYS_LAYOUT = { journey: 120, year: MAX_DAYS };
+  // Some fit fewer days (a frame of cells, a page of week cards, a month of habits), some a whole year
+  const MAX_DAYS_LAYOUT = { journey: 120, year: MAX_DAYS, heatmap: MAX_DAYS, wheel: MAX_DAYS,
+    newspaper: 92, scroll: 92, illumination: 92, strike: 92, "week-cards": 56, habits: 31 };
   const DEFAULT_PERIOD = { mode: "months", y: 2026, m: 12, d: 1, count: 3, days: 90 };
   const DEFAULT_THEME = "red-ring", DEFAULT_LAYOUT = "monthly";
   // When a theme has no picks for a layout, its structure is copied from this theme of the layout's set.
@@ -137,6 +140,8 @@
     return null;
   }
 
+  // Layouts whose painting is optional: a plain theme prints them without one
+  const OPTIONAL_IMG = ["year", "newspaper", "wheel"];
   // Can this layout draw the config's period? { ok, reason: { type: "months"|"days", max, value } }
   function supports(cfg, layout) {
     const P = period(cfg);
@@ -211,6 +216,8 @@
     };
   }
 
+  // The ten layouts added last take their quotes and paintings like the sets 3 and 4 do, whatever their set
+  const NEW_LAYOUTS = ["newspaper", "scroll", "heatmap", "wheel", "illumination", "week-cards", "strike", "tree", "stamps", "habits"];
   // Picks for a layout the theme has none for: the structure comes from the template theme of the
   // layout's set, the quotes from this theme's own quotes, the paintings from this theme's paintings.
   function derivePicks(t, id) {
@@ -220,15 +227,15 @@
     const fill = v => Array.isArray(v) ? v.map(fill) : next();
     const words = themeWords(t);
     const imgs = themeImgs(t);
-    if (set >= 3) {
+    if (set >= 3 || NEW_LAYOUTS.includes(id)) {
       delete p.byMonth; delete p.zoom;
       ["top", "q", "q2", "over", "closer", "center"].forEach(f => { if (f in p) p[f] = next(); });
       ["quotes", "duo"].forEach(f => { if (p[f]) p[f] = fill(p[f]); });
-      if (p.words && words) p.words = p.words.map((w, i) => words[i] || w);
-      const off = { spiral: 1, honeycomb: 2, journey: 1, journal: 2 }[id] || 0;
+      if (p.words && words && id !== "habits") p.words = p.words.map((w, i) => words[i] || w);   // a habit's name is no month word
+      const off = { spiral: 1, honeycomb: 2, journey: 1, journal: 2, scroll: 1, illumination: 2, wheel: 1 }[id] || 0;
       if (p.img) { p.img = imgs[off % imgs.length]; p.pos = imagePos(p.img); }
       if (p.imgs) { p.imgs = p.imgs.map((_, i) => imgs[i % imgs.length]); p.pos = p.imgs.map(imagePos); }
-      if (id === "year" && t.set === 1) { p.img = ""; delete p.pos; }
+      if (OPTIONAL_IMG.includes(id) && t.set === 1) { p.img = ""; delete p.pos; }
       return p;
     }
     switch (id) {
@@ -275,7 +282,7 @@
       const next = quoteFeeder(quotePool(t), quotesIn(sn));
       while (sn.folds.length < snakeShape(P.N).rows - 1) sn.folds.push(next());
     }
-    for (const id of ["triptych", "book-of-hours", "bookmarks"]) {
+    for (const id of ["triptych", "book-of-hours", "bookmarks", "stamps"]) {
       const x = cfg.picks[id]; if (!x) continue;
       const next = quoteFeeder(quotePool(t), quotesIn(x));
       const imgPool = themeImgs(t).concat(Object.keys(D().paintings));
@@ -371,10 +378,13 @@
   const styleById = id => (D().presets || []).find(s => s.id === id);
   // The ready-made styles by kind (the studio's and the gallery's filters), and the order they are
   // shown in: the ones with paintings first, since they show best what a style is.
+  // A page shows paintings when its layout has a picture slot, except a layout whose picture is
+  // optional (OPTIONAL_IMG) with a plain theme, which leaves it out.
+  const pictured = (themeId, layoutId) => layoutById(layoutId).set !== 1 && !(OPTIONAL_IMG.includes(layoutId) && themeById(themeId).set === 1);
   const STYLE_FILTERS = {
     all: () => true,
-    plain: st => layoutById(st.layout).set === 1,
-    pictures: st => layoutById(st.layout).set !== 1,
+    plain: st => !pictured(st.theme, st.layout),
+    pictures: st => pictured(st.theme, st.layout),
     landscape: st => layoutById(st.layout).landscape,
   };
   const styleOrder = () => (D().presets || []).filter(STYLE_FILTERS.pictures).concat((D().presets || []).filter(STYLE_FILTERS.plain));
@@ -491,13 +501,14 @@
     const im = D().paintings[key];
     if (!im) return { url: "", artist: "", title: "", year: "" };
     return { url: `${ctx.prefix}assets/paintings/${key}.jpg`, artist: ctx.t(im.artist), title: ctx.t(im.title),
-      year: (im.circa ? ctx.S.circa + " " : "") + im.year, zoom: im.zoom };
+      year: (im.circa ? ctx.S.circa + " " : "") + ctx.t(im.year), zoom: im.zoom };
   }
+  // zoom 1 fills the slot (cropping), more crops in, 0 fits the whole picture without cropping
   function img(ctx, key, pos, zoom) {
     const pic = picture(ctx, key);
     if (!pic.url) return '<div class="clip"></div>';
     const z = zoom != null ? zoom : pic.zoom;
-    const zs = z && z !== 1 ? `;transform:scale(${z});transform-origin:${pos}` : "";
+    const zs = z === 0 ? ";object-fit:contain" : z && z !== 1 ? `;transform:scale(${z});transform-origin:${pos}` : "";
     const alt = [pic.artist, pic.title].filter(Boolean).join(", ");
     return `<div class="clip"><img src="${attr(pic.url)}" alt="${attr(alt)}" style="object-position:${pos}${zs}"></div>`;
   }
@@ -1637,11 +1648,370 @@ ${FIT_SCRIPT}
     return [D().styles.bookmarks, body, false];
   }
 
+  // ------------------------------------------------------------ Ten more layouts
+  // A day's classes: weekend, rest day, the 1st of a month, the last day
+  function dayCls(ctx, n, d, base) {
+    const cls = [base];
+    if (wday(d) >= 5) cls.push("we");
+    if (ctx.rest(d)) cls.push("rest");
+    if (d.getUTCDate() === 1) cls.push("mstart");
+    if (n === ctx.N) cls.push("final");
+    return cls.join(" ");
+  }
+  const monTag = (ctx, n, d) => firstMark(n, d) ? `<span class="tag">${ctx.mon3(d.getUTCMonth() + 1)}</span>` : "";
+  // A day box like the Cover's: the month on its first day, the date, the weekday
+  const dayBox = (ctx, n, d, base) =>
+    `<div class="${dayCls(ctx, n, d, base || "cell")}">${monTag(ctx, n, d)}${d.getUTCDate()}<span class="wk">${ctx.wd(wday(d))}</span></div>`;
+  // A day mark (the ring of the month calendars) with its date in it
+  const dayRing = (ctx, n, d, base, style) =>
+    `<div class="${dayCls(ctx, n, d, base || "dm")}"${style ? ` style="${style}"` : ""}>${monTag(ctx, n, d)}<span class="ring">${d.getUTCDate()}</span></div>`;
+  // The period's days on Monday-first weeks: blanks before the first day
+  function weekCells(ctx, cell) {
+    const off = wday(ctx.start);
+    let s = "";
+    for (let i = 0; i < off; i++) s += '<div class="blank"></div>';
+    allDays(ctx).forEach(([n, d]) => { s += cell(n, d); });
+    return { html: s, rows: Math.ceil((off + ctx.N) / 7), off };
+  }
+  // The days of each month in the period: [[y, m, [[n, date], ...]], ...]
+  function daysByMonth(ctx) {
+    const out = [];
+    allDays(ctx).forEach(([n, d]) => {
+      const y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, last = out[out.length - 1];
+      if (last && last[0] === y && last[1] === m) last[2].push([n, d]); else out.push([y, m, [[n, d]]]);
+    });
+    return out;
+  }
+  const qfig = (ctx, q, cls) => ctx.has(q) ? `<figure class="${cls}">${qblock(ctx, q)}</figure>` : "";
+  // A quote's type size from its length: [short, medium, long, longer] in pt
+  const qsize = (ctx, q, sizes) => { const L = ctx.qlen(q); return L < 60 ? sizes[0] : L < 110 ? sizes[1] : L < 170 ? sizes[2] : sizes[3]; };
+
+  // Front Page: a newspaper's front page. The title is the masthead, a quote the headline, the
+  // painting (if any) the photograph; the days run down a narrow column on the right.
+  function newspaper(ctx) {
+    const t = ctx.cfg, c = t.picks.newspaper, S = ctx.S;
+    const hasImg = !!c.img;
+    const g = weekCells(ctx, (n, d) => dayBox(ctx, n, d));
+    const cell = Math.min(8.1, (150 - (g.rows - 1) * 0.9) / g.rows);
+    ctx.dyn += `\n  .np .cells { grid-auto-rows: ${r2(cell)}mm; }\n  .np .cell { font-size: calc(${r2(cell * 1.08)}pt * var(--num-scale)); }`;
+    // the first article opens with a drop cap, when its quote starts with a letter
+    const arts = (c.quotes || []).filter(ctx.has).map((q, i) => `<article><p class="qtxt${i === 0 && /^\p{L}/u.test(ctx.qt(q)) ? " dc" : ""}">“${ctx.qt(q)}”</p><cite>${ctx.cite(q)}</cite></article>`).join("");
+    const head = ctx.has(c.q) ? `
+  <section class="lead"><p class="hl" style="font-size: calc(${qsize(ctx, c.q, [27, 22, 18, 15])}pt * var(--q-scale))">${ctx.qt(c.q)}</p><cite>${ctx.cite(c.q)}</cite></section>` : "";
+    const body = `<main class="page np">
+  <header class="mast">
+    <div class="dl"><span>${esc(ctx.rangePlain)}</span><span class="kicker">${textHtml(ctx.t(t.kicker))}</span><span>${esc(S.nDays(ctx.N))}</span></div>
+    <h1>${titleHtml(ctx.t(t.title))}</h1>
+  </header>${head}
+  <section class="cols${hasImg ? "" : " noimg"}">
+    <div class="main">${hasImg ? `<figure class="photo">${img(ctx, c.img, c.pos, c.zoom)}</figure><div class="credit">${credit(ctx, [c.img])}</div>` : ""}<div class="arts">${arts}</div></div>
+    <aside class="days"><div class="dh">${esc(S.nDays(ctx.N))}</div>${wdRow(ctx)}<div class="cells">${g.html}</div><p class="hint">${esc(S.boxHint)}</p></aside>
+  </section>
+</main>`;
+    return [D().styles.newspaper, body, false];
+  }
+
+  // Hanging Scroll: a long scroll down the middle of the page, the painting on it and the days below
+  // in columns of a week, read from right to left; the title runs down the left margin.
+  function scroll(ctx) {
+    const t = ctx.cfg, c = t.picks.scroll, S = ctx.S;
+    const g = weekCells(ctx, (n, d) => dayRing(ctx, n, d));
+    const cols = g.rows, inner = 104;
+    const s = Math.min(12, (inner - 8 - (cols - 1) * 0.8) / cols);
+    const daysH = 7 * s + 6 * 0.8;
+    const qH = ctx.has(c.q) ? 24 : 0;
+    const artH = clamp(297 - 20 - 12 - 22 - daysH - qH - 16, 60, 160);
+    ctx.dyn += `\n  .sc .wks { grid-template-rows: repeat(7, ${r2(s)}mm); grid-auto-columns: ${r2(s)}mm; }` +
+      `\n  .sc .art { height: ${r2(artH)}mm; }\n  ${ringCss(".sc .ring", s * 0.86, 11.5, 10)}` +
+      `\n  .sc .wdv span { height: ${r2(s)}mm; }`;
+    const wdv = '<div class="wdv">' + [0, 1, 2, 3, 4, 5, 6].map(i => `<span class="${i >= 5 ? "we" : ""}">${ctx.wd(i)}</span>`).join("") + "</div>";
+    const body = `<main class="page sc">
+  <div class="vt"><h1>${titleHtml(ctx.t(t.title))}</h1></div>
+  <section class="roll">
+    <div class="rod"></div>
+    <div class="mount">
+      <figure class="art">${img(ctx, c.img, c.pos, c.zoom)}</figure>
+      ${qfig(ctx, c.q, "sq")}
+      <div class="dwrap"><div class="wks">${g.html}</div>${wdv}</div>
+    </div>
+    <div class="rod"></div>
+  </section>
+  <div class="vr"><span class="kicker">${textHtml(ctx.t(t.kicker))}</span><span class="range">${esc(ctx.rangePlain)} · ${esc(S.nDays(ctx.N))}</span></div>
+  <div class="credit">${credit(ctx, [c.img])}</div>
+</main>`;
+    return [D().styles.scroll, body, false];
+  }
+
+  // Heat Map (landscape): up to a year at a glance, a column for every week and a square for every
+  // day, the weeks running on without a break between months. More than half a year goes in two bands.
+  function heatmap(ctx) {
+    const t = ctx.cfg, c = t.picks.heatmap, S = ctx.S;
+    const off = wday(ctx.start), cols = Math.ceil((off + ctx.N) / 7);
+    const bands = cols > 27 ? 2 : 1, per = Math.ceil(cols / bands);
+    const gap = per > 20 ? 0.8 : 1.2, W = 297 - 26 - 12, Hm = (ctx.has(c.q2) ? 104 : 112) - (bands - 1) * 7;
+    const s = Math.min(13, (W - (per - 1) * gap) / per, (Hm - bands * (5 + 6 * gap)) / (7 * bands));
+    // every slot of the weeks (column after column), a month's name over the week of its first day
+    const slots = new Array(cols * 7).fill(null), labels = new Array(cols).fill("");
+    allDays(ctx).forEach(([n, d]) => {
+      slots[off + n - 1] = `<div class="${dayCls(ctx, n, d, "hc")}">${s >= 5.4 ? d.getUTCDate() : ""}</div>`;
+      if (firstMark(n, d)) labels[Math.floor((off + n - 1) / 7)] = ctx.mon3(d.getUTCMonth() + 1);
+    });
+    ctx.dyn += `\n  .hm .grid7, .hm .mlab { grid-template-columns: repeat(${per}, ${r2(s)}mm); column-gap: ${gap}mm; }` +
+      `\n  .hm .grid7, .hm .wdl { grid-template-rows: repeat(7, ${r2(s)}mm); row-gap: ${gap}mm; }` +
+      `\n  .hm .hc { font-size: calc(${r2(Math.min(10, s * 0.82))}pt * var(--num-scale)); }` +
+      `\n  .hm .wdl span { font-size: ${r2(clamp(s * 0.9, 4.6, 6.5))}pt; }`;
+    const wdl = '<div class="wdl">' + [0, 1, 2, 3, 4, 5, 6].map(i => `<span class="${i >= 5 ? "we" : ""}">${ctx.wd(i)}</span>`).join("") + "</div>";
+    let map = "";
+    for (let b = 0; b < bands; b++) {
+      const cells = slots.slice(b * per * 7, (b + 1) * per * 7).map(x => x || '<div class="blank"></div>').join("");
+      map += `<div></div><div class="mlab">${labels.slice(b * per, (b + 1) * per).map(l => `<span>${l}</span>`).join("")}</div>${wdl}<div class="grid7">${cells}</div>`;
+    }
+    const body = `<main class="page hm">
+  <header class="top"><div>${headBlock(ctx, S.nDays(ctx.N))}</div>${qfig(ctx, c.q, "tq")}</header>
+  <section class="map${bands > 1 ? " two" : ""}">${map}</section>
+  <footer class="boxes">
+    <div class="box"><b>${esc(S.longest)}</b><span class="blankline"></span></div>
+    <div class="box"><b>${esc(S.whyStarted)}</b><span class="blankline"></span><span class="blankline"></span></div>
+    ${ctx.has(c.q2) ? `<div class="box q2">${qblock(ctx, c.q2)}</div>` : ""}
+  </footer>
+</main>`;
+    return [D().styles.heatmap, body, true];
+  }
+
+  // Year Wheel: a wheel with a slice for every month; in each slice the days run outward in rings.
+  // In the middle a round painting, or the number of days.
+  function wheel(ctx) {
+    const t = ctx.cfg, c = t.picks.wheel, S = ctx.S;
+    const ms = daysByMonth(ctx), k = ms.length, hasImg = !!c.img;
+    const W = 186, R = 92, C = W / 2, rIn = hasImg ? 36 : 26, band = R - 9 - rIn;
+    const theta = 2 * Math.PI / k, gapA = Math.min(0.07, theta * 0.08), te = theta - gapA;
+    const maxD = Math.max(...ms.map(x => x[2].length));
+    let s = 14, caps = [];
+    for (; s > 2.4; s -= 0.1) {
+      const rings = Math.floor(band / s);
+      caps = [];
+      for (let j = 0; j < rings; j++) caps.push(Math.max(1, Math.floor((rIn + (j + 0.5) * s) * te / s)));
+      if (caps.reduce((a, b) => a + b, 0) >= maxD) break;
+    }
+    const m = s * 0.84;
+    ctx.dyn += `\n  ${ringCss(".wh .ring", m, 11.5, 10)}\n  .wh .dm { width: ${r2(m)}mm; height: ${r2(m)}mm; }`;
+    let marks = "", lines = "", names = "";
+    const at = (r, a) => [C + r * Math.sin(a), C - r * Math.cos(a)];
+    ms.forEach(([y, mo, days], i) => {
+      const a0 = i * theta + gapA / 2;
+      let di = 0;
+      caps.forEach((cap, j) => {
+        const n = Math.min(cap, days.length - di);
+        if (n <= 0) return;
+        const r = rIn + (j + 0.5) * s;
+        for (let q = 0; q < n; q++, di++) {
+          const [x, yy] = at(r, a0 + (q + 0.5) * te / cap);
+          const [dn, dd] = days[di];
+          marks += dayRing(ctx, dn, dd, "dm", `left:${r2(x - m / 2)}mm;top:${r2(yy - m / 2)}mm`);
+        }
+      });
+      const [x1, y1] = at(rIn, i * theta), [x2, y2] = at(R - 8, i * theta);
+      if (k > 1) lines += `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}"/>`;
+      const [nx, ny] = at(R - 3.6, i * theta + theta / 2);
+      names += `<span class="mn" style="left:${r2(nx)}mm;top:${r2(ny)}mm">${ctx.mon(mo)}</span>`;
+    });
+    const centre = hasImg ? `<div class="disc" style="width:${r2(2 * rIn - 4)}mm;height:${r2(2 * rIn - 4)}mm">${img(ctx, c.img, c.pos, c.zoom)}</div>`
+      : `<div class="hub"><b>${ctx.N}</b><span>${esc(S.sealDays(ctx.N))}</span></div>`;
+    const body = `<main class="page wh">
+  <header class="top"><div>${headBlock(ctx, S.nDays(ctx.N))}</div>${qfig(ctx, c.q, "tq")}</header>
+  <section class="wheel">
+    <svg viewBox="0 0 ${W} ${W}" aria-hidden="true"><circle cx="${C}" cy="${C}" r="${R - 8}"/><circle cx="${C}" cy="${C}" r="${rIn}"/>${lines}</svg>
+    ${centre}${marks}${names}
+  </section>
+  ${ctx.has(c.q2) ? `<footer class="motto"><p class="qtxt">“${ctx.qt(c.q2)}”</p><cite>${ctx.cite(c.q2)}</cite></footer>` : ""}
+  ${hasImg ? `<div class="credit">${credit(ctx, [c.img])}</div>` : ""}
+</main>`;
+    return [D().styles.wheel, body, false];
+  }
+
+  // Illuminated Frame: the painting in the middle of the page, the title in a cartouche above it; the
+  // days are the cells of the decorated border around the painting, clockwise from the top left.
+  function illumination(ctx) {
+    const t = ctx.cfg, c = t.picks.illumination, S = ctx.S, N = ctx.N;
+    const Wo = 176, Ho = ctx.has(c.q) ? 194 : 212;
+    let s = 16, nx = 0, ny = 0;
+    for (; s > 3; s -= 0.1) {
+      nx = Math.floor(Wo / s); ny = Math.floor(Ho / s);
+      if (2 * nx + 2 * (ny - 2) >= N) break;
+    }
+    const fw = nx * s, fh = ny * s;
+    // the cells' places, clockwise from the top left corner
+    const spots = [];
+    for (let i = 0; i < nx; i++) spots.push([i, 0]);
+    for (let j = 1; j < ny - 1; j++) spots.push([nx - 1, j]);
+    for (let i = nx - 1; i >= 0; i--) spots.push([i, ny - 1]);
+    for (let j = ny - 2; j >= 1; j--) spots.push([0, j]);
+    const days = allDays(ctx);
+    let cells = "";
+    spots.forEach(([i, j], q) => {
+      const st = `left:${r2(i * s)}mm;top:${r2(j * s)}mm`;
+      if (q < N) { const [n, d] = days[q]; cells += dayRing(ctx, n, d, "dm", st); }
+      else cells += `<div class="orn" style="${st}"></div>`;
+    });
+    ctx.dyn += `\n  .il .frame { width: ${r2(fw)}mm; height: ${r2(fh)}mm; }\n  .il .dm, .il .orn { width: ${r2(s)}mm; height: ${r2(s)}mm; }` +
+      `\n  ${ringCss(".il .ring", s * 0.8, 11.5, 10)}\n  .il .panel { inset: ${r2(s + 1.4)}mm; }`;
+    const body = `<main class="page il">
+  <header class="cart">${headBlock(ctx, S.nDays(N))}</header>
+  <section class="frame">${cells}<div class="panel"><figure class="art">${img(ctx, c.img, c.pos, c.zoom)}</figure></div></section>
+  ${qfig(ctx, c.q, "fq")}
+  <div class="credit">${credit(ctx, [c.img])}</div>
+</main>`;
+    return [D().styles.illumination, body, false];
+  }
+
+  // Weekly Cards: eight cards to cut out, a week on each (seven days, a short quote, a line for notes)
+  function weekCards(ctx) {
+    const t = ctx.cfg, c = t.picks["week-cards"], S = ctx.S;
+    const days = allDays(ctx), nc = Math.ceil(ctx.N / 7);
+    let cards = "";
+    for (let i = 0; i < 8; i++) {
+      if (i >= nc) { cards += '<div class="card none"></div>'; continue; }
+      const wk = days.slice(i * 7, i * 7 + 7);
+      const span = `${ctx.dayMonth(wk[0][1])} – ${ctx.dayMonth(wk[wk.length - 1][1])}`;
+      const boxes = wk.map(([n, d]) => `<div class="${dayCls(ctx, n, d, "wb")}"><span class="wk">${ctx.wd(wday(d))}</span><span class="ring">${d.getUTCDate()}</span></div>`).join("");
+      const q = (c.quotes || [])[i];
+      cards += `<div class="card"><div class="ch"><b>${esc(S.weekN(i + 1))}</b><span>${esc(span)}</span></div>` +
+        `<div class="wbs">${boxes}</div>${ctx.has(q) ? `<div class="cq">${qblock(ctx, q)}</div>` : '<div class="cq"></div>'}<div class="note"></div></div>`;
+    }
+    const body = `<main class="page wc">
+  <header class="top"><div>${headBlock(ctx, S.nDays(ctx.N))}</div><p class="cut">✂ ${esc(S.cutHint)}</p></header>
+  <section class="cards">${cards}</section>
+</main>`;
+    return [D().styles["week-cards"], body, false];
+  }
+
+  // Cross Out the Numbers: one quote as large as a poster; below it no boxes, only the dates, large,
+  // to strike through one by one.
+  function strike(ctx) {
+    const t = ctx.cfg, c = t.picks.strike, S = ctx.S;
+    const g = weekCells(ctx, (n, d) => `<div class="${dayCls(ctx, n, d, "nm")}">${monTag(ctx, n, d)}<span class="n">${d.getUTCDate()}</span></div>`);
+    // the dates take a little over half the page; the poster is centred in the rest
+    const row = Math.min(17, ((ctx.has(c.q) ? 152 : 205) - (g.rows - 1) * 1) / g.rows);
+    ctx.dyn += `\n  .sn .nums { grid-auto-rows: ${r2(row)}mm; }\n  .sn .nm .n { font-size: calc(${r2(row * 1.75)}pt * var(--num-scale)); }`;
+    const poster = ctx.has(c.q) ? `
+  <section class="poster"><p class="big" style="font-size: calc(${qsize(ctx, c.q, [40, 31, 24, 19])}pt * var(--q-scale))">${ctx.qt(c.q)}</p><cite>${ctx.cite(c.q)}</cite></section>` : "";
+    const body = `<main class="page sn">
+  <header class="top">${headBlock(ctx, S.nDays(ctx.N))}</header>${poster}
+  <section class="days">${wdRow(ctx)}<div class="nums">${g.html}</div><p class="hint">${esc(S.strikeHint)}</p></section>
+</main>`;
+    return [D().styles.strike, body, false];
+  }
+
+  // Tree: a branch for every month, a leaf for every day; colour the leaves in and the tree greens.
+  // The leaves grow in four rows along each branch, two on either side, from the trunk outward.
+  function tree(ctx) {
+    const t = ctx.cfg, c = t.picks.tree, S = ctx.S;
+    const ms = daysByMonth(ctx), k = ms.length;
+    const W = 186, H = 212, X = W / 2;
+    const bez = (p0, p1, p2) => u => [(1 - u) * (1 - u) * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0], (1 - u) * (1 - u) * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1]];
+    const geo = ms.map((x, i) => {
+      const yb = k === 1 ? H * 0.5 : H - 30 - i * ((H - 82) / (k - 1));
+      const side = i % 2 === 0 ? -1 : 1;
+      const p0 = [X, yb], p1 = [X + side * 40, yb + 2], p2 = [X + side * 84, yb - 30];
+      const f = bez(p0, p1, p2);
+      return { p0, p1, p2, side, f, L: sampleEven(f, 2).L };
+    });
+    // the leaf size the most crowded branch allows, leaving the first stretch by the trunk bare
+    const sz = Math.min(9.5, ...geo.map((g, i) => (g.L - 8) / Math.ceil(ms[i][2].length / 4) * 0.9));
+    ctx.dyn += `\n  .tr .lf { width: ${r2(sz)}mm; height: ${r2(sz)}mm; }\n  .tr .lf .ring { font-size: calc(${r2(sz * 1.05)}pt * var(--num-scale)); }`;
+    let paths = `<path class="trunk" d="M${X} ${H} C${X - 2} ${H * 0.6} ${X + 2} ${H * 0.3} ${X} ${geo.length ? Math.min(...geo.map(g => g.p0[1])) - 14 : 20}"/>`;
+    let leaves = "", names = "";
+    const offs = [0.62, -0.62, 1.72, -1.72];
+    geo.forEach((g, i) => {
+      const days = ms[i][2], per = Math.ceil(days.length / 4);
+      paths += `<path class="branch" d="M${g.p0[0]} ${g.p0[1]} Q${g.p1[0]} ${g.p1[1]} ${g.p2[0]} ${g.p2[1]}"/>`;
+      const start = 8 / g.L;   // the bare stretch by the trunk, as a share of the branch
+      days.forEach(([n, d], j) => {
+        const q = Math.floor(j / 4), u = start + (1 - start) * (q + 0.5) / per;
+        const [px, py] = g.f(u), [ax, ay] = g.f(Math.max(0, u - 0.01)), [bx, by] = g.f(Math.min(1, u + 0.01));
+        const ang = Math.atan2(by - ay, bx - ax), o = offs[j % 4] * sz;
+        const x = px - Math.sin(ang) * o, y = py + Math.cos(ang) * o;
+        const rot = ang * 180 / Math.PI + (o > 0 ? 135 : -45);
+        leaves += `<div class="${dayCls(ctx, n, d, "lf")}" style="left:${r2(x - sz / 2)}mm;top:${r2(y - sz / 2)}mm"><span class="ring" style="transform:rotate(${r2(rot)}deg)"><b style="transform:rotate(${r2(-rot)}deg)">${d.getUTCDate()}</b></span></div>`;
+      });
+      const tip = g.p2;
+      names += `<span class="mn" style="left:${r2(clamp(tip[0], 14, W - 14))}mm;top:${r2(tip[1] - 2.2 * sz - 3)}mm">${ctx.mon(ms[i][1])}</span>`;
+    });
+    const body = `<main class="page tr">
+  <header class="top"><div>${headBlock(ctx, S.nDays(ctx.N))}</div>${qfig(ctx, c.q, "tq")}</header>
+  <section class="tree"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${paths}</svg>${leaves}${names}</section>
+  ${ctx.has(c.q2) ? `<footer class="motto"><p class="qtxt">“${ctx.qt(c.q2)}”</p><cite>${ctx.cite(c.q2)}</cite></footer>` : ""}
+</main>`;
+    return [D().styles.tree, body, false];
+  }
+
+  // Stamp Album: every month is a large stamp with its own painting; its days are small stamps
+  // beside it.
+  function stamps(ctx) {
+    const t = ctx.cfg, c = t.picks.stamps, S = ctx.S, k = ctx.months.length;
+    const topH = ctx.has(c.top) ? 16 : 0;
+    // one or two months: the stamps keep a stamp's shape, and the rows sit in the middle of the page
+    const fullH = (297 - 20 - 30 - topH - 8 - (k - 1) * 6) / k, rowH = Math.min(fullH, 105);
+    if (rowH < fullH) ctx.dyn += `\n  .sa .srow:first-of-type { margin-top: auto; }`;
+    const hasMQ = (c.quotes || []).slice(0, k).some(ctx.has);
+    const W = 186 - 62 - 8;
+    let maxRows = 0;
+    ctx.months.forEach(([y, m]) => { maxRows = Math.max(maxRows, weeks(y, m)); });
+    const st = Math.min((W - 6 * 1.6) / 7, (rowH - 9 - (hasMQ ? 15 : 0) - (maxRows - 1) * 1.6) / maxRows);
+    const bigW = Math.min(62, (rowH - 8) * 0.78);
+    ctx.dyn += `\n  .sa .srow { height: ${r2(rowH)}mm; grid-template-columns: ${r2(bigW)}mm 1fr; }` +
+      `\n  .sa .smalls .grid { grid-template-columns: repeat(7, ${r2(st)}mm); grid-auto-rows: ${r2(st)}mm; }` +
+      `\n  .sa .smalls .wd { grid-template-columns: repeat(7, ${r2(st)}mm); }` +
+      `\n  .sa .st { font-size: calc(${r2(Math.min(14, st * 1.05))}pt * var(--num-scale)); }`;
+    let rows = "";
+    ctx.months.forEach(([y, m], i) => {
+      const cells = monthGrid(ctx, y, m, (d, ix, cls) => `<div class="${cls.join(" ").replace("day", "st")}">${d}</div>`);
+      const q = (c.quotes || [])[i];
+      rows += `<section class="srow">
+    <figure class="big"><div class="pic">${img(ctx, monthImg(c, i, m), (c.pos || [])[i] || "50% 50%", c.zoom ? c.zoom[i] : undefined)}</div>` +
+        `<figcaption><b>${ctx.mon(m)}</b><span>${textHtml(ctx.t((c.words || [])[i] || ""))}</span><i>${dim(y, m)}</i></figcaption></figure>
+    <div class="smalls"><div class="sh"><b>${ctx.mon(m)}</b><small>${y}</small></div>${wdRow(ctx)}<div class="grid">${cells}</div>${ctx.has(q) ? `<div class="mq">${qblock(ctx, q)}</div>` : ""}</div>
+  </section>`;
+    });
+    const keys = ctx.months.map(([, m], i) => monthImg(c, i, m));
+    const body = `<main class="page sa">
+  <header class="top">${headBlock(ctx, S.nDays(ctx.N))}</header>
+  ${qfig(ctx, c.top, "tq")}
+  ${rows}
+  <div class="credit">${credit(ctx, keys)}</div>
+</main>`;
+    return [D().styles.stamps, body, false];
+  }
+
+  // Many Habits (landscape): up to five habits in one month, a row for each habit and a column for
+  // each day, the total at the end of the row. A habit with no name prints a line to write it on.
+  function habits(ctx) {
+    const t = ctx.cfg, c = t.picks.habits, S = ctx.S, N = ctx.N;
+    const days = allDays(ctx);
+    const colW = (297 - 26 - 46 - 16) / N, m = Math.min(8.5, colW * 0.82);
+    ctx.dyn += `\n  .hb .row { grid-template-columns: 46mm repeat(${N}, 1fr) 16mm; }\n  ${ringCss(".hb .ring", m, 11.5, 10)}`;
+    const head = `<div class="row hd"><span></span>${days.map(([n, d]) => `<span class="${wday(d) >= 5 ? "we" : ""}${ctx.rest(d) ? " rest" : ""}"><small>${ctx.wd(wday(d))}</small>${d.getUTCDate()}</span>`).join("")}<span class="tot">${esc(S.total)}</span></div>`;
+    let rows = "";
+    for (let i = 0; i < 5; i++) {
+      const name = ctx.t((c.words || [])[i] || "").trim();
+      rows += `<div class="row hr"><span class="hn">${name ? textHtml(name) : '<i class="blankline"></i>'}</span>` +
+        days.map(([n, d]) => `<span class="${dayCls(ctx, n, d, "hd1")}"><i class="ring"></i></span>`).join("") +
+        `<span class="tot">/${ctx.P.count}</span></div>`;
+    }
+    const body = `<main class="page hb">
+  <header class="top"><div>${headBlock(ctx, S.nDays(N))}</div>${qfig(ctx, c.q, "tq")}</header>
+  <section class="table">${head}${rows}</section>
+  ${ctx.has(c.q2) ? `<footer class="motto"><p class="qtxt">“${ctx.qt(c.q2)}”</p><cite>${ctx.cite(c.q2)}</cite></footer>` : ""}
+</main>`;
+    return [D().styles.habits, body, true];
+  }
+
   const LAYOUTS = {
     monthly, milestones, snake, manifesto, notebook,
     cover, mosaic, rings, "museum-wall": museumWall, triptych,
     "book-of-hours": bookOfHours, "film-strip": filmStrip, spiral, honeycomb, weeks: weeksLayout,
     staircase, journey, journal, ruler, bookmarks, year: yearLayout, framed,
+    newspaper, scroll, heatmap, wheel, illumination, "week-cards": weekCards, strike, tree, stamps, habits,
   };
 
   // opts: { preview, base: url for <base>, prefix: path from the page to the repo root, photos }
@@ -1664,7 +2034,7 @@ ${FIT_SCRIPT}
   }
 
   (G.CHAIN ??= {}).engine = {
-    render, deref, REF, TOKENS, presetConfig, styleConfig, styleById, STYLE_FILTERS, styleOrder, exampleConfig, fontCssFor, FONT_ROLES, derivePicks, quotePool, themeById, layoutById, imagePos, normalize, periodInfo,
+    render, deref, REF, TOKENS, presetConfig, styleConfig, styleById, STYLE_FILTERS, styleOrder, pictured, exampleConfig, fontCssFor, FONT_ROLES, derivePicks, quotePool, themeById, layoutById, imagePos, normalize, periodInfo,
     supports, themeImgs, tx, hasLang, sanitize, ROMAN, MIN_DAYS, MAX_DAYS, MAX_MONTHS, HALF_YEAR, DEFAULT_THEME, DEFAULT_LAYOUT, PHOTO,
   };
 })(typeof window !== "undefined" ? window : globalThis);

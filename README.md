@@ -6,28 +6,42 @@ habit. Don't break the chain.
 
 ![The gallery, the site's home page: seventy examples and forty ready-made styles to start from](docs/screenshots/gallery.png)
 
-- **40 ready-made styles.** Each one is a whole page: a layout, colours, fonts, quotes and
+- **54 ready-made styles.** Each one is a whole page: a layout, colours, fonts, quotes and
   paintings. Pick one and print, or change any part of it.
-- **22 page layouts.** Month calendars, a large painting over plain month calendars, a whole year on one page, rows of day boxes (squares, a
+- **32 page layouts.** Month calendars, a large painting over plain month calendars, a whole year on one page, rows of day boxes (squares, a
   film strip, a honeycomb, a ruler, a journal), shapes (a snake, rings, a spiral, a staircase, a
-  winding road) and cut-out bookmarks. Every style works with every layout.
-- **128 quotes**, mostly the Stoics (Seneca, Marcus Aurelius, Epictetus, Musonius Rufus, Zeno), and
+  winding road, a year wheel, a tree with a leaf for each day) and cut-out bookmarks and weekly
+  cards. Also a newspaper front page, a hanging scroll, a heat map of the whole period, an
+  illuminated frame of days around a painting, a stamp album (a big stamp for each month), big
+  numbers to cross out, and a grid for up to five habits at once. Every style works with every
+  layout.
+- **225 quotes**, mostly the Stoics (Seneca, Marcus Aurelius, Epictetus, Musonius Rufus, Zeno), and
   other writers whose words help keep a chain going, from Hesiod and Horace to Samuel Johnson,
-  William James and Thoreau. Every quote names its work and passage. You choose which quote goes
-  where.
-- **103 public-domain paintings**, from the Limbourg brothers and Bruegel to Vermeer, Van Gogh, Hokusai
-  and Hilma af Klint.
+  William James and Thoreau; from Turkish history (Bilge Khagan's Orkhon inscriptions, Kashgari,
+  Yusuf Khass Hajib, Dede Korkut, Namık Kemal, Atatürk), Japan (Kenkō, Zeami, Musashi, Ninomiya
+  Sontoku, Funakoshi), Napoleon and those who knew him, and Prussia (Frederick the Great, Kant,
+  Clausewitz, Fontane). Every quote names its work and passage, and prints in English or Turkish.
+  You choose which quote goes where.
+- **141 public-domain paintings**, from the Limbourg brothers and Bruegel to Vermeer, Van Gogh,
+  Hokusai, Hiroshige, Kuniyoshi and Hasui, Bellini's Mehmed II, Osman Hamdi, Vereshchagin, David's
+  and Gros's Napoleon, Friedrich and Hilma af Klint, and **24 flags**: the sixteen Great Turkic Empires
+  and today's Turkic states.
 - **Your own photos and quotes.** Add a photo to any picture slot and your own quotes to any quote
   slot. Photos are resized in your browser and never uploaded anywhere.
 - **Any period.** Pick whole months (1–12) or any number of days from 14 to 366, starting on any
-  date. Layouts rescale to the period; the ones drawn month by month take up to four months, the
-  winding road up to 120 days, the others up to half a year (186 days), and the Year layout a
-  whole year.
+  date. Layouts rescale to the period; the ones drawn month by month take up to four months (the
+  stamp album three, the tree six), the winding road up to 120 days, the front page, the scroll,
+  the illuminated frame and the numbers to cross out up to 92 days, the weekly cards eight weeks,
+  the many-habits grid one month (it always has five rows; a habit left without a name prints a
+  line to write one on), the others up to half a year (186 days), and the Year, the heat map and
+  the year wheel a whole year. A style whose layout can't take the period you chose is greyed
+  out in the studio and says why; a new design starts on the next three months, or as many as
+  its layout takes.
 - **Not only every day.** For a habit you don't keep daily, choose certain days of the week (the
   gym on Monday, Wednesday and Friday), certain days of the month, every few days, or a number of
   times a week on any days. Days off the schedule are printed faintly, so a rest day never looks
   like a broken chain.
-- **Full control.** You can change every colour, font (52 families), day mark, title, quote and
+- **Full control.** You can change every colour, font (85 families), day mark, title, quote and
   picture, and add your own CSS. Every menu shows each choice as it will look: a style's colours, a
   font in itself, a weight in its weight, a day mark's shape and line, a quote in the page's quote
   font. Long menus (quotes, titles, fonts) have a search field on top. Six weights (title, its
@@ -63,7 +77,7 @@ blocks fonts from a parent folder on disk):
 python -m http.server 8000      # then open http://localhost:8000
 ```
 
-The gallery has seventy examples, each made for a purpose, its painting, layout and quotes chosen to
+The gallery has ninety-two examples, each made for a purpose, its painting, layout and quotes chosen to
 serve it. They are grouped by what they are for, with a button for each group: for anything (a year
 on one page, thirty days, a hundred days…), breaking free (smoking, drinking, screens, beginning
 again), going without, body, mind, learning, art and craft, money, and counting down. The gallery
@@ -134,7 +148,8 @@ button next to it switches the appearance: same as your system, light or dark.
 
 - **Photos.** Pick a style or layout with pictures, open **Advanced → Pictures**, press **Add photo** (or drop image files anywhere on
   the studio), then choose the photo in any picture slot. Give it a title and a name to have them
-  printed in the credit line.
+  printed in the credit line. Each picture slot can zoom in and move its focus, or fit the whole
+  picture without cropping (flags start that way).
 - **Quotes.** Open **Advanced → Quotes** and add yours under **Add your own quote**.
   It then appears in every quote list.
 
@@ -178,19 +193,19 @@ src/
   appearance.js       light or dark, for the gallery and the studio
   data/
     quotes.js         the quotes, in both languages
-    paintings.js      the paintings, with their Commons file and licence
+    paintings.js      the paintings and flags, with their Commons file and licence
     presets.js        the ready-made styles: a theme, a layout and a few changes on top
     themes.js         themes: colours, fonts, title, and quotes and paintings for each layout
-    layouts.js        the 22 layouts, how the studio groups them, and the CSS each one prints with
+    layouts.js        the 32 layouts, how the studio groups them, and the CSS each one prints with
     fonts.js          the font families the studio offers
-    examples.js       the gallery's seventy examples and their groups, each a style (or a theme and
+    examples.js       the gallery's ninety-two examples and their groups, each a style (or a theme and
                       a layout), a period and a few changes; and the old examples' names
     headings.js       the ready-made titles, kickers, labels and words, by group; themes and examples
                       name them as "@title:<id>", "@kicker:<id>", "@label:<id>", "@word:<id>"
     controls.js       what the studio's controls can set (colours, fonts, sizes, weights, shapes);
                       tools/check.js keeps every theme, style and example within it
 assets/
-  paintings/          1920 px paintings      thumbs/   small copies for the studio (about 500 px)
+  paintings/          1920 px paintings, flags   thumbs/   small copies for the studio (about 500 px)
   presets/            a small picture of each ready-made style, per language
   fonts/              WOFF2 files, one CSS file per theme, and each family's licence
 examples/             the examples printed to HTML (en/, tr/) and their previews
@@ -231,13 +246,13 @@ Python ones, `pip install pymupdf`.
 
 | Command | What it does |
 | --- | --- |
-| `node tools/check.js` | Checks the data (every ready-made text and every `@` reference; every theme has a style; every theme, style and example uses only what the studio's controls can set) and renders every theme × layout and every style in both languages over several periods |
+| `node tools/check.js` | Checks the data (every ready-made text and every `@` reference; every theme has a style; every theme, style and example uses only what the studio's controls can set) and renders every theme × layout and every style in both languages over several periods, checking that no English page carries Turkish text (names of people and works aside) |
 | `node tools/build-examples.js` | Prints the examples to `examples/<lang>/` and writes the gallery, `index.html` |
 | `python tools/render-previews.py` | Prints each example with Chrome, checks it is one page, saves the gallery previews |
 | `python tools/render-presets.py` | Prints each ready-made style with Chrome, checks it is one page, saves the studio's pictures of them |
 | `node tools/build-credits.js` | Writes `CREDITS.md` from the data |
-| `node tools/fetch-paintings.js` | Downloads missing paintings from Wikimedia Commons; `--check` re-checks every licence |
-| `python tools/make-thumbs.py` | Makes the studio's small copies (halved until just above 480 px); `--force` remakes them all |
+| `node tools/fetch-paintings.js` | Downloads missing paintings and flags from Wikimedia Commons (an SVG or a PNG as a 1920 px PNG); `--check` re-checks every licence |
+| `python tools/make-thumbs.py` | Turns those PNGs into JPGs on white, then makes the studio's small copies (halved until just above 480 px); `--force` remakes them all |
 | `node tools/fetch-fonts.js` | Downloads each theme's fonts and each family's licence from Google Fonts; `--force` downloads everything again |
 
 ### Adding things
@@ -251,7 +266,8 @@ Python ones, `pip install pymupdf`.
   Ready-made menus; use it in a theme or example as `"@title:<id>"`.
 - **A control:** a CSS custom property a theme, style or example sets must be one the studio can
   set. Add a new one to `src/data/controls.js` and give it a control in `src/studio.js`.
-- **A painting:** add it to `src/data/paintings.js` with its Commons `file` name, then run
+- **A painting or flag:** add it to `src/data/paintings.js` with its Commons `file` name (`flag: true`
+  and `zoom: 0` for a flag, so it is never cropped), then run
   `node tools/fetch-paintings.js` and `python tools/make-thumbs.py`.
 - **An example:** add an entry to `src/data/examples.js` with a `group`, a `style` (or a `theme`
   and a `layout`), a `period` and its `changes`, then run `node tools/build-examples.js` and
@@ -259,7 +275,7 @@ Python ones, `pip install pymupdf`.
 - **A ready-made style:** add an entry to `src/data/presets.js` (a theme, a layout and any
   `vars`, `title` or `kicker` changes), then run `python tools/render-presets.py <id>`.
 - **A theme:** copy a theme in `src/data/themes.js`, give it a new `id`, colours and
-  `googleFonts`, then run `node tools/fetch-fonts.js`. Picks are optional: for layouts without
+  `googleFonts` (only families under the SIL Open Font License), then run `node tools/fetch-fonts.js`. Picks are optional: for layouts without
   them, the engine fills the slots from the theme's own quotes and paintings.
 - **A language:** add a block to `src/i18n.js` and the same key to every `{ en, tr }` text in
   `src/data/` (`node tools/check.js` reports what is missing). Then add it to the language
@@ -274,6 +290,6 @@ Run `node tools/check.js` after any change.
 ## Licence
 
 The code, the data and the English and Turkish renderings of the quotes are under the
-[MIT licence](LICENSE). The paintings are public domain or CC0, from Wikimedia Commons. The fonts
+[MIT licence](LICENSE). The paintings and flags are public domain or CC0, from Wikimedia Commons. The fonts
 are under the SIL Open Font License 1.1, and each family's licence is in `assets/fonts/licenses/`.
-[CREDITS.md](CREDITS.md) lists every painting with its source.
+[CREDITS.md](CREDITS.md) lists every painting and flag with its source.

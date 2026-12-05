@@ -901,4 +901,683 @@ CHAIN.quotes = {
       tr: "Duruş sağlam ve rahat olmalı.",
     },
   },
+  129: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Nutuk 12 (Battle of Sakarya, 1921)","tr":"Nutuk 12. bölüm (Sakarya, 1921)"},
+    text: {
+      en: "It is bound to hold its position with perseverance and resistance to the very end.",
+      tr: "Bulunduğu yerde sonuna kadar direnmek ve dayanmak zorundadır.",
+    },
+  },
+  130: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Speech opening the Grand National Assembly, 1 March 1922","tr":"TBMM açış konuşması, 1 Mart 1922"},
+    text: {
+      en: "No means and no power can be imagined that could deter us from pursuing our national cause.",
+      tr: "Bizi millî davamızın peşinden gitmekten yıldıracak hiçbir araç, hiçbir güç düşünülemez.",
+    },
+  },
+  131: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Speech opening the Grand National Assembly, 1 March 1922","tr":"TBMM açış konuşması, 1 Mart 1922"},
+    text: {
+      en: "We enter free of weariness and sloth. We enter armed with boundless resolve and faith.",
+      tr: "Bezginlikten ve tembellikten arınmış olarak giriyoruz. Sonsuz bir azim ve inançla donanmış olarak giriyoruz.",
+    },
+  },
+  132: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Speech opening the Grand National Assembly, 1 March 1922","tr":"TBMM açış konuşması, 1 Mart 1922"},
+    text: {
+      en: "We will march without rest toward our sacred goal, which is the light of life for us and the hope of deliverance for generations to come.",
+      tr: "Bizim için hayat ışığı, gelecek kuşaklar için kurtuluş umudu olan kutsal amacımıza durup dinlenmeden yürüyeceğiz.",
+    },
+  },
+  133: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Opening speech, İzmir Economic Congress, 1923","tr":"İzmir İktisat Kongresi açış konuşması, 1923"},
+    text: {
+      en: "The arm that wields the sword grows tired; but the arm that guides the plough grows stronger every day and owns more land every day.",
+      tr: "Kılıç kullanan kol yorulur; ama saban kullanan kol her gün biraz daha güçlenir ve her gün biraz daha çok toprağa sahip olur.",
+    },
+  },
+  134: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Address to the Youth (Nutuk, 1927)","tr":"Gençliğe Hitabe (Nutuk, 1927)"},
+    text: {
+      en: "This is the sole foundation of your existence and your future. This foundation is your most precious treasure.",
+      tr: "Mevcudiyetinin ve istikbâlinin yegâne temeli budur. Bu temel, senin en kıymetli hazinendir.",
+    },
+  },
+  135: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Address to the Youth (Nutuk, 1927)","tr":"Gençliğe Hitabe (Nutuk, 1927)"},
+    text: {
+      en: "To rush to your duty, you will not stop to weigh the means and conditions of the situation you are in!",
+      tr: "Vazifeye atılmak için, içinde bulunacağın vaziyetin imkân ve şerâitini düşünmeyeceksin!",
+    },
+  },
+  136: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Address to the Youth (Nutuk, 1927)","tr":"Gençliğe Hitabe (Nutuk, 1927)"},
+    text: {
+      en: "These means and conditions may turn out to be very unfavourable.",
+      tr: "Bu imkân ve şerâit, çok nâmüsait bir mahiyette tezâhür edebilir.",
+    },
+  },
+  137: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Address to the Youth (Nutuk, 1927)","tr":"Gençliğe Hitabe (Nutuk, 1927)"},
+    text: {
+      en: "The strength you need is already there, in the noble blood in your veins!",
+      tr: "Muhtaç olduğun kudret, damarlarındaki asil kanda, mevcuttur!",
+    },
+  },
+  138: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Tenth Anniversary Speech, 1933","tr":"Onuncu Yıl Nutku, 1933"},
+    text: {
+      en: "But we can never consider what we have done enough. For we are bound, and determined, to do more and greater things.",
+      tr: "Ama yaptıklarımızı asla yeterli göremeyiz. Çünkü daha çok ve daha büyük işler yapmak zorunda ve kararlılığındayız.",
+    },
+  },
+  139: {
+    author: "Mustafa Kemal Atatürk", source: {"en":"Tenth Anniversary Speech, 1933","tr":"Onuncu Yıl Nutku, 1933"},
+    text: {
+      en: "The Turkish nation is hardworking, the Turkish nation is intelligent. For the Turkish nation has known how to overcome difficulties through national unity.",
+      tr: "Türk milleti çalışkandır, Türk milleti zekidir. Çünkü Türk milleti ulusal birlik ve beraberlikle güçlükleri yenmeyi bilmiştir.",
+    },
+  },
+  140: {
+    author: {"en":"Bilge Khagan","tr":"Bilge Kağan"}, source: {"en":"Kül Tigin inscription, east face 22 (732)","tr":"Kül Tigin Yazıtı, doğu yüzü 22 (732)"},
+    text: {
+      en: "Unless the sky above fell in and the earth below gave way, O Turkish people, who could have destroyed your realm and your law?",
+      tr: "Üstte gök çökmedikçe, altta yer delinmedikçe, ey Türk milleti, ilini ve töreni kim bozabilirdi?",
+    },
+  },
+  141: {
+    author: {"en":"Bilge Khagan","tr":"Bilge Kağan"}, source: {"en":"Kül Tigin inscription, north face 10 (732)","tr":"Kül Tigin Yazıtı, kuzey yüzü 10 (732)"},
+    text: {
+      en: "Time is Heaven’s to live; all the sons of men are born to die.",
+      tr: "Zamanı Tanrı yaşar; insanoğlu hep ölmek için yaratılmıştır.",
+    },
+  },
+  142: {
+    author: {"en": "Anacharsis", "tr": "Anakharsis"}, source: {"en": "Diogenes Laërtius 1.103", "tr": "Diogenes Laertios 1.103"},
+    text: {
+      en: "The vine bears three clusters: the first of pleasure, the second of drunkenness, the third of disgust.",
+      tr: "Asma üç salkım verir: ilki zevk, ikincisi sarhoşluk, üçüncüsü tiksinti.",
+    },
+  },
+  143: {
+    author: {"en": "Anacharsis", "tr": "Anakharsis"}, source: {"en": "Diogenes Laërtius 1.103", "tr": "Diogenes Laertios 1.103"},
+    text: {
+      en: "Keep the disgraceful antics of drunkards before your eyes, and you will not become a lover of wine.",
+      tr: "Sarhoşların rezil hâlini gözünün önünde tut; içkiye düşkün olmazsın.",
+    },
+  },
+  144: {
+    author: {"en": "Anacharsis", "tr": "Anakharsis"}, source: {"en": "Aristotle, Nicomachean Ethics 10.6", "tr": "Aristoteles, Nikomakhos'a Etik 10.6"},
+    text: {
+      en: "Play so that you may be serious.",
+      tr: "Ciddi çalışabilmek için dinlen.",
+    },
+  },
+  145: {
+    author: {"en": "The Scythian envoys", "tr": "İskit elçileri"}, source: {"en": "Curtius Rufus, History of Alexander 7.8", "tr": "Curtius Rufus, Büyük İskender Tarihi 7.8"},
+    text: {
+      en: "Do you not know that great trees take long to grow and only an hour to uproot?",
+      tr: "Büyük ağaçların uzun zamanda büyüyüp bir saatte söküldüğünü bilmez misin?",
+    },
+  },
+  146: {
+    author: {"en": "The Scythian envoys", "tr": "İskit elçileri"}, source: {"en": "Curtius Rufus, History of Alexander 7.8", "tr": "Curtius Rufus, Büyük İskender Tarihi 7.8"},
+    text: {
+      en: "So hold your good fortune with tight hands: it is slippery.",
+      tr: "Talihini iki elinle sıkı tut: kaygandır.",
+    },
+  },
+  147: {
+    author: {"en": "Mahmud al-Kashgari", "tr": "Kaşgarlı Mahmud"}, source: {"en": "Dīwān Lughāt al-Turk (1072–74), III.360", "tr": "Divanü Lügati't-Türk (1072–74), III.360"},
+    text: {
+      en: "One by one makes a thousand; drop by drop makes a lake.",
+      tr: "Birer birer bin olur, damla damla göl olur.",
+    },
+  },
+  148: {
+    author: {"en": "Mahmud al-Kashgari", "tr": "Kaşgarlı Mahmud"}, source: {"en": "Dīwān Lughāt al-Turk (1072–74), II.20", "tr": "Divanü Lügati't-Türk (1072–74), II.20"},
+    text: {
+      en: "What is not planted does not grow; what is not sought is not found.",
+      tr: "Ekmeyen biçmez, aramayan bulmaz.",
+    },
+  },
+  149: {
+    author: {"en": "Mahmud al-Kashgari", "tr": "Kaşgarlı Mahmud"}, source: {"en": "Dīwān Lughāt al-Turk (1072–74), II.268", "tr": "Divanü Lügati't-Türk (1072–74), II.268"},
+    text: {
+      en: "Who strives when young rejoices when grown.",
+      tr: "Küçükken çabalayan büyüyünce sevinir.",
+    },
+  },
+  150: {
+    author: {"en": "Mahmud al-Kashgari", "tr": "Kaşgarlı Mahmud"}, source: {"en": "Dīwān Lughāt al-Turk (1072–74), III.59", "tr": "Divanü Lügati't-Türk (1072–74), III.59"},
+    text: {
+      en: "There is no archer who never misses, no sage who is never wrong.",
+      tr: "Hiç ıskalamayan atıcı, hiç yanılmayan bilge olmaz.",
+    },
+  },
+  151: {
+    author: {"en": "Mahmud al-Kashgari", "tr": "Kaşgarlı Mahmud"}, source: {"en": "Dīwān Lughāt al-Turk (1072–74), I.44", "tr": "Divanü Lügati't-Türk (1072–74), I.44"},
+    text: {
+      en: "Time passes and man does not notice; the son of man does not stay forever.",
+      tr: "Zaman geçer, insan farkına varmaz; insanoğlu sonsuza dek kalmaz.",
+    },
+  },
+  152: {
+    author: {"en": "Yusuf Khass Hajib", "tr": "Yusuf Has Hacib"}, source: {"en": "Kutadgu Bilig (1069–70), couplet 3169", "tr": "Kutadgu Bilig (1069–70), beyit 3169"},
+    text: {
+      en: "Keep on learning; do not let this day go to waste.",
+      tr: "Öğrenmeye devam et; bugünü boşa geçirme.",
+    },
+  },
+  153: {
+    author: {"en": "Yusuf Khass Hajib", "tr": "Yusuf Has Hacib"}, source: {"en": "Kutadgu Bilig (1069–70), couplet 2393", "tr": "Kutadgu Bilig (1069–70), beyit 2393"},
+    text: {
+      en: "The negligent man perishes on the road; the man who is not negligent reaches his wish.",
+      tr: "İhmalkâr olan yolda kalır; ihmal etmeyen dileğine erer.",
+    },
+  },
+  154: {
+    author: {"en": "Yusuf Khass Hajib", "tr": "Yusuf Has Hacib"}, source: {"en": "Kutadgu Bilig (1069–70), couplet 2612", "tr": "Kutadgu Bilig (1069–70), beyit 2612"},
+    text: {
+      en: "He who perseveres succeeds in every task.",
+      tr: "Sabreden her işte başarır.",
+    },
+  },
+  155: {
+    author: {"en": "Yusuf Khass Hajib", "tr": "Yusuf Has Hacib"}, source: {"en": "Kutadgu Bilig (1069–70), couplet 1322", "tr": "Kutadgu Bilig (1069–70), beyit 1322"},
+    text: {
+      en: "Be patient: patience is the way of brave men. He who is patient finds a road even to the sky.",
+      tr: "Sabırlı ol: sabır yiğitlerin huyudur. Sabreden göğe bile yol bulur.",
+    },
+  },
+  156: {
+    author: {"en": "Yusuf Khass Hajib", "tr": "Yusuf Has Hacib"}, source: {"en": "Kutadgu Bilig (1069–70), couplet 360", "tr": "Kutadgu Bilig (1069–70), beyit 360"},
+    text: {
+      en: "Strive, and do not stray from the right road; do not waste your youth.",
+      tr: "Çabala, doğru yoldan sapma; gençliğini boşa harcama.",
+    },
+  },
+  157: {
+    author: {"en": "Yusuf Khass Hajib", "tr": "Yusuf Has Hacib"}, source: {"en": "Kutadgu Bilig (1069–70), couplet 161", "tr": "Kutadgu Bilig (1069–70), beyit 161"},
+    text: {
+      en: "Guard with wisdom this time that has come into your hands.",
+      tr: "Eline geçen bu zamanı bilgiyle koru.",
+    },
+  },
+  158: {
+    author: {"en": "Yusuf Khass Hajib", "tr": "Yusuf Has Hacib"}, source: {"en": "Kutadgu Bilig (1069–70), couplet 5403", "tr": "Kutadgu Bilig (1069–70), beyit 5403"},
+    text: {
+      en: "Strive, and with your mind subdue your cravings; he who is overcome by his cravings is wasted.",
+      tr: "Çabala, aklınla hevesini bastır; hevesine yenilen boşa gider.",
+    },
+  },
+  159: {
+    author: "Dede Korkut", source: {"en": "The Book of Dede Korkut, Prologue", "tr": "Dede Korkut Kitabı, Giriş"},
+    text: {
+      en: "No road is covered until you mount your horse.",
+      tr: "Ata binmeyince yol alınmaz.",
+    },
+  },
+  160: {
+    author: {"en": "Ziya Pasha", "tr": "Ziya Paşa"}, source: {"en": "Terkib-i Bend, stanza 5 (1870)", "tr": "Terkîb-i Bend, 5. bent (1870)"},
+    text: {
+      en: "A person’s mirror is his work; words are not what count.",
+      tr: "İnsanın aynası işidir, sözüne bakılmaz.",
+    },
+  },
+  161: {
+    author: {"en": "Ziya Pasha", "tr": "Ziya Paşa"}, source: {"en": "Terkib-i Bend, stanza 8 (1870)", "tr": "Terkîb-i Bend, 8. bent (1870)"},
+    text: {
+      en: "Those who persevere take root like a tree; whatever work you are master of, keep at it.",
+      tr: "Sebat eden ağaç gibi kök salar; hangi işin ehliysen onda devam et.",
+    },
+  },
+  162: {
+    author: {"en": "Ziya Pasha", "tr": "Ziya Paşa"}, source: {"en": "Terkib-i Bend, stanza 8 (1870)", "tr": "Terkîb-i Bend, 8. bent (1870)"},
+    text: {
+      en: "Know your shortcomings: either do not begin a task, or bring what you have begun to its end.",
+      tr: "Eksiğini bil: ya bir işe hiç başlama, ya başladığın işi bitir.",
+    },
+  },
+  163: {
+    author: {"en": "Ziya Pasha", "tr": "Ziya Paşa"}, source: {"en": "Terkib-i Bend, stanza 8 (1870)", "tr": "Terkîb-i Bend, 8. bent (1870)"},
+    text: {
+      en: "Do not let your appetites tame you; tame your appetites.",
+      tr: "Nefsin seni ehlileştirmesin; sen nefsini ehlileştir.",
+    },
+  },
+  164: {
+    author: "Namık Kemal", source: {"en": "Ode to Freedom (Hürriyet Kasidesi)", "tr": "Hürriyet Kasidesi"},
+    text: {
+      en: "For the wise, taking revenge on fate means learning from regret and redoubling one’s effort.",
+      tr: "Akıllı için talihten intikam almak, pişmanlıktan ders alıp gayreti artırmaktır.",
+    },
+  },
+  165: {
+    author: "Namık Kemal", source: {"en": "Ode to Freedom (Hürriyet Kasidesi)", "tr": "Hürriyet Kasidesi"},
+    text: {
+      en: "A jewel loses none of its worth by falling to the ground.",
+      tr: "Mücevher yere düşmekle değerinden bir şey kaybetmez.",
+    },
+  },
+  166: {
+    author: "Namık Kemal", source: {"en": "Ode to Freedom (Hürriyet Kasidesi)", "tr": "Hürriyet Kasidesi"},
+    text: {
+      en: "The force of one steadfast man’s resolve turns the world; the world trembles at the firm footing of the resolute.",
+      tr: "Kararlı tek bir insanın azmi dünyayı döndürür; sağlam duranların sebatından cihan titrer.",
+    },
+  },
+  167: {
+    author: "Namık Kemal", source: {"en": "Ode to Freedom (Hürriyet Kasidesi)", "tr": "Hürriyet Kasidesi"},
+    text: {
+      en: "Let fate gather every kind of torment and come; I will not turn back from a resolve once made on this road.",
+      tr: "Talih bütün sıkıntılarını toplayıp gelsin; bu yolda bir kez verdiğim karardan dönmem.",
+    },
+  },
+  168: {
+    author: "Namık Kemal", source: {"en": "A couplet (Turkish Wikisource collection; the poem is not identified)", "tr": "Bir beyit (Vikikaynak derlemesi; hangi şiirde olduğu bulunamadı)"},
+    text: {
+      en: "Rise, for this is not your place; merely being born is no achievement.",
+      tr: "Yüksel, çünkü yerin burası değil; dünyaya gelmek hüner değildir.",
+    },
+  },
+  169: {
+    author: {"en": "Mehmet Akif Ersoy", "tr": "Mehmet Âkif Ersoy"}, source: {"en": "Safahat III, “Âtiyi Karanlık Görerek…”", "tr": "Safahat III, “Âtiyi Karanlık Görerek…”"},
+    text: {
+      en: "If there is no light before you, find at least one gleam to your right or left; do not stop on your way.",
+      tr: "Önünde ışık yoksa sağından, solundan tek bir ışık olsun bul; yolundan kalma.",
+    },
+  },
+  170: {
+    author: {"en": "Mehmet Akif Ersoy", "tr": "Mehmet Âkif Ersoy"}, source: {"en": "Safahat III, “Âtiyi Karanlık Görerek…”", "tr": "Safahat III, “Âtiyi Karanlık Görerek…”"},
+    text: {
+      en: "Despair is such a swamp that if you fall in, you drown. Hold on tight to hope, and see what you become!",
+      tr: "Umutsuzluk öyle bir bataklıktır ki düşersen boğulursun. Umuda sımsıkı sarıl, bak ne olursun!",
+    },
+  },
+  171: {
+    author: "Mustafa Kemal Atatürk", source: {"en": "Inscription of the Security Monument, Ankara (1935)", "tr": "Güvenlik Anıtı yazıtı, Ankara (1935)"},
+    text: {
+      en: "Turk! Be proud, work hard, be confident.",
+      tr: "Türk, öğün, çalış, güven.",
+    },
+  },
+  172: {
+    author: {"en": "Abai Qunanbaiuly", "tr": "Abay Kunanbayulı"}, source: {"en": "Poem “Impatient, shameless, idle”", "tr": "“Sabırsız, arsız, tembel” şiiri"},
+    text: {
+      en: "Thinking he will get up in a single leap and get down in a single jump, he injures himself and lies there.",
+      tr: "Tek sıçrayışta çıkarım, tek atlayışta inerim diyen sakatlanıp yatar kalır.",
+    },
+  },
+  173: {
+    author: {"en": "Abdulla Avloniy", "tr": "Abdullah Avlonî"}, source: {"en": "Turkiy Guliston yoxud axloq (1913), “Diligence”", "tr": "Türkî Gülistan yahut Ahlâk (1913), “Gayret”"},
+    text: {
+      en: "People absorbed in their work do not notice time passing; for the idle, getting through one hour is harder than doomsday.",
+      tr: "İşine dalan vaktin nasıl geçtiğini bilmez; tembel için bir saat geçirmek kıyametten zordur.",
+    },
+  },
+  174: {
+    author: "Sei Shōnagon", source: {"en": "The Pillow Book 1 (c. 1000)", "tr": "Yastık Kitabı 1 (1000 dolayı)"},
+    text: {
+      en: "In spring, the dawn: little by little the edge of the hills grows pale and light, and thin purplish clouds trail across it.",
+      tr: "İlkbaharın en güzeli tan vakti: dağların kenarı yavaş yavaş ağarır, morumsu ince bulutlar uzanır.",
+    },
+  },
+  175: {
+    author: "Kamo no Chōmei", source: {"en": "An Account of My Hut (Hōjōki), opening (1212)", "tr": "On Ayaklık Kulübe (Hōjōki), açılış (1212)"},
+    text: {
+      en: "The flowing river never stops, and yet its water is never the same.",
+      tr: "Akan ırmak hiç durmaz, ama içindeki su hiçbir zaman aynı su değildir.",
+    },
+  },
+  176: {
+    author: "Yoshida Kenkō", source: {"en": "Essays in Idleness 92", "tr": "Aylak Saatler (Tsurezuregusa) 92"},
+    text: {
+      en: "A beginner should not hold two arrows: relying on the second, he grows careless with the first. Each time, think only that this one arrow must decide it.",
+      tr: "Yeni başlayan iki ok tutmasın: ikinci oka güvenip ilkini savsaklar. Her seferinde “bu tek ok” diye at.",
+    },
+  },
+  177: {
+    author: "Yoshida Kenkō", source: {"en": "Essays in Idleness 92", "tr": "Aylak Saatler (Tsurezuregusa) 92"},
+    text: {
+      en: "Why is it so very hard to act at once on the thought of this very moment?",
+      tr: "Şu anda aklına geleni hemen yapmak neden bu kadar zor?",
+    },
+  },
+  178: {
+    author: "Yoshida Kenkō", source: {"en": "Essays in Idleness 109", "tr": "Aylak Saatler (Tsurezuregusa) 109"},
+    text: {
+      en: "Mistakes are always made when you reach the easy part.",
+      tr: "Hata, iş kolaylaştığı yerde yapılır.",
+    },
+  },
+  179: {
+    author: "Yoshida Kenkō", source: {"en": "Essays in Idleness 110", "tr": "Aylak Saatler (Tsurezuregusa) 110"},
+    text: {
+      en: "Do not play to win; play so as not to lose.",
+      tr: "Kazanmak için değil, kaybetmemek için oyna.",
+    },
+  },
+  180: {
+    author: "Yoshida Kenkō", source: {"en": "Essays in Idleness 150", "tr": "Aylak Saatler (Tsurezuregusa) 150"},
+    text: {
+      en: "One who, while still clumsy, mixes with the skilled, is not ashamed when mocked, and calmly keeps practising, will in the end, though without natural gift, surpass the talented who do not practise, if he goes on steadily for years.",
+      tr: "Daha acemiyken ustaların arasına karışıp alaya aldırmadan çalışan, yeteneği olmasa da yıllarca bırakmadan sürdürürse, sonunda çalışmayan yeteneklinin önüne geçip usta olur.",
+    },
+  },
+  181: {
+    author: "Yoshida Kenkō", source: {"en": "Essays in Idleness 188", "tr": "Aylak Saatler (Tsurezuregusa) 188"},
+    text: {
+      en: "Decide which thing matters most, put the rest out of your mind, and work at that one thing.",
+      tr: "En önemli işi belirle, gerisini bırak, tek bir işe çalış.",
+    },
+  },
+  182: {
+    author: "Yoshida Kenkō", source: {"en": "Essays in Idleness 93", "tr": "Aylak Saatler (Tsurezuregusa) 93"},
+    text: {
+      en: "One day of life weighs more than ten thousand pieces of gold.",
+      tr: "Bir günlük ömür bin altından ağırdır.",
+    },
+  },
+  183: {
+    author: "Zeami Motokiyo", source: {"en": "A Mirror Held to the Flower (Kakyō), last section (1424)", "tr": "Çiçeğin Aynası (Kakyō), son bölüm (1424)"},
+    text: {
+      en: "Again and again I say: never forget the beginner’s mind.",
+      tr: "Tekrar tekrar söylüyorum: ilk günkü hâlini unutma.",
+    },
+  },
+  184: {
+    author: "Miyamoto Musashi", source: {"en": "The Book of Five Rings, the Water Book (1645)", "tr": "Beş Halka Kitabı, Su Kitabı (1645)"},
+    text: {
+      en: "A thousand days of practice is called forging; ten thousand days of practice is called refining.",
+      tr: "Bin günlük çalışmaya “dövmek”, on bin günlük çalışmaya “arıtmak” denir.",
+    },
+  },
+  185: {
+    author: "Miyamoto Musashi", source: {"en": "The Book of Five Rings, the Water Book (1645)", "tr": "Beş Halka Kitabı, Su Kitabı (1645)"},
+    text: {
+      en: "Today, beat the self you were yesterday; tomorrow, beat those less skilled; later, beat those more skilled.",
+      tr: "Bugün dünkü kendini yen, yarın senden zayıfı, sonra ustaları.",
+    },
+  },
+  186: {
+    author: "Matsuo Bashō", source: {"en": "The Narrow Road to the Deep North, opening", "tr": "Kuzeye Giden Dar Yol, açılış"},
+    text: {
+      en: "The months and days are travellers of a hundred ages, and the years that come and go are wayfarers too.",
+      tr: "Aylar ve günler sonsuzluğun yolcularıdır; gelip giden yıllar da birer gezgin.",
+    },
+  },
+  187: {
+    author: "Uesugi Yōzan", source: {"en": "A poem of advice (late 18th century)", "tr": "Öğüt şiiri (18. yüzyıl sonu)"},
+    text: {
+      en: "If you act, it can be done; if you do not, nothing can be done. When something cannot be done, it is because no one did it.",
+      tr: "Yaparsan olur, yapmazsan olmaz; olmuyorsa, yapılmadığı içindir.",
+    },
+  },
+  188: {
+    author: "Kobayashi Issa", source: {"en": "Haiku (early 19th century)", "tr": "Haiku (19. yüzyıl başı)"},
+    text: {
+      en: "Little snail, inch by inch, climb Mount Fuji!",
+      tr: "Küçük salyangoz, ağır ağır tırman Fuji Dağı’na.",
+    },
+  },
+  189: {
+    author: "Sugita Genpaku", source: {"en": "Seven Don’ts of Health 1 (1801)", "tr": "Sağlığın Yedi Yasağı 1 (1801)"},
+    text: {
+      en: "Do not brood over yesterday’s mistakes.",
+      tr: "Dünün hatasına yanıp yakılma.",
+    },
+  },
+  190: {
+    author: "Sugita Genpaku", source: {"en": "Seven Don’ts of Health 2 (1801)", "tr": "Sağlığın Yedi Yasağı 2 (1801)"},
+    text: {
+      en: "Do not fret about tomorrow’s affairs.",
+      tr: "Yarının işi için şimdiden kaygılanma.",
+    },
+  },
+  191: {
+    author: "Sugita Genpaku", source: {"en": "Seven Don’ts of Health 7 (1801)", "tr": "Sağlığın Yedi Yasağı 7 (1801)"},
+    text: {
+      en: "Keep your body active, and do not love ease.",
+      tr: "Bedenini çalıştır, rahatı sevme.",
+    },
+  },
+  192: {
+    author: "Ninomiya Sontoku", source: {"en": "Evening Talks of Old Ninomiya (Ninomiya-ō Yawa)", "tr": "Ninomiya’nın Akşam Sohbetleri (Ninomiya-ō Yawa)"},
+    text: {
+      en: "If you wish to accomplish something great, work at the small things without neglect: for small things heaped up become great.",
+      tr: "Büyük bir iş yapmak istiyorsan küçük işleri aksatmadan yap; çünkü küçükler birikip büyük olur.",
+    },
+  },
+  193: {
+    author: "Yoshida Shōin", source: {"en": "Record of a Lingering Spirit (Ryūkonroku), 1859", "tr": "Kalan Ruhun Kaydı (Ryūkonroku), 1859"},
+    text: {
+      en: "Even one who dies at ten has, within those ten years, his own four seasons.",
+      tr: "On yaşında ölenin bile on yılında kendi dört mevsimi vardır.",
+    },
+  },
+  194: {
+    author: "Yoshida Shōin", source: {"en": "Seven Rules for the Samurai (Shiki Shichisoku), 1855", "tr": "Samurayın Yedi Kuralı (Shiki Shichisoku), 1855"},
+    text: {
+      en: "Setting one’s purpose is the source of all things.",
+      tr: "Her şeyin kaynağı bir amaç koymaktır.",
+    },
+  },
+  195: {
+    author: "Saigō Takamori", source: {"en": "Nanshū-ō Ikun 21", "tr": "Saigō’nun Öğütleri (Nanshū-ō Ikun) 21"},
+    text: {
+      en: "In general, people succeed by conquering themselves and fail by indulging themselves.",
+      tr: "İnsan kendini yenerek başarır, kendini şımartarak yenilir.",
+    },
+  },
+  196: {
+    author: "Saigō Takamori", source: {"en": "Nanshū-ō Ikun 22", "tr": "Saigō’nun Öğütleri (Nanshū-ō Ikun) 22"},
+    text: {
+      en: "You cannot master yourself by trying to win each time the moment comes; you must have won beforehand, in your very temperament.",
+      tr: "Kendini, iş başa gelince yenemezsin; önceden, huyunla yenmiş olmalısın.",
+    },
+  },
+  197: {
+    author: "Fukuzawa Yukichi", source: {"en": "An Encouragement of Learning 1 (1872)", "tr": "Öğrenmeye Teşvik 1 (1872)"},
+    text: {
+      en: "The difference between the wise and the foolish comes from whether they learn or not.",
+      tr: "Bilge ile cahil arasındaki fark, öğrenip öğrenmemekten doğar.",
+    },
+  },
+  198: {
+    author: "Okakura Kakuzō", source: {"en": "The Book of Tea, ch. 1 (1906)", "tr": "Çay Kitabı, 1. bölüm (1906)"},
+    text: {
+      en: "Those who cannot feel the littleness of great things in themselves are apt to overlook the greatness of little things in others.",
+      tr: "Kendindeki büyük şeylerin küçüklüğünü göremeyen, başkasındaki küçük şeylerin büyüklüğünü gözden kaçırır.",
+    },
+  },
+  199: {
+    author: "Okakura Kakuzō", source: {"en": "The Book of Tea, ch. 4 (1906)", "tr": "Çay Kitabı, 4. bölüm (1906)"},
+    text: {
+      en: "The dynamic nature of their philosophy laid more stress upon the process through which perfection was sought than upon perfection itself.",
+      tr: "Önemli olan kusursuzluğun kendisi değil, ona giden süreçtir.",
+    },
+  },
+  200: {
+    author: "Miyazawa Kenji", source: {"en": "“Ame ni mo Makezu” (1931)", "tr": "“Ame ni mo Makezu” (1931)"},
+    text: {
+      en: "Not losing to the rain, not losing to the wind, not losing to the snow nor to summer’s heat, with a strong body…",
+      tr: "Yağmura yenilmeden, rüzgâra yenilmeden, kara da yaz sıcağına da yenilmeden, sağlam bir bedenle…",
+    },
+  },
+  201: {
+    author: "Funakoshi Gichin", source: {"en": "The Twenty Precepts of Shōtō (1930s)", "tr": "Shōtō’nun Yirmi Kuralı (1930’lar)"},
+    text: {
+      en: "Karate is like hot water: if you do not keep heating it, it turns back into cold water.",
+      tr: "Karate kaynar su gibidir: sürekli ısıtmazsan yeniden soğuk suya döner.",
+    },
+  },
+  202: {
+    author: {"en": "Napoleon", "tr": "Napolyon"}, source: {"en": "Las Cases, Memorial of Saint Helena, 25–27 September 1816", "tr": "Las Cases, Saint Helena Anıları, 25–27 Eylül 1816"},
+    text: {
+      en: "Work is my element; I was born and built for work. I have known the limits of my legs, I have known the limits of my eyes; I have never been able to know the limits of my work.",
+      tr: "Çalışmak benim doğamdır; çalışmak için doğmuş, çalışmak için yapılmışım. Bacaklarımın sınırını bildim, gözlerimin sınırını bildim; çalışmamın sınırını hiç bilemedim.",
+    },
+  },
+  203: {
+    author: {"en": "Napoleon", "tr": "Napolyon"}, source: {"en": "Las Cases, Memorial of Saint Helena 1.1 (on his school years)", "tr": "Las Cases, Saint Helena Anıları 1.1 (okul yılları üzerine)"},
+    text: {
+      en: "Reading became for him a kind of passion pushed almost to fury; he devoured every book.",
+      tr: "Okumak, onun için öfkeye varan bir tutkuydu; bütün kitapları yutardı.",
+    },
+  },
+  204: {
+    author: {"en": "Napoleon", "tr": "Napolyon"}, source: {"en": "Letter to Camus, president of the Institute, 26 December 1797", "tr": "Enstitü başkanı Camus’ya mektup, 26 Aralık 1797"},
+    text: {
+      en: "I am well aware that before I am their equal, I shall long be their pupil.",
+      tr: "Onlara eşit olmadan önce uzun süre öğrencileri olacağımı biliyorum.",
+    },
+  },
+  205: {
+    author: {"en": "Napoleon", "tr": "Napolyon"}, source: {"en": "Letter to Camus, president of the Institute, 26 December 1797", "tr": "Enstitü başkanı Camus’ya mektup, 26 Aralık 1797"},
+    text: {
+      en: "The true conquests, the only ones that leave no regret, are those won over ignorance.",
+      tr: "Gerçek fetihler, insana hiç pişmanlık vermeyen tek fetihler, cehalete karşı kazanılanlardır.",
+    },
+  },
+  206: {
+    author: {"en": "Napoleon", "tr": "Napolyon"}, source: {"en": "Las Cases, Memorial of Saint Helena, 4–5 December 1815", "tr": "Las Cases, Saint Helena Anıları, 4–5 Aralık 1815"},
+    text: {
+      en: "The rarest moral courage is that of two o’clock in the morning: the courage of the unforeseen, which, despite the most sudden events, still leaves the same freedom of mind, judgement and decision.",
+      tr: "En az bulunan cesaret, gece saat ikideki cesarettir: hiç beklenmedik bir anda da aynı açık kafayla düşünüp karar verebilmek.",
+    },
+  },
+  207: {
+    author: "Emmanuel de Las Cases", source: {"en": "Memorial of Saint Helena, 28 January 1816 (on Napoleon’s English lessons)", "tr": "Saint Helena Anıları, 28 Ocak 1816 (Napolyon’un İngilizce dersleri üzerine)"},
+    text: {
+      en: "He complained that he had made no progress, and it would have been immense for anyone.",
+      tr: "İlerlemediğinden yakınıyordu; oysa yaptığı ilerleme kim olsa büyük sayılırdı.",
+    },
+  },
+  208: {
+    author: "Ralph Waldo Emerson", source: {"en": "Representative Men, “Napoleon; or, the Man of the World”", "tr": "Temsilî İnsanlar, “Napolyon ya da Dünya İnsanı”"},
+    text: {
+      en: "He never blundered into victory, but won his battles in his head, before he won them on the field.",
+      tr: "Zafere hiç rastlantıyla varmadı; savaşlarını sahada kazanmadan önce kafasında kazandı.",
+    },
+  },
+  209: {
+    author: "Ralph Waldo Emerson", source: {"en": "Representative Men, “Napoleon; or, the Man of the World”", "tr": "Temsilî İnsanlar, “Napolyon ya da Dünya İnsanı”"},
+    text: {
+      en: "…how much may be accomplished by the mere force of such virtues as all men possess in less degrees; namely, by punctuality, by personal attention, by courage, and thoroughness.",
+      tr: "Herkesin biraz sahip olduğu erdemlerle neler başarılabileceğini gösterdi: dakiklik, kişisel özen, cesaret ve titizlik.",
+    },
+  },
+  210: {
+    author: "Jean-Roch Coignet", source: {"en": "The Notebooks of Captain Coignet", "tr": "Yüzbaşı Coignet’nin Defterleri"},
+    text: {
+      en: "What will become of me at 72? … If only I could write! … My resolve taken, I bought paper.",
+      tr: "72 yaşında ne olacağım? Keşke yazabilseydim! Kararımı verdim ve kâğıt aldım.",
+    },
+  },
+  211: {
+    author: "Jean-Antoine Chaptal", source: {"en": "My Recollections of Napoleon 3.1", "tr": "Napolyon Üzerine Anılarım 3.1"},
+    text: {
+      en: "Every day he gathered the ablest men in council, and every question was discussed; he wore out his advisers; he alone was tireless.",
+      tr: "Her gün en yetenekli adamları toplar, her konuyu tartışırdı; danışmanlarını yorardı, yorulmayan bir tek oydu.",
+    },
+  },
+  212: {
+    author: {"en": "Frederick William I of Prussia", "tr": "Prusya Kralı I. Friedrich Wilhelm"}, source: {"en": "Note in the margin of a petition (1716)", "tr": "Bir dilekçenin kenarına düştüğü not (1716)"},
+    text: {
+      en: "I reach my aim: I establish sovereignty and set the crown firm like a rock of bronze.",
+      tr: "Amacıma varıyorum: egemenliği sağlamlaştırıyor, tacı tunçtan bir kaya gibi yerine oturtuyorum.",
+    },
+  },
+  213: {
+    author: {"en": "Frederick the Great", "tr": "Büyük Friedrich"}, source: {"en": "Letter to Voltaire, 7 September 1776", "tr": "Voltaire’e mektup, 7 Eylül 1776"},
+    text: {
+      en: "It is not necessary that I live, but it is that I act.",
+      tr: "Yaşamam gerekli değil, iş görmem gerekli.",
+    },
+  },
+  214: {
+    author: "Immanuel Kant", source: {"en": "What Is Enlightenment? (1784)", "tr": "Aydınlanma Nedir? (1784)"},
+    text: {
+      en: "Dare to know! Have the courage to use your own understanding!",
+      tr: "Bilmeye cesaret et! Kendi aklını kullanma cesaretini göster!",
+    },
+  },
+  215: {
+    author: "Immanuel Kant", source: {"en": "On Education (1803)", "tr": "Pedagoji Üzerine (1803)"},
+    text: {
+      en: "Discipline turns animality into humanity.",
+      tr: "Disiplin, hayvanlığı insanlığa dönüştürür.",
+    },
+  },
+  216: {
+    author: "Immanuel Kant", source: {"en": "On Education (1803)", "tr": "Pedagoji Üzerine (1803)"},
+    text: {
+      en: "The longer a person has idled, the harder he finds it to make up his mind to work.",
+      tr: "İnsan ne kadar uzun süre tembellik ettiyse, işe koyulmaya karar vermesi o kadar zorlaşır.",
+    },
+  },
+  217: {
+    author: "Immanuel Kant", source: {"en": "On Education (1803)", "tr": "Pedagoji Üzerine (1803)"},
+    text: {
+      en: "The best rest for a person is the rest after work.",
+      tr: "İnsan için en iyi dinlenme, işten sonraki dinlenmedir.",
+    },
+  },
+  218: {
+    author: "Immanuel Kant", source: {"en": "On Education (1803)", "tr": "Pedagoji Üzerine (1803)"},
+    text: {
+      en: "A man who resolves on something but does not do it can no longer trust himself.",
+      tr: "Bir şeye karar verip de yapmayan insan artık kendine güvenemez.",
+    },
+  },
+  219: {
+    author: "Immanuel Kant", source: {"en": "On Education (1803)", "tr": "Pedagoji Üzerine (1803)"},
+    text: {
+      en: "The man who has fixed a time by the clock for every action is often blamed; but this measuredness, though it looks like pedantry, is a disposition to character.",
+      tr: "Her işine saatle bir zaman ayırmış adam sık sık ayıplanır; ama titizlik gibi görünen bu ölçülülük, karakterin başlangıcıdır.",
+    },
+  },
+  220: {
+    author: "Immanuel Kant", source: {"en": "On the Power of the Mind (1798) 5", "tr": "Gönlün Gücü Üzerine (1798) 5"},
+    text: {
+      en: "When one has to walk fast or uphill, it takes greater resolve not to depart from one’s rule: rather to slow one’s steps than to make an exception to it.",
+      tr: "Hızlı ya da yokuş yukarı yürürken kuralından sapmamak daha güçlü bir kararlılık ister: istisna yapmaktansa adımlarını yavaşlatmak.",
+    },
+  },
+  221: {
+    author: "Carl von Clausewitz", source: {"en": "On War 1.7", "tr": "Savaş Üzerine 1.7"},
+    text: {
+      en: "Everything in war is very simple, but the simplest thing is difficult.",
+      tr: "Savaşta her şey çok basittir, ama en basit şey zordur.",
+    },
+  },
+  222: {
+    author: "Carl von Clausewitz", source: {"en": "On War 1.8", "tr": "Savaş Üzerine 1.8"},
+    text: {
+      en: "Habit strengthens the body in great exertions, the soul in great dangers, the judgement against first impressions.",
+      tr: "Alışkanlık, büyük zahmetlerde bedeni, büyük tehlikelerde ruhu, ilk izlenime karşı yargıyı güçlendirir.",
+    },
+  },
+  223: {
+    author: "Carl von Clausewitz", source: {"en": "On War 1.8", "tr": "Savaş Üzerine 1.8"},
+    text: {
+      en: "As the eye in a dark room widens its pupil, takes in what little light there is and at last makes everything out, so does the practised soldier in war.",
+      tr: "Karanlık odada göz bebeği genişler, azıcık ışığı toplar ve sonunda her şeyi seçer. Deneyimli asker de savaşta böyledir.",
+    },
+  },
+  224: {
+    author: "Ludwig Hölty", source: {"en": "“The Old Farmer to His Son” (1776)", "tr": "“Yaşlı Çiftçi Oğluna” (1776)"},
+    text: {
+      en: "Practise loyalty and honesty always, until your cool grave.",
+      tr: "Ömrün boyunca, serin mezarına dek sadık ve dürüst ol.",
+    },
+  },
+  225: {
+    author: "Theodor Fontane", source: {"en": "“Beneath a Portrait of Adolph Menzel”, Poems", "tr": "“Adolph Menzel’in bir portresinin altına”, Şiirler"},
+    text: {
+      en: "Gifts — who has none? Talents are toys for children; only earnestness makes the man, only diligence the genius.",
+      tr: "Yetenek kimde yok ki? Yetenek çocuk oyuncağıdır. İnsanı ciddiyet, dehayı çalışkanlık yapar.",
+    },
+  },
 };

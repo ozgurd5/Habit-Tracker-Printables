@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · Five Things to Give Up · Many Habits</title>
+<link rel="stylesheet" href="../../assets/fonts/quiet-room.css">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent); --we-bg:var(--tint); --ms-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  em.e { font-style: italic; color: var(--accent); }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 297mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 297mm; height: 210mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--we-bg); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#393936; --muted:#7d7c77; --soft:#b3b1ab; --line:#dcdad5; --tint:#e9e7e2; --accent:#5d6b70; --accent-soft:#e1e5e6; --paper:#f4f3f0; --qcolor:#3c3c39; --hero-bg:#8a8780; --frame:#4a4945; --mk-bw:.25mm; --display:"Libre Franklin",Arial,sans-serif; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Libre Franklin",Arial,sans-serif; --num:"Libre Franklin",Arial,sans-serif; --h1-weight:300; --h1-em-weight:300; --h1-em-style:normal; --num-weight:300; --q-scale:1.14; --q-weight:500; --qb-weight:600; }
+</style>
+<style>
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+  .page { padding: 10mm 13mm 9mm; }
+  .hb .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12mm; padding-bottom: 5mm; }
+  .hb .top h1 { font-size: calc(28pt * var(--h1-scale)); }
+  .hb .tq { max-width: 110mm; text-align: right; }
+  .hb .tq .qtxt { font-size: calc(10pt * var(--q-scale)); font-weight: var(--qb-weight); }
+  .hb .tq cite { margin-top: 1.2mm; }
+  .hb .table { flex: 1; display: flex; flex-direction: column; border-top: .6mm solid var(--ink); }
+  .hb .row { display: grid; align-items: center; }
+  .hb .hd { height: 11mm; border-bottom: .3mm solid var(--line); }
+  .hb .hd span { text-align: center; font-family: var(--num); font-weight: var(--num-weight); font-size: calc(8pt * var(--num-scale)); line-height: 1.1; color: var(--ink); }
+  .hb .hd span small { display: block; font: 600 4.6pt var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .hb .hd span.we, .hb .hd span.we small { color: var(--we-color); }
+  .hb .hd .tot { font: 600 5.6pt var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .hb .hr { flex: 1; border-bottom: .3mm solid var(--line); }
+  .hb .hr:nth-child(odd) { background: var(--tint); }
+  .hb .hn { padding: 0 3mm 0 1mm; font-family: var(--display-alt, var(--display)); font-weight: var(--mname-weight); font-size: calc(11pt * var(--mname-scale)); line-height: 1.1; }
+  .hb .hn .blankline { display: block; height: 6mm; border-bottom: .3mm solid var(--soft); }
+  .hd1 { display: grid; place-items: center; }
+  .hd1.mstart .ring { border-color: var(--ms-color); }
+  .hd1.final .ring { border-color: var(--accent); }
+  .hb .hr .tot { text-align: right; padding-right: 1mm; font-family: var(--num); font-size: 9pt; color: var(--muted); }
+  .hb .motto { margin-top: 4mm; text-align: center; }
+  .hb .motto .qtxt { font-size: calc(11pt * var(--q-scale)); font-weight: var(--qb-weight); text-wrap: balance; }
+  .hb .motto cite { margin-top: 1.4mm; color: var(--accent); }
+
+  /* scaled to the period */
+  .hb .row { grid-template-columns: 46mm repeat(31, 1fr) 16mm; }
+  .hb .ring { width: 5.53mm; height: 5.53mm; font-size: calc(6.36pt * var(--num-scale)); }
+</style>
+<style id="custom">
+
+  h1 { letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#en-examples">← Gallery</a>
+  <span class="hint">When printing: <b>A4 landscape</b>, margins <b>None</b>, scale <b>100%</b>, <b>Background graphics</b> on.</span>
+  <span class="acts"><a href="../../studio.html?lang=en#example/five-things-to-give-up">Edit in the studio</a><button onclick="window.print()">Print / PDF</button></span>
+</div>
+<main class="page hb">
+  <header class="top"><div><div class="kicker">One month, one rule</div><h1><em>Less</em> is enough</h1><div class="range"><b>1 March 2027</b> &nbsp;→&nbsp; <b>31 March 2027</b> &nbsp;·&nbsp; 31 days</div></div><figure class="tq"><p class="qtxt">“Most of what we say and do is not necessary; cut it out and you will have more time and more calm. Ask yourself at every moment: is this necessary?”</p><cite>Marcus Aurelius · Meditations 4.24</cite></figure></header>
+  <section class="table"><div class="row hd"><span></span><span class=""><small>Mon</small>1</span><span class=""><small>Tue</small>2</span><span class=""><small>Wed</small>3</span><span class=""><small>Thu</small>4</span><span class=""><small>Fri</small>5</span><span class="we"><small>Sat</small>6</span><span class="we"><small>Sun</small>7</span><span class=""><small>Mon</small>8</span><span class=""><small>Tue</small>9</span><span class=""><small>Wed</small>10</span><span class=""><small>Thu</small>11</span><span class=""><small>Fri</small>12</span><span class="we"><small>Sat</small>13</span><span class="we"><small>Sun</small>14</span><span class=""><small>Mon</small>15</span><span class=""><small>Tue</small>16</span><span class=""><small>Wed</small>17</span><span class=""><small>Thu</small>18</span><span class=""><small>Fri</small>19</span><span class="we"><small>Sat</small>20</span><span class="we"><small>Sun</small>21</span><span class=""><small>Mon</small>22</span><span class=""><small>Tue</small>23</span><span class=""><small>Wed</small>24</span><span class=""><small>Thu</small>25</span><span class=""><small>Fri</small>26</span><span class="we"><small>Sat</small>27</span><span class="we"><small>Sun</small>28</span><span class=""><small>Mon</small>29</span><span class=""><small>Tue</small>30</span><span class=""><small>Wed</small>31</span><span class="tot">Total</span></div><div class="row hr"><span class="hn">No phone in bed</span><span class="hd1 mstart"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 final"><i class="ring"></i></span><span class="tot">/31</span></div><div class="row hr"><span class="hn">Nothing after nine</span><span class="hd1 mstart"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 final"><i class="ring"></i></span><span class="tot">/31</span></div><div class="row hr"><span class="hn">No social media</span><span class="hd1 mstart"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 final"><i class="ring"></i></span><span class="tot">/31</span></div><div class="row hr"><span class="hn">No impulse buys</span><span class="hd1 mstart"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 final"><i class="ring"></i></span><span class="tot">/31</span></div><div class="row hr"><span class="hn"><i class="blankline"></i></span><span class="hd1 mstart"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1 we"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1"><i class="ring"></i></span><span class="hd1 final"><i class="ring"></i></span><span class="tot">/31</span></div></section>
+  <footer class="motto"><p class="qtxt">“Nothing is enough for the one to whom enough is too little.”</p><cite>Epicurus · Vatican Sayings 68</cite></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

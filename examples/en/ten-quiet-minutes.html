@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Break the Chain · Ten Quiet Minutes · Tree</title>
+<link rel="stylesheet" href="../../assets/fonts/herbarium.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --paper:#fff; --q-style:italic; --q-weight:400; --qb-weight:500; --q-scale:1; --num-scale:1; --num-weight:600;
+    --mk-radius:50%; --mk-bw:.35mm; --mk-style:solid; --mk-color:var(--soft); --sq-radius:1.2mm;
+    --h1-weight:800; --h1-scale:1; --h1-em-style:italic; --h1-em-weight:500; --mname-scale:1; --mname-weight:600;
+    --qcolor:#3d3731; --we-color:var(--accent); --we-bg:var(--tint); --ms-color:var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  em.e { font-style: italic; color: var(--accent); }
+  html, body { background: #e9e5df; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { max-width: 210mm; margin: 8mm auto 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 0 2mm; font: 13px system-ui, sans-serif; color: #5d554d; }
+  .toolbar .hint { flex: 1 1 260px; }
+  .toolbar .acts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .toolbar a { color: inherit; font-weight: 600; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .toolbar .acts a { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+  .toolbar .acts a:hover { text-decoration: none; background: rgba(0, 0, 0, .05); }
+  .toolbar button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; margin: 5mm auto 12mm; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 2mm 9mm rgba(0,0,0,.13); overflow: hidden; }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .page { margin: 0; box-shadow: none; } }
+
+  .kicker { font-family: var(--sans); font-size: 7.5pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-weight: var(--h1-weight); font-size: calc(34pt * var(--h1-scale)); line-height: 1; letter-spacing: -.01em; margin-top: 1.5mm; }
+  h1 em { font-style: var(--h1-em-style); font-weight: var(--h1-em-weight); color: var(--accent); }
+  .range { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .range b { color: var(--ink); font-weight: 600; }
+  cite, figcaption { display: block; font-family: var(--sans); font-style: normal; font-size: 6pt; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: 1.4mm; }
+
+  .wd { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wd span { text-align: center; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wd span.we { color: var(--we-color); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .day { position: relative; display: grid; place-items: center; }
+  .grid .day.we { background: var(--we-bg); }
+  .grid .day:not(.empty)::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: .5mm; transform: translateY(-50%); background: var(--line); }
+  .grid .day.first::before { left: 50%; }
+  .grid .day.last::before { right: 50%; }
+  .ring { position: relative; z-index: 1; border-radius: var(--mk-radius); border: var(--mk-bw) var(--mk-style) var(--mk-color); background: var(--paper); display: grid; place-items: center; font-family: var(--num); font-weight: var(--num-weight); color: var(--ink); line-height: 1; }
+  .day.we .ring { color: var(--we-color); }
+  .day.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<style id="vars">
+  :root { --ink:#263126; --muted:#5b6453; --soft:#b2b89f; --line:#dfe0cb; --tint:#eaecda; --accent:#557629; --accent-soft:#e1ebcf; --paper:#f4f1e4; --qcolor:#2e3a2e; --display:"Gilda Display",Georgia,serif; --serif:"Cardo",Georgia,serif; --sans:"Karla",system-ui,sans-serif; --num:"Cardo",Georgia,serif; --mk-radius:62% 0; --sq-radius:3.5mm 0; --h1-weight:400; --h1-em-weight:400; --h1-em-style:normal; --mname-weight:400; --num-weight:700; --qb-weight:400; }
+</style>
+<style>
+  .qtxt { font-family: var(--serif); font-style: var(--q-style); font-weight: var(--q-weight); color: var(--qcolor); line-height: 1.33; }
+  .page { padding: 11mm 12mm 9mm; }
+  .tr .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+  .tr .tq { max-width: 80mm; text-align: right; }
+  .tr .tq .qtxt { font-size: calc(10pt * var(--q-scale)); font-weight: var(--qb-weight); }
+  .tr .tq cite { margin-top: 1.2mm; }
+  .tr .tree { position: relative; width: 186mm; height: 212mm; margin: 4mm auto 0; flex: none; }
+  .tr .tree svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; }
+  .tr .trunk { stroke: var(--ink); stroke-width: 2.6; }
+  .tr .branch { stroke: var(--ink); stroke-width: 1.1; }
+  .lf { position: absolute; display: grid; place-items: center; }
+  .lf .ring { width: 100%; height: 100%; }
+  .lf .ring b { font-weight: inherit; }
+  .lf.we .ring { color: var(--we-color); }
+  .lf.mstart .ring { border-color: var(--ms-color); }
+  .lf.final .ring { border-color: var(--accent); background: var(--accent-soft); }
+  .tr .mn { position: absolute; transform: translateX(-50%); font-family: var(--display-alt, var(--display)); font-weight: var(--mname-weight); font-size: calc(10pt * var(--mname-scale)); color: var(--accent); white-space: nowrap; line-height: 1; }
+  .tr .motto { margin-top: auto; padding-top: 3.5mm; border-top: .3mm solid var(--line); text-align: center; }
+  .tr .motto .qtxt { font-size: calc(11pt * var(--q-scale)); font-weight: var(--qb-weight); text-wrap: balance; }
+  .tr .motto cite { color: var(--accent); margin-top: 1.6mm; }
+
+  /* scaled to the period */
+  .tr .lf { width: 9.33mm; height: 9.33mm; }
+  .tr .lf .ring { font-size: calc(9.8pt * var(--num-scale)); }
+</style>
+<style id="custom">
+
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../../index.html#en-examples">← Gallery</a>
+  <span class="hint">When printing: <b>A4 portrait</b>, margins <b>None</b>, scale <b>100%</b>, <b>Background graphics</b> on.</span>
+  <span class="acts"><a href="../../studio.html?lang=en#example/ten-quiet-minutes">Edit in the studio</a><button onclick="window.print()">Print / PDF</button></span>
+</div>
+<main class="page tr">
+  <header class="top"><div><div class="kicker">Ten quiet minutes a day</div><h1>Let it <em>grow</em></h1><div class="range"><b>1 March 2027</b> &nbsp;→&nbsp; <b>31 May 2027</b> &nbsp;·&nbsp; 92 days</div></div><figure class="tq"><p class="qtxt">“Do you not know that great trees take long to grow and only an hour to uproot?”</p><cite>The Scythian envoys · Curtius Rufus, History of Alexander 7.8</cite></figure></header>
+  <section class="tree"><svg viewBox="0 0 186 212" aria-hidden="true"><path class="trunk" d="M93 212 C91 127.19999999999999 95 63.599999999999994 93 38"/><path class="branch" d="M93 182 Q53 184 9 152"/><path class="branch" d="M93 117 Q133 119 177 87"/><path class="branch" d="M93 52 Q53 54 9 22"/></svg><div class="lf mstart" style="left:77.07mm;top:171.43mm"><span class="ring" style="transform:rotate(-40.87deg)"><b style="transform:rotate(40.87deg)">1</b></span></div><div class="lf" style="left:76.24mm;top:182.97mm"><span class="ring" style="transform:rotate(-220.87deg)"><b style="transform:rotate(220.87deg)">2</b></span></div><div class="lf" style="left:77.81mm;top:161.19mm"><span class="ring" style="transform:rotate(-40.87deg)"><b style="transform:rotate(40.87deg)">3</b></span></div><div class="lf" style="left:75.5mm;top:193.21mm"><span class="ring" style="transform:rotate(-220.87deg)"><b style="transform:rotate(220.87deg)">4</b></span></div><div class="lf" style="left:68.29mm;top:170.38mm"><span class="ring" style="transform:rotate(-35.58deg)"><b style="transform:rotate(35.58deg)">5</b></span></div><div class="lf we" style="left:66.4mm;top:181.8mm"><span class="ring" style="transform:rotate(-215.58deg)"><b style="transform:rotate(215.58deg)">6</b></span></div><div class="lf we" style="left:69.97mm;top:160.25mm"><span class="ring" style="transform:rotate(-35.58deg)"><b style="transform:rotate(35.58deg)">7</b></span></div><div class="lf" style="left:64.72mm;top:191.92mm"><span class="ring" style="transform:rotate(-215.58deg)"><b style="transform:rotate(215.58deg)">8</b></span></div><div class="lf" style="left:59.38mm;top:168.49mm"><span class="ring" style="transform:rotate(-30.56deg)"><b style="transform:rotate(30.56deg)">9</b></span></div><div class="lf" style="left:56.5mm;top:179.7mm"><span class="ring" style="transform:rotate(-210.56deg)"><b style="transform:rotate(210.56deg)">10</b></span></div><div class="lf" style="left:61.94mm;top:158.55mm"><span class="ring" style="transform:rotate(-30.56deg)"><b style="transform:rotate(30.56deg)">11</b></span></div><div class="lf" style="left:53.94mm;top:189.64mm"><span class="ring" style="transform:rotate(-210.56deg)"><b style="transform:rotate(210.56deg)">12</b></span></div><div class="lf we" style="left:50.32mm;top:165.75mm"><span class="ring" style="transform:rotate(-25.86deg)"><b style="transform:rotate(25.86deg)">13</b></span></div><div class="lf we" style="left:46.53mm;top:176.69mm"><span class="ring" style="transform:rotate(-205.86deg)"><b style="transform:rotate(205.86deg)">14</b></span></div><div class="lf" style="left:53.69mm;top:156.05mm"><span class="ring" style="transform:rotate(-25.86deg)"><b style="transform:rotate(25.86deg)">15</b></span></div><div class="lf" style="left:43.16mm;top:186.38mm"><span class="ring" style="transform:rotate(-205.86deg)"><b style="transform:rotate(205.86deg)">16</b></span></div><div class="lf" style="left:41.12mm;top:162.15mm"><span class="ring" style="transform:rotate(-21.5deg)"><b style="transform:rotate(21.5deg)">17</b></span></div><div class="lf" style="left:36.5mm;top:172.76mm"><span class="ring" style="transform:rotate(-201.5deg)"><b style="transform:rotate(201.5deg)">18</b></span></div><div class="lf" style="left:45.21mm;top:152.74mm"><span class="ring" style="transform:rotate(-21.5deg)"><b style="transform:rotate(21.5deg)">19</b></span></div><div class="lf we" style="left:32.41mm;top:182.18mm"><span class="ring" style="transform:rotate(-201.5deg)"><b style="transform:rotate(201.5deg)">20</b></span></div><div class="lf we" style="left:31.76mm;top:157.68mm"><span class="ring" style="transform:rotate(-17.5deg)"><b style="transform:rotate(17.5deg)">21</b></span></div><div class="lf" style="left:26.42mm;top:167.95mm"><span class="ring" style="transform:rotate(-197.5deg)"><b style="transform:rotate(197.5deg)">22</b></span></div><div class="lf" style="left:36.5mm;top:148.57mm"><span class="ring" style="transform:rotate(-17.5deg)"><b style="transform:rotate(17.5deg)">23</b></span></div><div class="lf" style="left:21.68mm;top:177.05mm"><span class="ring" style="transform:rotate(-197.5deg)"><b style="transform:rotate(197.5deg)">24</b></span></div><div class="lf" style="left:22.26mm;top:152.33mm"><span class="ring" style="transform:rotate(-13.85deg)"><b style="transform:rotate(13.85deg)">25</b></span></div><div class="lf" style="left:16.27mm;top:162.24mm"><span class="ring" style="transform:rotate(-193.85deg)"><b style="transform:rotate(193.85deg)">26</b></span></div><div class="lf we" style="left:27.57mm;top:143.55mm"><span class="ring" style="transform:rotate(-13.85deg)"><b style="transform:rotate(13.85deg)">27</b></span></div><div class="lf we" style="left:10.96mm;top:171.02mm"><span class="ring" style="transform:rotate(-193.85deg)"><b style="transform:rotate(193.85deg)">28</b></span></div><div class="lf" style="left:12.61mm;top:146.1mm"><span class="ring" style="transform:rotate(-10.52deg)"><b style="transform:rotate(10.52deg)">29</b></span></div><div class="lf" style="left:6.06mm;top:155.64mm"><span class="ring" style="transform:rotate(-190.52deg)"><b style="transform:rotate(190.52deg)">30</b></span></div><div class="lf" style="left:18.42mm;top:137.64mm"><span class="ring" style="transform:rotate(-10.52deg)"><b style="transform:rotate(10.52deg)">31</b></span></div><div class="lf mstart" style="left:100.43mm;top:117.97mm"><span class="ring" style="transform:rotate(130.87deg)"><b style="transform:rotate(-130.87deg)">1</b></span></div><div class="lf" style="left:99.6mm;top:106.43mm"><span class="ring" style="transform:rotate(-49.13deg)"><b style="transform:rotate(49.13deg)">2</b></span></div><div class="lf we" style="left:101.17mm;top:128.21mm"><span class="ring" style="transform:rotate(130.87deg)"><b style="transform:rotate(-130.87deg)">3</b></span></div><div class="lf we" style="left:98.86mm;top:96.19mm"><span class="ring" style="transform:rotate(-49.13deg)"><b style="transform:rotate(49.13deg)">4</b></span></div><div class="lf" style="left:110.27mm;top:116.8mm"><span class="ring" style="transform:rotate(125.58deg)"><b style="transform:rotate(-125.58deg)">5</b></span></div><div class="lf" style="left:108.37mm;top:105.38mm"><span class="ring" style="transform:rotate(-54.42deg)"><b style="transform:rotate(54.42deg)">6</b></span></div><div class="lf" style="left:111.95mm;top:126.92mm"><span class="ring" style="transform:rotate(125.58deg)"><b style="transform:rotate(-125.58deg)">7</b></span></div><div class="lf" style="left:106.69mm;top:95.25mm"><span class="ring" style="transform:rotate(-54.42deg)"><b style="transform:rotate(54.42deg)">8</b></span></div><div class="lf" style="left:120.17mm;top:114.7mm"><span class="ring" style="transform:rotate(120.56deg)"><b style="transform:rotate(-120.56deg)">9</b></span></div><div class="lf we" style="left:117.29mm;top:103.49mm"><span class="ring" style="transform:rotate(-59.44deg)"><b style="transform:rotate(59.44deg)">10</b></span></div><div class="lf we" style="left:122.73mm;top:124.64mm"><span class="ring" style="transform:rotate(120.56deg)"><b style="transform:rotate(-120.56deg)">11</b></span></div><div class="lf" style="left:114.73mm;top:93.55mm"><span class="ring" style="transform:rotate(-59.44deg)"><b style="transform:rotate(59.44deg)">12</b></span></div><div class="lf" style="left:130.14mm;top:111.69mm"><span class="ring" style="transform:rotate(115.86deg)"><b style="transform:rotate(-115.86deg)">13</b></span></div><div class="lf" style="left:126.34mm;top:100.75mm"><span class="ring" style="transform:rotate(-64.14deg)"><b style="transform:rotate(64.14deg)">14</b></span></div><div class="lf" style="left:133.5mm;top:121.38mm"><span class="ring" style="transform:rotate(115.86deg)"><b style="transform:rotate(-115.86deg)">15</b></span></div><div class="lf" style="left:122.98mm;top:91.05mm"><span class="ring" style="transform:rotate(-64.14deg)"><b style="transform:rotate(64.14deg)">16</b></span></div><div class="lf we" style="left:140.16mm;top:107.76mm"><span class="ring" style="transform:rotate(111.5deg)"><b style="transform:rotate(-111.5deg)">17</b></span></div><div class="lf we" style="left:135.55mm;top:97.15mm"><span class="ring" style="transform:rotate(-68.5deg)"><b style="transform:rotate(68.5deg)">18</b></span></div><div class="lf" style="left:144.26mm;top:117.18mm"><span class="ring" style="transform:rotate(111.5deg)"><b style="transform:rotate(-111.5deg)">19</b></span></div><div class="lf" style="left:131.46mm;top:87.74mm"><span class="ring" style="transform:rotate(-68.5deg)"><b style="transform:rotate(68.5deg)">20</b></span></div><div class="lf" style="left:150.25mm;top:102.95mm"><span class="ring" style="transform:rotate(107.5deg)"><b style="transform:rotate(-107.5deg)">21</b></span></div><div class="lf" style="left:144.91mm;top:92.68mm"><span class="ring" style="transform:rotate(-72.5deg)"><b style="transform:rotate(72.5deg)">22</b></span></div><div class="lf" style="left:154.99mm;top:112.05mm"><span class="ring" style="transform:rotate(107.5deg)"><b style="transform:rotate(-107.5deg)">23</b></span></div><div class="lf we" style="left:140.17mm;top:83.57mm"><span class="ring" style="transform:rotate(-72.5deg)"><b style="transform:rotate(72.5deg)">24</b></span></div><div class="lf we" style="left:160.4mm;top:97.24mm"><span class="ring" style="transform:rotate(103.85deg)"><b style="transform:rotate(-103.85deg)">25</b></span></div><div class="lf" style="left:154.41mm;top:87.33mm"><span class="ring" style="transform:rotate(-76.15deg)"><b style="transform:rotate(76.15deg)">26</b></span></div><div class="lf" style="left:165.71mm;top:106.02mm"><span class="ring" style="transform:rotate(103.85deg)"><b style="transform:rotate(-103.85deg)">27</b></span></div><div class="lf" style="left:149.1mm;top:78.55mm"><span class="ring" style="transform:rotate(-76.15deg)"><b style="transform:rotate(76.15deg)">28</b></span></div><div class="lf" style="left:170.61mm;top:90.64mm"><span class="ring" style="transform:rotate(100.52deg)"><b style="transform:rotate(-100.52deg)">29</b></span></div><div class="lf" style="left:164.06mm;top:81.1mm"><span class="ring" style="transform:rotate(-79.48deg)"><b style="transform:rotate(79.48deg)">30</b></span></div><div class="lf we mstart" style="left:77.07mm;top:41.43mm"><span class="ring" style="transform:rotate(-40.87deg)"><b style="transform:rotate(40.87deg)">1</b></span></div><div class="lf we" style="left:76.24mm;top:52.97mm"><span class="ring" style="transform:rotate(-220.87deg)"><b style="transform:rotate(220.87deg)">2</b></span></div><div class="lf" style="left:77.81mm;top:31.19mm"><span class="ring" style="transform:rotate(-40.87deg)"><b style="transform:rotate(40.87deg)">3</b></span></div><div class="lf" style="left:75.5mm;top:63.21mm"><span class="ring" style="transform:rotate(-220.87deg)"><b style="transform:rotate(220.87deg)">4</b></span></div><div class="lf" style="left:68.29mm;top:40.38mm"><span class="ring" style="transform:rotate(-35.58deg)"><b style="transform:rotate(35.58deg)">5</b></span></div><div class="lf" style="left:66.4mm;top:51.8mm"><span class="ring" style="transform:rotate(-215.58deg)"><b style="transform:rotate(215.58deg)">6</b></span></div><div class="lf" style="left:69.97mm;top:30.25mm"><span class="ring" style="transform:rotate(-35.58deg)"><b style="transform:rotate(35.58deg)">7</b></span></div><div class="lf we" style="left:64.72mm;top:61.92mm"><span class="ring" style="transform:rotate(-215.58deg)"><b style="transform:rotate(215.58deg)">8</b></span></div><div class="lf we" style="left:59.38mm;top:38.49mm"><span class="ring" style="transform:rotate(-30.56deg)"><b style="transform:rotate(30.56deg)">9</b></span></div><div class="lf" style="left:56.5mm;top:49.7mm"><span class="ring" style="transform:rotate(-210.56deg)"><b style="transform:rotate(210.56deg)">10</b></span></div><div class="lf" style="left:61.94mm;top:28.55mm"><span class="ring" style="transform:rotate(-30.56deg)"><b style="transform:rotate(30.56deg)">11</b></span></div><div class="lf" style="left:53.94mm;top:59.64mm"><span class="ring" style="transform:rotate(-210.56deg)"><b style="transform:rotate(210.56deg)">12</b></span></div><div class="lf" style="left:50.32mm;top:35.75mm"><span class="ring" style="transform:rotate(-25.86deg)"><b style="transform:rotate(25.86deg)">13</b></span></div><div class="lf" style="left:46.53mm;top:46.69mm"><span class="ring" style="transform:rotate(-205.86deg)"><b style="transform:rotate(205.86deg)">14</b></span></div><div class="lf we" style="left:53.69mm;top:26.05mm"><span class="ring" style="transform:rotate(-25.86deg)"><b style="transform:rotate(25.86deg)">15</b></span></div><div class="lf we" style="left:43.16mm;top:56.38mm"><span class="ring" style="transform:rotate(-205.86deg)"><b style="transform:rotate(205.86deg)">16</b></span></div><div class="lf" style="left:41.12mm;top:32.15mm"><span class="ring" style="transform:rotate(-21.5deg)"><b style="transform:rotate(21.5deg)">17</b></span></div><div class="lf" style="left:36.5mm;top:42.76mm"><span class="ring" style="transform:rotate(-201.5deg)"><b style="transform:rotate(201.5deg)">18</b></span></div><div class="lf" style="left:45.21mm;top:22.74mm"><span class="ring" style="transform:rotate(-21.5deg)"><b style="transform:rotate(21.5deg)">19</b></span></div><div class="lf" style="left:32.41mm;top:52.18mm"><span class="ring" style="transform:rotate(-201.5deg)"><b style="transform:rotate(201.5deg)">20</b></span></div><div class="lf" style="left:31.76mm;top:27.68mm"><span class="ring" style="transform:rotate(-17.5deg)"><b style="transform:rotate(17.5deg)">21</b></span></div><div class="lf we" style="left:26.42mm;top:37.95mm"><span class="ring" style="transform:rotate(-197.5deg)"><b style="transform:rotate(197.5deg)">22</b></span></div><div class="lf we" style="left:36.5mm;top:18.57mm"><span class="ring" style="transform:rotate(-17.5deg)"><b style="transform:rotate(17.5deg)">23</b></span></div><div class="lf" style="left:21.68mm;top:47.05mm"><span class="ring" style="transform:rotate(-197.5deg)"><b style="transform:rotate(197.5deg)">24</b></span></div><div class="lf" style="left:22.26mm;top:22.33mm"><span class="ring" style="transform:rotate(-13.85deg)"><b style="transform:rotate(13.85deg)">25</b></span></div><div class="lf" style="left:16.27mm;top:32.24mm"><span class="ring" style="transform:rotate(-193.85deg)"><b style="transform:rotate(193.85deg)">26</b></span></div><div class="lf" style="left:27.57mm;top:13.55mm"><span class="ring" style="transform:rotate(-13.85deg)"><b style="transform:rotate(13.85deg)">27</b></span></div><div class="lf" style="left:10.96mm;top:41.02mm"><span class="ring" style="transform:rotate(-193.85deg)"><b style="transform:rotate(193.85deg)">28</b></span></div><div class="lf we" style="left:12.61mm;top:16.1mm"><span class="ring" style="transform:rotate(-10.52deg)"><b style="transform:rotate(10.52deg)">29</b></span></div><div class="lf we" style="left:6.06mm;top:25.64mm"><span class="ring" style="transform:rotate(-190.52deg)"><b style="transform:rotate(190.52deg)">30</b></span></div><div class="lf final" style="left:18.42mm;top:7.64mm"><span class="ring" style="transform:rotate(-10.52deg)"><b style="transform:rotate(10.52deg)">31</b></span></div><span class="mn" style="left:14mm;top:128.47mm">March</span><span class="mn" style="left:172mm;top:63.47mm">April</span><span class="mn" style="left:14mm;top:-1.53mm">May</span></section>
+  <footer class="motto"><p class="qtxt">“Those who persevere take root like a tree; whatever work you are master of, keep at it.”</p><cite>Ziya Pasha · Terkib-i Bend, stanza 8 (1870)</cite></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function overflows() {
+    var page = document.querySelector(".page"); if (!page) return false;
+    var box = page.getBoundingClientRect(), all = page.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].closest(".clip")) continue;
+      var r = all[i].getBoundingClientRect();
+      if (r.height > 0 && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) return true;
+    }
+    return false;
+  }
+  function fitPage() {
+    root.style.removeProperty("--q-scale");
+    var base = parseFloat(getComputedStyle(root).getPropertyValue("--q-scale")) || 1, s = base;
+    while (overflows() && s > base * 0.7) { s = Math.round((s - base * 0.025) * 1000) / 1000; root.style.setProperty("--q-scale", s); }
+    if (!overflows()) return true;
+    root.style.removeProperty("--q-scale");   // something other than the quotes overflows: shrinking won't help
+    return false;
+  }
+  window.fitPage = fitPage;
+  // fit once the fonts are in, and again if a font arrives later and changes the line breaks
+  if (document.fonts) { document.fonts.ready.then(fitPage); document.fonts.addEventListener("loadingdone", fitPage); }
+  window.addEventListener("load", fitPage);
+})();
+</script>
+</body>
+</html>

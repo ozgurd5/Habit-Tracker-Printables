@@ -26,6 +26,9 @@
   title: {
     // for anything
     "dont-break-the-chain": { group: "general", text: { en: "Don't *Break* the Chain", tr: "Zinciri *Kırma*" } },
+    "ten-thousand-days": { group: "general", text: { en: "Ten thousand *days*", tr: "On bin *gün*" } },
+    "one-by-one-a-thousand": { group: "general", text: { en: "One by one, a *thousand*", tr: "Birer birer *bin*" } },
+    "work-is-my-element": { group: "general", text: { en: "Work is my *element*", tr: "Çalışmak benim *doğam*" } },
     "one-year": { group: "general", text: { en: "One *year*", tr: "Bir *yıl*" } },
     "try-it-for-thirty-days": { group: "general", text: { en: "Try it for *thirty* days", tr: "Otuz *gün* dene" } },
     "sixty-six-days": { group: "general", text: { en: "Sixty-six *days*", tr: "Altmış altı *gün*" } },
@@ -132,6 +135,20 @@
     "until-its-handed-in": { group: "countdown", text: { en: "Until it's *handed in*", tr: "Teslim *edilene kadar*" } },
     "days-left": { group: "countdown", text: { en: "Days *left*", tr: "Kalan *günler*" } },
     "until-the-day": { group: "countdown", text: { en: "Until the *day*", tr: "O *güne* kadar" } },
+    // the new styles' examples
+    "todays-front-page": { group: "general", text: { en: "Today's *front page*", tr: "Bugünün *manşeti*" } },
+    "by-the-clock": { group: "general", text: { en: "By the *clock*", tr: "Saati *saatine*" } },
+    "tame-your-appetites": { group: "addiction", text: { en: "Tame your *appetites*", tr: "Nefsini *terbiye et*" } },
+    "five-small-things": { group: "body", text: { en: "Five small *things*", tr: "Beş küçük *şey*" } },
+    "keep-the-water-hot": { group: "body", text: { en: "Keep the water *hot*", tr: "Suyu *sıcak* tut" } },
+    "let-it-grow": { group: "mind", text: { en: "Let it *grow*", tr: "Bırak *büyüsün*" } },
+    "round-the-year": { group: "mind", text: { en: "Round the *year*", tr: "Yılın *çevresinde*" } },
+    "measure-twice": { group: "craft", text: { en: "Measure *twice*", tr: "İki kez *ölç*" } },
+    "ink-every-day": { group: "craft", text: { en: "Ink *every day*", tr: "Her gün *mürekkep*" } },
+    "your-work-is-your-mirror": { group: "craft", text: { en: "Your work is your *mirror*", tr: "İnsanın aynası *iştir*" } },
+    "save-for-it": { group: "money", text: { en: "Save for *it*", tr: "Onun için *biriktir*" } },
+    "cross-them-off": { group: "countdown", text: { en: "Cross them *off*", tr: "Tek tek *karala*" } },
+    "strive-now-rejoice-later": { group: "countdown", text: { en: "Strive now, *rejoice* later", tr: "Şimdi çalış, sonra *sevin*" } },
   },
   kicker: {
     // for anything
@@ -228,6 +245,7 @@
     "counting-down-to-the-day": { group: "countdown", text: { en: "Counting down to the day", tr: "O güne geri sayım" } },
     // from the paintings
     "a-90-day-habit-tracker": { group: "paintings", text: { en: "A {days}-day habit tracker", tr: "{gün} günlük alışkanlık takibi" } },
+    "inch-by-inch-up-the-mountain": { group: "general", text: { en: "Inch by inch, up the mountain", tr: "Ağır ağır, dağın tepesine" } },
     "ninety-days-of-discipline": { group: "paintings", text: { en: "{Days-word} days of discipline", tr: "{Gün-yazıyla} günlük disiplin" } },
     "90-days-no-excuses": { group: "paintings", text: { en: "{days} days · no excuses", tr: "{gün} gün · bahane yok" } },
     "90-days-of-growth": { group: "paintings", text: { en: "{days} days of growth", tr: "{gün} günlük büyüme" } },
@@ -252,6 +270,20 @@
     "step-by-step": { group: "paintings", text: { en: "Step by step", tr: "Basamak basamak" } },
     "a-little-but-every-day": { group: "paintings", text: { en: "A little, but every day", tr: "Az, ama her gün" } },
     "memento-vivere-dont-forget-to-live": { group: "paintings", text: { en: "Memento vivere · don't forget to live", tr: "Memento vivere · yaşamayı unutma" } },
+    // the new styles' examples
+    "the-same-hour-every-day": { group: "general", text: { en: "The same hour, every day", tr: "Her gün aynı saatte" } },
+    "one-month-five-habits": { group: "body", text: { en: "One month, five habits", tr: "Bir ay, beş alışkanlık" } },
+    "plan-the-day-before-it-starts": { group: "mind", text: { en: "Plan the day before it starts", tr: "Günü başlamadan planla" } },
+    "one-good-thing-every-day": { group: "mind", text: { en: "One good thing, every day", tr: "Her gün bir güzel şey" } },
+    "eight-weeks-of-new-words": { group: "learning", text: { en: "Eight weeks of new words", tr: "Sekiz hafta yeni kelimeler" } },
+    "ninety-days-on-one-project": { group: "craft", text: { en: "Ninety days on one project", tr: "Tek bir projeye doksan gün" } },
+    "ninety-days-of-brush-and-ink": { group: "craft", text: { en: "Ninety days of brush and ink", tr: "Doksan gün fırça ve mürekkep" } },
+    "three-months-of-handwork": { group: "craft", text: { en: "Three months of handwork", tr: "Üç ay el işi" } },
+    "a-year-of-no-spend-days": { group: "money", text: { en: "A year of no-spend days", tr: "Harcamasız günlerin yılı" } },
+    "a-card-in-your-wallet-each-week": { group: "money", text: { en: "A card in your wallet each week", tr: "Her hafta cüzdanında bir kart" } },
+    "put-something-aside-every-day": { group: "money", text: { en: "Put something aside every day", tr: "Her gün bir kenara bir şey koy" } },
+    "sixty-days-to-the-deadline": { group: "countdown", text: { en: "Sixty days to the deadline", tr: "Teslime altmış gün" } },
+    "six-months-to-the-exam": { group: "countdown", text: { en: "Six months to the exam", tr: "Sınava altı ay" } },
   },
   label: {
     // mottos

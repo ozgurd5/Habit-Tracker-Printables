@@ -128,6 +128,9 @@ const PERIODS = [
 const ONS = [{ type: "weekdays", days: [0, 2, 4] }, { type: "weekly", times: 3 }, { type: "monthdays", days: [1, 15, 31] }, { type: "every", n: 3 }];
 PERIODS.push(...ONS.map((on, i) => Object.assign({}, PERIODS[[0, 2, 5, 6][i]], { on })), Object.assign({}, PERIODS[7], { on: ONS[0] }));
 const TURKISH = /[ğüşıöçĞÜŞİÖÇ]/;
+// proper names (quote authors and works, painters) keep their own letters on English pages too
+const NAMES = new Set([...Object.values(C.quotes).flatMap(q => [q.author, q.source && q.source.en || q.source]), ...Object.values(C.paintings).map(p => p.artist && p.artist.en || p.artist)]
+  .flatMap(s => String(s || "").split(/[\s,()]+/)).filter(w => TURKISH.test(w)));
 let n = 0;
 for (const t of C.themes) for (const l of C.layouts) for (const lang of LANGS) for (const period of PERIODS) {
   const cfg = E.presetConfig(t.id, l.id, lang);
@@ -141,7 +144,7 @@ for (const t of C.themes) for (const l of C.layouts) for (const lang of LANGS) f
   if (/undefined|NaN|\[object Object\]/.test(body)) fail(`${t.id}/${l.id}/${lang}/${JSON.stringify(period)}: ${body.match(/.{0,60}(undefined|NaN|\[object Object\]).{0,30}/)[0]}`);
   // English pages must not carry Turkish text (painter and place names aside)
   if (lang === "en") {
-    const text = body.replace(/<[^>]+>/g, " ").replace(/Hammershøi|Rügen|Böcklin|Dürer|Très|Rhône/g, "");
+    const text = body.replace(/<[^>]+>/g, " ").replace(/Hammershøi|Rügen|Böcklin|Dürer|Très|Rhône/g, "").split(/(\s+)/).filter(w => !NAMES.has(w.replace(/^[^\p{L}]+|[^\p{L}-]+$/gu, ""))).join("");
     const m = text.match(new RegExp(`\\S*${TURKISH.source}\\S*`));
     if (m) fail(`${t.id}/${l.id}/en: Turkish text "${m[0]}"`);
   }

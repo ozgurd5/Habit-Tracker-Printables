@@ -102,9 +102,13 @@
     after(true);
   }
   // A new design starts on the first of next month and runs three months
+  // From next month: three months, or as many as the layout can draw (a month of habits, a page of week cards)
   function startNextMonth(c) {
     const now = new Date(), y = now.getFullYear() + (now.getMonth() === 11 ? 1 : 0), m = (now.getMonth() + 1) % 12 + 1;
-    c.period = { mode: "months", y, m, d: 1, count: 3, days: 90 };
+    for (const count of [3, 2, 1]) {
+      c.period = { mode: "months", y, m, d: 1, count, days: 90 };
+      if (E.supports(c, c.layout).ok) break;
+    }
     return E.normalize(c);
   }
   // Text fields hold both languages; editing changes the page language's version
@@ -243,6 +247,19 @@
       case "bookmarks": return [top,
         ...range0(k).map(i => [T("sBookmark", i + 1, mn[i]), [
           ["t", T("sStepWord"), ["words", i]], ["q", T("sBookmarkQ"), ["quotes", i]]]])];
+      case "newspaper": return [[T("sHeadline"), [["q", T("sHeadlineQ"), ["q"]]]],
+        [T("sColumns"), [0, 1, 2].map(i => ["q", T("sQuoteN", i + 1), ["quotes", i]])]];
+      case "scroll": return [[T("sBelowPainting"), [["q", T("sQuote"), ["q"]]]]];
+      case "heatmap": case "wheel": case "tree": case "habits":
+        return [...(id === "habits" ? range0(5).map(i => [T("sHabit", i + 1), [["t", T("sHabit", i + 1), ["words", i]]]]) : []),
+          [T("sHeader"), [["q", T("sTopRight"), ["q"]]]],
+          [id === "wheel" ? T("sBelowWheel") : T("sFooter"), [["q", T("sBottom"), ["q2"]]]]];
+      case "illumination": return [[T("sBelowFrame"), [["q", T("sQuote"), ["q"]]]]];
+      case "week-cards": return [[T("sCards"), range0(Math.min(8, Math.ceil(info.N / 7))).map(i => ["q", T("sCard", i + 1), ["quotes", i]])]];
+      case "strike": return [[T("sPoster"), [["q", T("sBigQ"), ["q"]]]]];
+      case "stamps": return [top,
+        ...range0(k).map(i => [T("sStamp", i + 1, mn[i]), [
+          ["t", T("sStepWord"), ["words", i]], ["q", T("sMonthQ"), ["quotes", i]]]])];
     }
     return [];
   }
@@ -334,9 +351,10 @@
       return p ? { title: p.title || T("untitledPhoto"), sub: p.by || T("yourPhoto") } : { title: T("missingPhoto"), sub: "" };
     }
     const im = C.paintings[k];
-    return im ? { title: tx(im.title), sub: `${tx(im.artist)} · ${im.circa ? S().circa + " " : ""}${im.year}` } : { title: k || "", sub: "" };
+    return im ? { title: tx(im.title), sub: `${tx(im.artist)} · ${im.circa ? S().circa + " " : ""}${tx(im.year)}` } : { title: k || "", sub: "" };
   }
-  const zoomOf = k => (C.paintings[k] || {}).zoom || 1;
+  // a picture's own zoom: 1 fills its slot, 0 fits it whole without cropping (flags)
+  const zoomOf = k => (C.paintings[k] || {}).zoom ?? 1;
 
   async function uploadPhotos(files, assign) {
     const list = Array.from(files || []).filter(f => /^image\//.test(f.type));
@@ -375,7 +393,7 @@
       Object.entries(C.paintings).forEach(([k, v]) => { (byArtist[tx(v.artist)] = byArtist[tx(v.artist)] || []).push(k); });
       Object.values(byArtist).flat().forEach(k => {
         const v = C.paintings[k];
-        picker.append(h("button", { class: k === cur.img ? "on" : "", title: `${tx(v.artist)} — ${tx(v.title)} (${v.year})`,
+        picker.append(h("button", { class: k === cur.img ? "on" : "", title: `${tx(v.artist)} — ${tx(v.title)} (${tx(v.year)})`,
           onclick: () => choose(k) }, h("img", { src: thumb(k), alt: tx(v.title), loading: "lazy" })));
       });
     };
@@ -394,7 +412,12 @@
       picker,
       rng(T("focusX"), 0, 100, 1, px, "%", v => set({ pos: `${v}% ${py}%` }), title + "x"),
       rng(T("focusY"), 0, 100, 1, py, "%", v => set({ pos: `${px}% ${v}%` }), title + "y"),
-      rng(T("picZoom"), 1, 2.5, 0.01, z, "×", v => set({ zoom: v }), title + "z"));
+      // fit the whole picture (zoom 0) or fill the slot and zoom in (1 and up)
+      h("label", { class: "row", style: "flex:none" },
+        h("input", { type: "checkbox", checked: z === 0 || null, style: "flex:none",
+          onchange: e => change(() => set({ zoom: e.target.checked ? 0 : 1 }), { rebuild: true }) }),
+        h("span", {}, T("fitWhole"))),
+      rng(T("picZoom"), 1, 2.5, 0.01, z === 0 ? 1 : z, "×", v => set({ zoom: v }), title + "z"));
   }
 
   function buildPhotoLibrary(box) {
@@ -434,7 +457,7 @@
           }, { rebuild: true }) }),
           h("span", {}, T("byMonth"))));
       }
-      const label = { triptych: "panel", bookmarks: "bookmark" }[id] || "miniature";
+      const label = { triptych: "panel", bookmarks: "bookmark", stamps: "stamp" }[id] || "miniature";
       range0(PI().k).forEach(i => box.append(imageSlot(T("slotN", i + 1, label, monthNames()[i]),
         () => { const p = cfg.picks[id]; return { img: p.imgs[i], pos: (p.pos || [])[i], zoom: p.zoom ? p.zoom[i] : undefined }; },
         patch => {
@@ -832,6 +855,16 @@
     bookmarks: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M4.5 6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v24h-5zM11 6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v24h-5zM17.5 6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v24h-5z"/><circle cx="7" cy="6" r=".6" fill="currentColor"/><circle cx="13.5" cy="6" r=".6" fill="currentColor"/><circle cx="20" cy="6" r=".6" fill="currentColor"/>',
     year: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M5 7h10"/><path d="M5 12h4v4H5zM11 12h4v4h-4zM17 12h4v4h-4zM5 18h4v4H5zM11 18h4v4h-4zM17 18h4v4h-4zM5 24h4v4H5zM11 24h4v4h-4zM17 24h4v4h-4z" opacity=".55"/>',
     framed: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><rect x="2" y="2" width="22" height="14" rx="1.5" fill="currentColor" opacity=".25"/><path d="M5 20h4M11 20h4M17 20h4"/><path d="M5 23h4v5H5zM11 23h4v5h-4zM17 23h4v5h-4z" opacity=".55"/>',
+    newspaper: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M4 5h18M4 8.5h18" /><path d="M6 11h14" stroke-width="1.6"/><rect x="4" y="14" width="11" height="8" fill="currentColor" opacity=".25"/><path d="M4 25h11M4 28h11M17 14v15M19 15h3M19 18h3M19 21h3M19 24h3M19 27h3"/>',
+    scroll: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M7 4h12M7 30h12"/><rect x="8.5" y="5" width="9" height="24"/><rect x="10" y="7" width="6" height="10" fill="currentColor" opacity=".25"/><path d="M10.5 20v7M13 20v7M15.5 20v7M5 6v12"/>',
+    heatmap: '<rect x="2" y="2" width="30" height="22" rx="1.5"/><path d="M5 6h10"/><path d="M6 10h2v2H6zM9 10h2v2H9zM12 10h2v2h-2zM15 10h2v2h-2zM18 10h2v2h-2zM21 10h2v2h-2zM24 10h2v2h-2zM6 13h2v2H6zM9 13h2v2H9zM12 13h2v2h-2zM15 13h2v2h-2zM18 13h2v2h-2zM21 13h2v2h-2zM24 13h2v2h-2zM6 16h2v2H6zM9 16h2v2H9zM12 16h2v2h-2zM15 16h2v2h-2zM18 16h2v2h-2z" fill="currentColor" opacity=".45"/>',
+    wheel: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M5 6h10"/><circle cx="13" cy="19" r="9"/><circle cx="13" cy="19" r="3.4" fill="currentColor" opacity=".25"/><path d="M13 10v5.6M13 22.4V28M4 19h5.6M16.4 19H22"/>',
+    illumination: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><rect x="6" y="4" width="14" height="4" rx="2"/><rect x="4" y="10" width="18" height="18"/><rect x="7" y="13" width="12" height="12" fill="currentColor" opacity=".25"/>',
+    "week-cards": '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M13 5v26M4 12h18M4 19h18M4 26h18" stroke-dasharray="1.5 1.2"/><path d="M5 8h6M15 8h6M5 15h6M15 15h6M5 22h6M15 22h6"/>',
+    strike: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M5 7h16M5 10h12" stroke-width="1.8"/><path d="M5 18h3M10 18h3M15 18h3M5 23h3M10 23h3M15 23h3M5 28h3M10 28h3"/><path d="M4 19.5l5-3M9 19.5l5-3"/>',
+    tree: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><path d="M13 30V8M13 25c-3 0-6-2-8-5M13 19c3 0 6-2 8-5M13 13c-3 0-5-2-6-4"/><circle cx="7" cy="20" r="1.2" fill="currentColor"/><circle cx="19" cy="14" r="1.2" fill="currentColor"/><circle cx="8" cy="10" r="1.2" fill="currentColor"/>',
+    stamps: '<rect x="2" y="2" width="22" height="30" rx="1.5"/><rect x="4" y="5" width="7" height="9" fill="currentColor" opacity=".25" stroke-dasharray="1 .8"/><rect x="4" y="18" width="7" height="9" fill="currentColor" opacity=".25" stroke-dasharray="1 .8"/><path d="M13 6h3v3h-3zM18 6h3v3h-3zM13 11h3v3h-3zM18 11h3v3h-3zM13 19h3v3h-3zM18 19h3v3h-3zM13 24h3v3h-3zM18 24h3v3h-3z"/>',
+    habits: '<rect x="2" y="2" width="30" height="22" rx="1.5"/><path d="M5 6h10M5 10h24M5 14h24M5 18h24M5 22h24M11 9v14"/><circle cx="14" cy="12" r=".9" fill="currentColor"/><circle cx="17" cy="12" r=".9" fill="currentColor"/><circle cx="20" cy="16" r=".9" fill="currentColor"/><circle cx="23" cy="20" r=".9" fill="currentColor"/>',
   };
   const whyNot = sup => T(sup.reason.type === "months" ? "whyMonths" : "whyDays", sup.reason.max, sup.reason.value) +
     (sup.reason.type === "days" && sup.reason.value > E.HALF_YEAR ? " " + T("yearHint") : "");
@@ -859,7 +892,7 @@
   let styleFilter = FILTERS[store.get(KEY.filter)] ? store.get(KEY.filter) : "all";
   const styleThumb = st => `assets/presets/${E.hasLang(cfg.lang) ? cfg.lang : "en"}/${st.id}.jpg`;
   const STYLE_ORDER = E.styleOrder();
-  const kindOf = l => (l.set === 1 ? T("noPictures") : T("withPictures")) + " · " + (l.landscape ? T("wide") : T("tall"));
+  const kindOf = (l, themeId) => (E.pictured(themeId, l.id) ? T("withPictures") : T("noPictures")) + " · " + (l.landscape ? T("wide") : T("tall"));
 
   // The Styles view: every style, large, over the preview. A click applies one and shows the page.
   function buildStyleCards() {
@@ -877,7 +910,7 @@
         onclick: () => { if (!sup.ok) { toast(whyNot(sup), 4500); return; } if (!on) applyStyle(st.id); showView("preview", true); $("view-preview").focus(); } },
         h("span", { class: "shot" }, h("img", { src: styleThumb(st), alt: "", loading: "lazy", decoding: "async" }),
           on ? h("span", { class: "flag" }, T("selected")) : ""),
-        h("span", { class: "txt" }, h("b", {}, tx(st.name)), h("small", {}, `${tx(l.name)} · ${kindOf(l)}`),
+        h("span", { class: "txt" }, h("b", {}, tx(st.name)), h("small", {}, `${tx(l.name)} · ${kindOf(l, st.theme)}`),
           h("span", { class: "desc" }, sup.ok ? tx(st.desc) : whyNot(sup)))));
     }
     const n = String(C.presets.length);
@@ -900,7 +933,7 @@
     box.append(
       h("button", { type: "button", class: "pic" + (l.landscape ? " wide" : ""), title: T("browseStyles"), "aria-label": T("browseStyles"), onclick: () => showView("styles", true) },
         st ? h("img", { src: styleThumb(st), alt: "" }) : svgIcon('<path d="M5.5 2.5h6l3 3v12h-9z"/><path d="M11.5 2.5v3h3"/>')),
-      h("div", { class: "txt" }, h("b", {}, st ? tx(st.name) : T("ownDesign")), h("small", {}, `${tx(l.name)} · ${kindOf(l)}`)),
+      h("div", { class: "txt" }, h("b", {}, st ? tx(st.name) : T("ownDesign")), h("small", {}, `${tx(l.name)} · ${kindOf(l, cfg.theme)}`)),
       h("div", { class: "arrows" }, arrow(-1, "prevStyle", '<path d="M12 4l-6 6 6 6"/>'), arrow(1, "nextStyle", '<path d="M8 4l6 6-6 6"/>')));
   }
   function svgIcon(d) {

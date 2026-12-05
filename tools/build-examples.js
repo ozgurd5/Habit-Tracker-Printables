@@ -32,7 +32,7 @@ for (const lang of LANGS) {
 }
 
 // ---------------------------------------------------------------- the gallery's words
-const nE = C.examples.length, nQ = Object.keys(C.quotes).length, nI = Object.keys(C.paintings).length, nS = C.presets.length, nL = C.layouts.length;
+const nE = C.examples.length, nQ = Object.keys(C.quotes).length, nF = Object.values(C.paintings).filter(p => p.flag).length, nI = Object.keys(C.paintings).length - nF, nS = C.presets.length, nL = C.layouts.length;
 const GALLERY = {
   en: {
     title: "Don't Break the Chain · Printable habit trackers", logo: "Don't <em>Break</em> the Chain",
@@ -45,7 +45,7 @@ const GALLERY = {
       ["styles", `${nS} ready-made styles`, "Each is a whole page: layout, colours, fonts, quotes and paintings."],
       ["calendar", "Any length", `Whole months, or ${E.MIN_DAYS} to ${E.MAX_DAYS} days from any date.`],
       ["repeat", "Not only every day", "Certain days of the week or month, every few days, or a few times a week."],
-      ["image", "Words and pictures", `${nQ} quotes, mostly Stoic, ${nI} public-domain paintings, or your own photos.`],
+      ["image", "Words and pictures", `${nQ} quotes, mostly Stoic, ${nI} public-domain paintings, ${nF} flags, or your own photos.`],
     ],
     examples: "Examples", examplesSub: `${nE} trackers, each made for a purpose: its painting, layout and quotes serve it. Open one and print it, or edit it in the studio and make it yours.`,
     previewOf: n => `Preview of ${n}`, openPrint: "Open and print", editInStudio: "Edit in the studio",
@@ -66,7 +66,7 @@ const GALLERY = {
       ["styles", `${nS} hazır stil`, "Her biri bütün bir sayfa: düzen, renkler, yazı tipleri, sözler ve tablolar."],
       ["calendar", "İstediğin süre", `Tam aylar ya da herhangi bir günden ${E.MIN_DAYS}–${E.MAX_DAYS} gün.`],
       ["repeat", "Her gün olmak zorunda değil", "Haftanın ya da ayın belli günleri, birkaç günde bir ya da haftada birkaç kez."],
-      ["image", "Söz ve resim", `Çoğu Stoacılardan ${nQ} söz, ${nI} kamu malı tablo ya da kendi fotoğrafların.`],
+      ["image", "Söz ve resim", `Çoğu Stoacılardan ${nQ} söz, ${nI} kamu malı tablo, ${nF} bayrak ya da kendi fotoğrafların.`],
     ],
     examples: "Örnekler", examplesSub: `Her biri bir amaç için yapılmış ${nE} takvim: tablosu, düzeni ve sözleri o amaca hizmet ediyor. Birini açıp yazdır ya da stüdyoda düzenleyip kendine göre yap.`,
     previewOf: n => `${n} önizlemesi`, openPrint: "Aç ve yazdır", editInStudio: "Stüdyoda düzenle",
@@ -137,7 +137,7 @@ function block(lang) {
   const order = E.styleOrder();
   const styles = order.map(st => {
     const l = E.layoutById(st.layout);
-    return `<a class="st${l.landscape ? " wide" : ""}" data-kind="${l.set === 1 ? "plain" : "pictures"}" href="studio.html?lang=${lang}#style/${st.id}" title="${esc(t(st.desc))}">` +
+    return `<a class="st${l.landscape ? " wide" : ""}" data-kind="${E.pictured(st.theme, st.layout) ? "pictures" : "plain"}" href="studio.html?lang=${lang}#style/${st.id}" title="${esc(t(st.desc))}">` +
       `<span class="pic"><img src="assets/presets/${lang}/${st.id}.jpg" alt="" loading="lazy"><span class="go">${G.startWith}</span></span><b>${esc(t(st.name))}</b><small>${esc(t(l.name))}</small></a>`;
   }).join("\n      ");
 

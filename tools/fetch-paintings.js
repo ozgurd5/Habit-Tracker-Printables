@@ -5,7 +5,9 @@
 //   node tools/fetch-paintings.js           # only what is missing
 //   node tools/fetch-paintings.js --check   # only check the licences
 //
-// Output: assets/paintings/<key>.jpg. Then make the thumbnails: python tools/make-thumbs.py
+// Output: assets/paintings/<key>.jpg. A drawing (.svg, the flags) comes as Commons' 1920 px PNG
+// render, and a .png file as a PNG; both are saved as <key>.png. Then: python tools/make-thumbs.py
+// (turns any PNG into the JPG first)
 // Commons renders large thumbnails on request, so each file can take a while.
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -43,14 +45,16 @@ async function info(files) {
     if (!f) { console.log(`${key}: not found on Commons (${p.file})`); bad++; continue; }
     if (!/^(Public domain|CC0)$/.test(f.license)) { console.log(`${key}: licence is "${f.license}"`); bad++; }
     const dst = path.join(OUT, key + ".jpg");
+    const svg = /\.(svg|png)$/i.test(p.file);     // a drawing or a PNG: Commons sends a PNG
     if (checkOnly || fs.existsSync(dst)) continue;
     for (let attempt = 1; ; attempt++) {
       try {
         const r = await fetch(f.url, { headers: { "User-Agent": UA } });
         if (!r.ok) throw new Error(String(r.status));
         const buf = Buffer.from(await r.arrayBuffer());
-        if (buf[0] !== 0xff || buf[1] !== 0xd8) throw new Error("not a JPEG");
-        fs.writeFileSync(dst, buf);
+        const png = buf[0] === 0x89 && buf[1] === 0x50, jpg = buf[0] === 0xff && buf[1] === 0xd8;
+        if (svg ? !png : !jpg) throw new Error(svg ? "not a PNG render" : "not a JPEG");
+        fs.writeFileSync(svg ? dst.replace(/\.jpg$/, ".png") : dst, buf);
         console.log(`${key}: ${Math.round(buf.length / 1024)} KB`);
         break;
       } catch (e) {

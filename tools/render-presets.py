@@ -27,7 +27,8 @@ ROOT = previews.ROOT
 DPI = 44          # about 360 px across a portrait A4 page
 QUALITY = 80
 
-# Writes <tmp>/<lang>/<id>.html for every style, January to March 2027, and prints the list
+# Writes <tmp>/<lang>/<id>.html for every style, January to March 2027 (or as many of those months as
+# the style's layout can draw), and prints the list
 NODE = r"""
 const fs = require("fs"), path = require("path");
 const C = require(process.argv[1])(), E = C.engine;
@@ -38,7 +39,10 @@ for (const lang of Object.keys(C.i18n)) {
   for (const st of C.presets) {
     if (only.length && !only.includes(st.id)) continue;
     const c = E.styleConfig(st, lang);
-    c.period = { mode: "months", y: 2027, m: 1, d: 1, count: 3, days: 90 };
+    for (const count of [3, 2, 1]) {
+      c.period = { mode: "months", y: 2027, m: 1, d: 1, count, days: 90 };
+      if (E.supports(c, c.layout).ok) break;
+    }
     E.normalize(c);
     fs.writeFileSync(path.join(out, lang, st.id + ".html"), E.render(c, { prefix }).html);
     done.push([lang, st.id]);
